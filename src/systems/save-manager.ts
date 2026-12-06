@@ -256,9 +256,9 @@ export class SaveManager {
     return unlocked;
   }
 
-  public petNavian(navianId: string): number {
+  public petNavian(navianId: string): { hearts: number; newlyEvolvedNavianIds: string[] } {
     const entry = this.data.navians[navianId];
-    if (!entry) return 0;
+    if (!entry) return { hearts: 0, newlyEvolvedNavianIds: [] };
     if (!entry.discovered) {
       entry.discovered = true;
       entry.firstMetDate = todayStr();
@@ -266,11 +266,12 @@ export class SaveManager {
     }
     entry.hearts = Math.min(99, entry.hearts + 1);
     const navian = getNavianById(navianId);
-    if (navian?.stage === 'base') this.unlockEvolutionStages(navian.chainId);
+    const newlyEvolvedNavianIds =
+      navian?.stage === 'base' ? this.unlockEvolutionStages(navian.chainId) : [];
     this.checkBadges();
     this.persist();
     this.emit();
-    return entry.hearts;
+    return { hearts: entry.hearts, newlyEvolvedNavianIds };
   }
 
   public canBuild(buildingId: string): { ok: boolean; reason?: string; nextLevel: number; ptsCost: number; matCost: number } {
