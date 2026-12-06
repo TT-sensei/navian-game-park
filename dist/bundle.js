@@ -16371,13 +16371,16 @@
     };
     function makeCard(rule) {
       const wantMatch = Math.random() < 0.5;
-      for (let t = 0; t < 20; t++) {
-        const c = COLORS2[Math.floor(Math.random() * COLORS2.length)];
-        const s = SHAPES2[Math.floor(Math.random() * SHAPES2.length)];
-        const card = { colorKey: c.key, colorHex: c.hex, shape: s };
-        if (rule.matches(card) === wantMatch) return card;
-      }
-      return { colorKey: "red", colorHex: "#f05b6d", shape: "star" };
+      const candidates = COLORS2.flatMap(
+        (c) => SHAPES2.map((shape) => ({
+          colorKey: c.key,
+          colorHex: c.hex,
+          shape
+        }))
+      );
+      const validCandidates = candidates.filter((card) => rule.matches(card) === wantMatch);
+      const pool = validCandidates.length > 0 ? validCandidates : candidates;
+      return pool[Math.floor(Math.random() * pool.length)];
     }
     function nextCard() {
       if (destroyed) return;
@@ -17306,7 +17309,8 @@
           break;
         }
       }
-      const scramble = i > 0 && i < path.length - 1 ? (solvedRot + 1 + Math.floor(Math.random() * 3)) % 4 : solvedRot;
+      const scrambleOptions = [0, 1, 2, 3].filter((rot) => rotateMask(BASE_MASK[kind], rot) !== need);
+      const scramble = i > 0 && i < path.length - 1 ? scrambleOptions[Math.floor(Math.random() * scrambleOptions.length)] : solvedRot;
       grid[r][c] = {
         kind,
         rot: scramble,
