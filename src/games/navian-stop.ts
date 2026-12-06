@@ -42,7 +42,7 @@ export function startNavianStop(
     <div class="mg-prompt-banner ns-rules-bar">
       <span class="ns-rule-chip ns-chip-green">🟢 みどりの旗：タップ！</span>
       <span class="ns-rule-chip ns-chip-red">🔴 あかの旗：ストップ！（おさない）</span>
-      ${cfg.allowBlue ? `<span class="ns-rule-chip ns-chip-blue">🔵 あおの旗：ぎゃくボタン！</span>` : ''}
+      ${cfg.allowBlue ? `<span class="ns-rule-chip ns-chip-blue">🔵 あおの旗：🌀 ボタン！</span>` : ''}
     </div>
     <div class="ns-arena">
       <div class="ns-flag-box" id="ns-flag">🎪 じゅんび…</div>
@@ -50,7 +50,7 @@ export function startNavianStop(
     </div>
     <div class="ns-action-row">
       <button type="button" class="btn btn-emerald btn-lg ns-tap-btn" id="ns-btn-go">✋ タップ！</button>
-      ${cfg.allowBlue ? `<button type="button" class="btn btn-sky btn-lg ns-tap-btn" id="ns-btn-rev">🌀 ぎゃく！</button>` : ''}
+      ${cfg.allowBlue ? `<button type="button" class="btn btn-sky btn-lg ns-tap-btn" id="ns-btn-rev">🌀 あおボタン</button>` : ''}
     </div>
     <div class="mg-feedback" id="ns-fb">旗の色をよく見て、あわてず反応しよう！</div>
   `;
@@ -94,7 +94,7 @@ export function startNavianStop(
       score += 15;
       audio.playCorrect();
       spawnTapSparkle(targetBtn, '🌀 ばっちり！', 'ok');
-      fbEl.textContent = '🔵 あおの旗で ぎゃくボタン大成功！✨';
+      fbEl.textContent = '🔵 あおの旗で あおボタン大成功！✨';
       fbEl.style.color = '#2a8551';
     } else if (currentSignal === 'red') {
       audio.playWrong();
@@ -103,8 +103,8 @@ export function startNavianStop(
       fbEl.style.color = '#c24545';
     } else if (currentSignal === 'blue' && kind === 'go') {
       audio.playWrong();
-      spawnTapSparkle(targetBtn, 'ぎゃくだよ！', 'miss');
-      fbEl.textContent = '💡 あおの旗のときは「🌀 ぎゃく！」ボタンをおそう♪';
+      spawnTapSparkle(targetBtn, 'あおボタンだよ！', 'miss');
+      fbEl.textContent = '💡 あおの旗のときは「🌀 あおボタン」ボタンをおそう♪';
       fbEl.style.color = '#c24545';
     } else {
       audio.playWrong();
@@ -139,7 +139,7 @@ export function startNavianStop(
     } else if (sig === 'red') {
       flagEl.textContent = '🔴 あかの旗！（ストップ）';
     } else {
-      flagEl.textContent = '🔵 あおの旗！（ぎゃく）';
+      flagEl.textContent = '🔵 あおの旗！（あおボタン）';
     }
 
     activeTimer = schedule(() => {
@@ -156,7 +156,7 @@ export function startNavianStop(
         fbEl.textContent =
           sig === 'green'
             ? '💡 みどりの旗のときは「✋ タップ！」をおそう♪'
-            : '💡 あおの旗のときは「🌀 ぎゃく！」をおそう♪';
+            : '💡 あおの旗のときは「🌀 あおボタン」をおそう♪';
         fbEl.style.color = '#c24545';
       }
       finishTrial(620);
