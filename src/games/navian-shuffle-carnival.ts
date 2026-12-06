@@ -33,8 +33,8 @@ export function startNavianShuffleCarnival(
     { boxes: 3, swaps: 4, swapMs: 700, revealMs: 2200, rounds: 3 },
     { boxes: 3, swaps: 6, swapMs: 560, revealMs: 2000, rounds: 4 },
     { boxes: 4, swaps: 6, swapMs: 500, revealMs: 1900, rounds: 4 },
-    { boxes: 4, swaps: 8, swapMs: 410, revealMs: 1700, rounds: 4 },
-    { boxes: 5, swaps: 10, swapMs: 340, revealMs: 1600, rounds: 5 },
+    { boxes: 4, swaps: 8, swapMs: 480, revealMs: 1750, rounds: 4 },
+    { boxes: 5, swaps: 12, swapMs: 440, revealMs: 1800, rounds: 5 },
   ];
 
   const cfg: ShuffleLevelConfig = practice
