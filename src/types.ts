@@ -100,6 +100,8 @@ export interface BuildingDef {
   costMaterial: [number, number, number];
 }
 
+export type NavianStage = 'base' | 'evolved' | 'lastevo' | 'boss';
+
 export interface NavianDef {
   id: string;
   name: string;
@@ -111,6 +113,8 @@ export interface NavianDef {
   description: string;
   favoriteSpot: string;
   traits: NavianTraits;
+  stage: NavianStage;
+  chainId: string;
 }
 
 export interface NavicharDef {
@@ -187,6 +191,8 @@ export interface GameResult {
   encounteredNavianId: string | null;
   isNewNavian: boolean;
   newBadges: string[];
+  bossId?: string | null;
+  bossCleared?: boolean;
 }
 
 export interface GameHandle {

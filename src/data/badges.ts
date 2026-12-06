@@ -1,5 +1,12 @@
-import { BadgeDef } from '../types';
+import { BadgeDef, SaveData } from '../types';
 import { GAMES } from './games';
+import { NAVIANS } from './monsters';
+
+const BOSS_IDS = new Set(NAVIANS.filter((n) => n.stage === 'boss').map((n) => n.id));
+
+function countDiscoveredBosses(s: SaveData): number {
+  return Object.entries(s.navians).filter(([id, n]) => n.discovered && BOSS_IDS.has(id)).length;
+}
 
 export const BADGES: BadgeDef[] = [
   {
@@ -96,6 +103,62 @@ export const BADGES: BadgeDef[] = [
     description: '5つ以上の施設をパークにそろえた！',
     hint: 'ポイントと素材をあつめて、パークに5つ以上の施設を建てよう！',
     check: (s) => Object.values(s.buildings).filter((lv) => lv >= 1).length >= 5,
+  },
+  {
+    id: 'navian-friend-30',
+    name: 'ナビアン大好き',
+    icon: '💖',
+    description: 'ナビアンを30種類以上発見した！',
+    hint: 'いろんなランドで遊んで、30種類のナビアンに出会おう！',
+    check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 30,
+  },
+  {
+    id: 'navian-friend-100',
+    name: 'ナビアンマスター',
+    icon: '🌟',
+    description: 'ナビアンを100種類以上発見した！',
+    hint: 'しんかした姿のナビアンにも出会って、100種類をめざそう！',
+    check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 100,
+  },
+  {
+    id: 'navian-friend-200',
+    name: 'ナビアン大博士',
+    icon: '🎓',
+    description: 'ナビアンを200種類以上発見した！',
+    hint: 'さいしゅうしんかのナビアンにも出会って、200種類をめざそう！',
+    check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 200,
+  },
+  {
+    id: 'navian-friend-all',
+    name: 'ナビアン全員集合',
+    icon: '🏆',
+    description: '全336種類のナビアンと出会った！',
+    hint: 'ボスもふくめて、全336種類のナビアンと出会おう！',
+    check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 336,
+  },
+  {
+    id: 'boss-friend-1',
+    name: 'はじめてのボス',
+    icon: '👑',
+    description: 'ボスちょうせんで勝って、ボスがなかまになった！',
+    hint: 'ランドの「ボスちょうせん」で勝負に勝ってみよう！',
+    check: (s) => countDiscoveredBosses(s) >= 1,
+  },
+  {
+    id: 'boss-friend-10',
+    name: 'ボスハンター',
+    icon: '👑',
+    description: 'ボス10体がなかまになった！',
+    hint: 'いろんなランドのボスちょうせんに勝ってみよう！',
+    check: (s) => countDiscoveredBosses(s) >= 10,
+  },
+  {
+    id: 'boss-friend-all',
+    name: 'ボス全員なかま',
+    icon: '👑',
+    description: '全51体のボスがなかまになった！',
+    hint: '全51体のボスちょうせんに勝ってみよう！',
+    check: (s) => countDiscoveredBosses(s) >= 51,
   },
   {
     id: 'starlight-keeper',

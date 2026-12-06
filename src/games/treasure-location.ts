@@ -76,7 +76,7 @@ export function startTreasureLocation(
       const hiding = hiddenNavians.get(i);
       if (hiding) {
         btn.classList.add('lit');
-        btn.innerHTML = `<span style="font-size:32px;line-height:1.1;">${hiding.emoji}</span><span class="tile-navian-name">${hiding.name}</span>`;
+        btn.innerHTML = `<img class="tile-navian-img" src="${hiding.uiIcon}" alt="${hiding.name}"><span class="tile-navian-name">${hiding.name}</span>`;
       } else {
         btn.innerHTML = `<span style="font-size:26px;opacity:0.45;">📦</span>`;
       }
@@ -86,7 +86,7 @@ export function startTreasureLocation(
         const foundNavian = hiddenNavians.get(i);
         if (treasureSet.has(i) && foundNavian) {
           btn.classList.add('ok');
-          btn.innerHTML = `<span style="font-size:32px;line-height:1.1;">${foundNavian.emoji}</span><span class="tile-navian-name">${foundNavian.name}</span>`;
+          btn.innerHTML = `<img class="tile-navian-img" src="${foundNavian.uiIcon}" alt="${foundNavian.name}"><span class="tile-navian-name">${foundNavian.name}</span>`;
           found++;
           audio.playCorrect();
           spawnTapSparkle(btn, `${foundNavian.emoji} はっけん！✨`, 'ok');

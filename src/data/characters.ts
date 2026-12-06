@@ -1,13 +1,14 @@
 import { NavicharDef } from '../types';
 
-// 6 Human Guide Characters (ナビキャラ) — strictly distinct from monster Navians.
+// The 6 fantasy Navi characters guide the park (ninja Riku, swordsman Sora,
+// mage Kai, cleric Saku, archer Tsuki, guardian knight Nami).
 export const NAVICHARS: NavicharDef[] = [
   {
-    id: 'haru',
-    name: 'ハル',
-    role: '探検ガイド',
-    uiIcon: 'assets/ui/navichar_0.png',
-    color: '#3aa667',
+    id: 'riku',
+    name: 'リク',
+    role: '忍者の案内役',
+    uiIcon: 'assets/ui/guide_riku.webp',
+    color: '#3a8f5f',
     greetings: [
       'やあ！今日はどのランドへ探検に行こうか？',
       'マップの好きなランドをタップしてね！',
@@ -19,43 +20,11 @@ export const NAVICHARS: NavicharDef[] = [
     ],
   },
   {
-    id: 'mio',
-    name: 'ミオ',
-    role: 'お花と建設の案内役',
-    uiIcon: 'assets/ui/navichar_1.png',
-    color: '#e06d6d',
-    greetings: [
-      'ようこそ！パークにすてきな建物をふやしていこうね。',
-      'ナビコインが集まったら「星あかりの夜」も見てみて！',
-      'モンスターのおうちでナビアンたちが休んでいるよ。',
-    ],
-    encouragements: [
-      'とっても上手！パークがもっと明るくなったよ！',
-      'やさしい気持ちで取り組めたね。えらいよ！',
-    ],
-  },
-  {
-    id: 'ren',
-    name: 'レン',
-    role: 'ひらめき発明ガイド',
-    uiIcon: 'assets/ui/navichar_2.png',
-    color: '#d97538',
-    greetings: [
-      'おっ、いい目をしてるね！今日はどんなひらめきに出会えるかな？',
-      'どのゲームもレベル1から5まで自由にえらべるよ！',
-      '素材が集まったら「建設・発展」をのぞいてみよう！',
-    ],
-    encouragements: [
-      '大発明レベルのひらめきだ！',
-      'じっくり考えぬいたね、かっこいいぞ！',
-    ],
-  },
-  {
     id: 'sora',
     name: 'ソラ',
-    role: 'にぎやか応援ガイド',
-    uiIcon: 'assets/ui/navichar_3.png',
-    color: '#e05872',
+    role: '剣士の応援役',
+    uiIcon: 'assets/ui/guide_sora.webp',
+    color: '#4a7fc9',
     greetings: [
       'わくわくするね！好きなゲームからどんどん遊んじゃおう！',
       '今日のミッションをクリアするとボーナスがもらえるよ！',
@@ -67,11 +36,43 @@ export const NAVICHARS: NavicharDef[] = [
     ],
   },
   {
-    id: 'kaito',
-    name: 'カイト',
-    role: '図鑑と記録の案内役',
-    uiIcon: 'assets/ui/navichar_4.png',
-    color: '#2e8b8b',
+    id: 'kai',
+    name: 'カイ',
+    role: '魔法使いの案内役',
+    uiIcon: 'assets/ui/guide_kai.webp',
+    color: '#7a5fc0',
+    greetings: [
+      'おっ、いい目をしてるね！今日はどんなひらめきに出会えるかな？',
+      'どのゲームもレベル1から5まで自由にえらべるよ！',
+      '素材が集まったら「建設・発展」をのぞいてみよう！',
+    ],
+    encouragements: [
+      '大魔法レベルのひらめきだ！',
+      'じっくり考えぬいたね、かっこいいぞ！',
+    ],
+  },
+  {
+    id: 'saku',
+    name: 'サク',
+    role: '聖職者の案内役',
+    uiIcon: 'assets/ui/guide_saku.webp',
+    color: '#c9a227',
+    greetings: [
+      'ようこそ！パークにすてきな建物をふやしていこうね。',
+      'ナビコインが集まったら「星あかりの夜」も見てみて！',
+      'モンスターのおうちでナビアンたちが休んでいるよ。',
+    ],
+    encouragements: [
+      'とっても上手！パークがもっと明るくなったよ！',
+      'やさしい気持ちで取り組めたね。えらいよ！',
+    ],
+  },
+  {
+    id: 'tsuki',
+    name: 'ツキ',
+    role: '弓使いの案内役',
+    uiIcon: 'assets/ui/guide_tsuki.webp',
+    color: '#5aa469',
     greetings: [
       'こんにちは。新しいナビアンに出会ったら図鑑に登録されるよ。',
       'あそんだ記録は「図鑑・記録」でいつでもふり返れるよ。',
@@ -83,18 +84,18 @@ export const NAVICHARS: NavicharDef[] = [
     ],
   },
   {
-    id: 'yui',
-    name: 'ユイ',
-    role: 'おとと星あかりの案内役',
-    uiIcon: 'assets/ui/navichar_5.png',
-    color: '#7f62d9',
+    id: 'nami',
+    name: 'ナミ',
+    role: '守護騎士の案内役',
+    uiIcon: 'assets/ui/guide_nami.webp',
+    color: '#56707f',
     greetings: [
       'すてきな音がきこえるよ。おともの海にも遊びに行ってみてね。',
-      '夕方や夜のパークもとってもロマンチックなんだよ。',
+      '夕方や夜のパークもとってもきれいなんだよ。',
       'ナビアンたちと仲良くなると、パークがもっと好きになるよ。',
     ],
     encouragements: [
-      'きれいなリズムだったね！うっとりしちゃった！',
+      '立派な挑戦だったね！うれしくなっちゃった！',
       '心がぽかぽかするプレイだったよ！',
     ],
   },

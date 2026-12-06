@@ -87,7 +87,7 @@ export function startNavianRescue(
     clearKeyHandler();
     cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
 
-    const rescuer = NAVIANS.find((n) => n.id === 'kazemaru') ?? NAVIANS[7];
+    const rescuer = NAVIANS.find((n) => n.landId === 'ugokasu' && n.stage !== 'boss') ?? NAVIANS[0];
     const lostPool = NAVIANS.filter((n) => n.id !== rescuer.id).sort(() => Math.random() - 0.5);
     const lostNavs = lostPool.slice(0, cfg.targets);
 

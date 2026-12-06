@@ -1,7 +1,7 @@
 import { BADGES } from '../data/badges';
 import { BUILDINGS, getBuildingById } from '../data/buildings';
 import { getGameById } from '../data/games';
-import { getNaviansByLand, NAVIANS } from '../data/monsters';
+import { getEncounterNaviansByLand, getNavianById, NAVIANS } from '../data/monsters';
 import {
   loadLightSettings,
   registerAutoSave,
@@ -26,10 +26,10 @@ export function createDefaultSave(): SaveData {
   const navians: Record<string, { discovered: boolean; encounters: number; hearts: number; firstMetDate: string }> = {};
   for (const n of NAVIANS) {
     navians[n.id] = {
-      discovered: n.id === 'morimofu', // Starter friend living at Monster Playhouse!
-      encounters: n.id === 'morimofu' ? 1 : 0,
-      hearts: n.id === 'morimofu' ? 1 : 0,
-      firstMetDate: n.id === 'morimofu' ? todayStr() : '',
+      discovered: n.id === 'purun-little-magic-slime', // Starter friend living at Monster Playhouse!
+      encounters: n.id === 'purun-little-magic-slime' ? 1 : 0,
+      hearts: n.id === 'purun-little-magic-slime' ? 1 : 0,
+      firstMetDate: n.id === 'purun-little-magic-slime' ? todayStr() : '',
     };
   }
   return {
@@ -51,7 +51,7 @@ export function createDefaultSave(): SaveData {
     badges: [],
     badgeDates: {},
     totalPlays: 0,
-    selectedNavicharId: 'haru',
+    selectedNavicharId: 'riku',
     parkTime: 'day',
     muted: false,
     missionProgress: {
@@ -285,8 +285,8 @@ export class SaveManager {
       clearedLevels: nextCleared,
     };
 
-    // Navian Encounter! Prioritize undiscovered Navians from this land
-    const landNavians = getNaviansByLand(game.landId);
+    // Navian Encounter! Prioritize undiscovered Navians from this land (bosses excluded)
+    const landNavians = getEncounterNaviansByLand(game.landId);
     const undiscovered = landNavians.filter((n) => !this.data.navians[n.id]?.discovered);
     const chosen = undiscovered.length > 0
       ? undiscovered[Math.floor(Math.random() * undiscovered.length)]
@@ -323,6 +323,101 @@ export class SaveManager {
       encounteredNavianId: chosen?.id ?? null,
       isNewNavian,
       newBadges,
+    };
+  }
+
+  /**
+   * Boss challenge result: play the boss's designated mini-game.
+   * Accuracy >= 0.6 befriends the boss. No penalty for falling short —
+   * the child can retry any time. Rewards mirror a normal play plus a boss bonus.
+   */
+  public recordBossResult(
+    bossId: string,
+    gameId: string,
+    level: number,
+    score: number,
+    maxScore: number
+  ): GameResult {
+    const game = getGameById(gameId)!;
+    const boss = getNavianById(bossId);
+    const accuracy = maxScore > 0 ? Math.min(1, Math.max(0, score / maxScore)) : 1;
+    const bossCleared = accuracy >= 0.6;
+
+    const levelMult = 1 + (level - 1) * 0.25;
+    let pointsEarned = Math.max(10, Math.round(game.basePoints * levelMult * (0.55 + 0.45 * accuracy)));
+    const materialEarned = accuracy >= 0.7 ? 2 : 1;
+    let acornsEarned = accuracy >= 0.8 ? 2 : 1;
+    if (bossCleared) {
+      pointsEarned += 40;
+      acornsEarned += 1;
+    }
+
+    this.data.points += pointsEarned;
+    this.data.materials[game.materialId] = (this.data.materials[game.materialId] ?? 0) + materialEarned;
+    this.data.glowingAcorns += acornsEarned;
+    this.data.totalPlays += 1;
+
+    if (this.data.missionProgress.date !== todayStr()) {
+      this.data.missionProgress = { date: todayStr(), playsToday: 1, claimed: false };
+    } else {
+      this.data.missionProgress.playsToday += 1;
+    }
+
+    const prev = this.data.records[gameId];
+    const stars = accuracy >= 0.85 ? 3 : accuracy >= 0.55 ? 2 : 1;
+    const isNewBest = !prev || score > prev.bestScore || level > prev.bestLevel;
+    const prevCleared = Array.isArray(prev?.clearedLevels) ? prev.clearedLevels : [];
+    const nextCleared = Array.from(new Set([...prevCleared, level])).sort((a, b) => a - b);
+    this.data.records[gameId] = {
+      gameId,
+      playCount: (prev?.playCount ?? 0) + 1,
+      bestScore: Math.max(prev?.bestScore ?? 0, score),
+      bestLevel: Math.max(prev?.bestLevel ?? 0, level),
+      lastPlayedDate: todayStr(),
+      bestStars: Math.max(prev?.bestStars ?? 0, stars),
+      bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, accuracy),
+      clearedLevels: nextCleared,
+    };
+
+    let isNewNavian = false;
+    if (boss) {
+      const entry = this.data.navians[boss.id];
+      if (entry) {
+        entry.encounters += 1;
+        if (bossCleared) {
+          if (!entry.discovered) {
+            entry.discovered = true;
+            entry.firstMetDate = todayStr();
+            isNewNavian = true;
+          }
+          entry.hearts += 3;
+        } else {
+          entry.hearts += 1;
+        }
+      }
+    }
+
+    const newBadges = this.checkBadges();
+    this.persist();
+    this.emit();
+
+    return {
+      gameId,
+      level,
+      practice: false,
+      score,
+      maxScore,
+      accuracy,
+      pointsEarned,
+      materialId: game.materialId,
+      materialEarned,
+      acornsEarned,
+      isNewBest,
+      encounteredNavianId: boss?.id ?? null,
+      isNewNavian,
+      newBadges,
+      bossId: boss?.id ?? null,
+      bossCleared,
     };
   }
 

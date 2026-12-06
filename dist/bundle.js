@@ -579,91 +579,599 @@
   };
   var NAVIANS = [
     {
-      id: "morimofu",
-      name: "モリモフ",
-      emoji: "🐸",
-      landId: "mitsukeru",
+      id: "happa-squirrel-leafy",
+      name: "はっぱリス",
+      emoji: "🐿️",
+      landId: "ugokasu",
       sheetFrame: 0,
-      uiIcon: "assets/ui/navian_0.png",
-      title: "葉っぱみみの森の子",
-      description: "ふかふかの緑の毛と大きな葉っぱ耳がチャームポイント。森でキラキラのナビコインを集めるのが大好き！",
-      favoriteSpot: "みつける森のひなた",
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/happa-squirrel-leafy.webp",
+      title: "パークの新しいともだち",
+      description: "はっぱリスは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "happa-squirrel-leafy",
       traits: {
-        mainColor: "みどり",
-        horns: 0,
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "happa-squirrel-leafy-evolved",
+      name: "はっぱリス・エボル",
+      emoji: "🐿️",
+      landId: "ugokasu",
+      sheetFrame: 1,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/happa-squirrel-leafy-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった はっぱリス・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "evolved",
+      chainId: "happa-squirrel-leafy",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
         hornColor: "きいろ",
         ears: "大きい",
         tail: "まるい",
         wings: false,
         bodyShape: "ふっくら",
-        soundType: "boing",
+        soundType: "flute",
         specialty: "おつかい",
-        pattern: "spots"
+        pattern: "stripes"
       }
     },
     {
-      id: "kinopiko",
-      name: "キノピコ",
-      emoji: "🍄",
-      landId: "mitsukeru",
-      sheetFrame: 1,
-      uiIcon: "assets/ui/navian_1.png",
-      title: "みずたまキノコ妖精",
-      description: "かくれんぼが大得意な小さなキノコのナビアン。見つけてもらうとうれしくてぴょんぴょん跳ねるよ。",
-      favoriteSpot: "森のアスレチックの下",
-      traits: {
-        mainColor: "あか",
-        horns: 2,
-        hornColor: "しろ",
-        ears: "なし",
-        tail: "なし",
-        wings: false,
-        bodyShape: "丸型",
-        soundType: "marimba",
-        specialty: "かくれんぼ",
-        pattern: "spots"
-      }
-    },
-    {
-      id: "runebee",
-      name: "ルーンビー",
-      emoji: "🦉",
-      landId: "oboeru",
+      id: "happa-squirrel-leafy-lastevo",
+      name: "はっぱリス・ラスエボ",
+      emoji: "🐿️",
+      landId: "ugokasu",
       sheetFrame: 2,
-      uiIcon: "assets/ui/navian_2.png",
-      title: "ものしりルーンフクロウ",
-      description: "おなかの宝石に古い記憶をしまっているフクロウのナビアン。夜になると宝石がやさしく光るよ。",
-      favoriteSpot: "記憶の塔のてっぺん",
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/happa-squirrel-leafy-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "はっぱリスの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "lastevo",
+      chainId: "happa-squirrel-leafy",
       traits: {
-        mainColor: "むらさき",
-        horns: 2,
-        hornColor: "きいろ",
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
         ears: "小さい",
-        tail: "なし",
+        tail: "まるい",
         wings: true,
         bodyShape: "ふっくら",
-        soundType: "flute",
-        specialty: "変身",
-        pattern: "star"
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "none"
       }
     },
     {
-      id: "sunatchi",
-      name: "スナッチ",
-      emoji: "🦊",
-      landId: "oboeru",
+      id: "hinoko-ember-newt",
+      name: "ひのこイモリ",
+      emoji: "🦎",
+      landId: "mitsukeru",
       sheetFrame: 3,
-      uiIcon: "assets/ui/navian_3.png",
-      title: "金色の砂ぎつね",
-      description: "しま模様のしっぽで遺跡の砂にお絵かきをするキツネのナビアン。じつは甘えんぼう。",
-      favoriteSpot: "おぼえる遺跡の石段",
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/hinoko-ember-newt.webp",
+      title: "みんなの人気者",
+      description: "みつける森でのんびり暮らしている ひのこイモリ。なでてもらうのが大好き！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "base",
+      chainId: "hinoko-ember-newt",
       traits: {
         mainColor: "きいろ",
         horns: 0,
         hornColor: "あか",
         ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "hinoko-ember-newt-evolved",
+      name: "ひのこイモリ・エボル",
+      emoji: "🦎",
+      landId: "mitsukeru",
+      sheetFrame: 4,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/hinoko-ember-newt-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ひのこイモリ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "evolved",
+      chainId: "hinoko-ember-newt",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "hinoko-ember-newt-lastevo",
+      name: "ひのこイモリ・ラスエボ",
+      emoji: "🦎",
+      landId: "mitsukeru",
+      sheetFrame: 5,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/hinoko-ember-newt-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ひのこイモリ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "lastevo",
+      chainId: "hinoko-ember-newt",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
         tail: "しま模様",
         wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "kinoko-apple-mushroom",
+      name: "りんごキノコ",
+      emoji: "🍄",
+      landId: "hirameki",
+      sheetFrame: 6,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/kinoko-apple-mushroom.webp",
+      title: "やさしい森の子",
+      description: "ひらめき工房でのんびり暮らしている りんごキノコ。なでてもらうのが大好き！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "base",
+      chainId: "kinoko-apple-mushroom",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "kinoko-apple-mushroom-evolved",
+      name: "りんごキノコ・エボル",
+      emoji: "🍄",
+      landId: "hirameki",
+      sheetFrame: 7,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/kinoko-apple-mushroom-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった りんごキノコ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "kinoko-apple-mushroom",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "kinoko-apple-mushroom-lastevo",
+      name: "りんごキノコ・ラスエボ",
+      emoji: "🍄",
+      landId: "hirameki",
+      sheetFrame: 8,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/kinoko-apple-mushroom-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく りんごキノコ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "kinoko-apple-mushroom",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "komorin-little-night-bat",
+      name: "こもりんナイトバット",
+      emoji: "🌲",
+      landId: "ugokasu",
+      sheetFrame: 9,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/komorin-little-night-bat.webp",
+      title: "やさしい森の子",
+      description: "うごきの島でのんびり暮らしている こもりんナイトバット。なでてもらうのが大好き！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "base",
+      chainId: "komorin-little-night-bat",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "komorin-little-night-bat-evolved",
+      name: "こもりんナイトバット・エボル",
+      emoji: "🌲",
+      landId: "ugokasu",
+      sheetFrame: 10,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/komorin-little-night-bat-evolved.webp",
+      title: "しんかした すがた",
+      description: "こもりんナイトバットが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "evolved",
+      chainId: "komorin-little-night-bat",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "komorin-little-night-bat-lastevo",
+      name: "こもりんナイトバット・ラスエボ",
+      emoji: "🌲",
+      landId: "ugokasu",
+      sheetFrame: 11,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/komorin-little-night-bat-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく こもりんナイトバット・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "lastevo",
+      chainId: "komorin-little-night-bat",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "koro-golem-pebble-golem",
+      name: "ころゴーレム",
+      emoji: "🪨",
+      landId: "kirikae",
+      sheetFrame: 12,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/koro-golem-pebble-golem.webp",
+      title: "やさしい森の子",
+      description: "きりかえサーカスでのんびり暮らしている ころゴーレム。なでてもらうのが大好き！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "base",
+      chainId: "koro-golem-pebble-golem",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "koro-golem-pebble-golem-evolved",
+      name: "ころゴーレム・エボル",
+      emoji: "🪨",
+      landId: "kirikae",
+      sheetFrame: 13,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/koro-golem-pebble-golem-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ころゴーレム・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "evolved",
+      chainId: "koro-golem-pebble-golem",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "koro-golem-pebble-golem-lastevo",
+      name: "ころゴーレム・ラスエボ",
+      emoji: "🪨",
+      landId: "kirikae",
+      sheetFrame: 14,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/koro-golem-pebble-golem-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ころゴーレム・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "koro-golem-pebble-golem",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "mofu-wolf-frost-pup",
+      name: "もふウルフ",
+      emoji: "🌟",
+      landId: "oboeru",
+      sheetFrame: 15,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/mofu-wolf-frost-pup.webp",
+      title: "元気いっぱいのなかま",
+      description: "もふウルフは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "mofu-wolf-frost-pup",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "mofu-wolf-frost-pup-evolved",
+      name: "もふウルフ・エボル",
+      emoji: "💎",
+      landId: "oboeru",
+      sheetFrame: 16,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/mofu-wolf-frost-pup-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった もふウルフ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "遺跡の広場",
+      stage: "evolved",
+      chainId: "mofu-wolf-frost-pup",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "mofu-wolf-frost-pup-lastevo",
+      name: "もふウルフ・ラスエボ",
+      emoji: "🌟",
+      landId: "oboeru",
+      sheetFrame: 17,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/mofu-wolf-frost-pup-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく もふウルフ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "lastevo",
+      chainId: "mofu-wolf-frost-pup",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "purun-little-magic-slime",
+      name: "ぷるんスライム",
+      emoji: "🫧",
+      landId: "kirikae",
+      sheetFrame: 18,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/purun-little-magic-slime.webp",
+      title: "やさしい森の子",
+      description: "きりかえサーカスでのんびり暮らしている ぷるんスライム。なでてもらうのが大好き！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "base",
+      chainId: "purun-little-magic-slime",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "purun-little-magic-slime-evolved",
+      name: "ぷるんスライム・エボル",
+      emoji: "🫧",
+      landId: "kirikae",
+      sheetFrame: 19,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/purun-little-magic-slime-evolved.webp",
+      title: "しんかした すがた",
+      description: "ぷるんスライムが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "evolved",
+      chainId: "purun-little-magic-slime",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "purun-little-magic-slime-lastevo",
+      name: "ぷるんスライム・ラスエボ",
+      emoji: "🫧",
+      landId: "kirikae",
+      sheetFrame: 20,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/purun-little-magic-slime-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ぷるんスライムの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "purun-little-magic-slime",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yukimaru-snow-puff",
+      name: "ゆきまるスノーパフ",
+      emoji: "⛄",
+      landId: "oboeru",
+      sheetFrame: 21,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/yukimaru-snow-puff.webp",
+      title: "パークの新しいともだち",
+      description: "ゆきまるスノーパフは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "yukimaru-snow-puff",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yukimaru-snow-puff-evolved",
+      name: "ゆきまるスノーパフ・エボル",
+      emoji: "⛄",
+      landId: "oboeru",
+      sheetFrame: 22,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/yukimaru-snow-puff-evolved.webp",
+      title: "しんかした すがた",
+      description: "ゆきまるスノーパフが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "yukimaru-snow-puff",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "yukimaru-snow-puff-lastevo",
+      name: "ゆきまるスノーパフ・ラスエボ",
+      emoji: "⛄",
+      landId: "oboeru",
+      sheetFrame: 23,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/yukimaru-snow-puff-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ゆきまるスノーパフ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "lastevo",
+      chainId: "yukimaru-snow-puff",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
         bodyShape: "とがり",
         soundType: "chirp",
         specialty: "おつかい",
@@ -671,38 +1179,392 @@
       }
     },
     {
-      id: "hagurun",
-      name: "ハグルン",
-      emoji: "🐱",
-      landId: "hirameki",
-      sheetFrame: 4,
-      uiIcon: "assets/ui/navian_4.png",
-      title: "歯車くびわの子ねこ",
-      description: "首の小さな歯車がカチコチ回ると、すごいひらめきが浮かぶらしい！おもちゃ修理のお手伝いが好き。",
-      favoriteSpot: "発明工房のまえ",
+      id: "acorn-leafy",
+      name: "どんぐりリーフ",
+      emoji: "🍃",
+      landId: "mitsukeru",
+      sheetFrame: 24,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/acorn-leafy.webp",
+      title: "パークの新しいともだち",
+      description: "どんぐりリーフは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "acorn-leafy",
       traits: {
-        mainColor: "あお",
-        horns: 1,
-        hornColor: "きいろ",
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "acorn-leafy-evolved",
+      name: "どんぐりリーフ・エボル",
+      emoji: "🍃",
+      landId: "mitsukeru",
+      sheetFrame: 25,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/acorn-leafy-evolved.webp",
+      title: "しんかした すがた",
+      description: "どんぐりリーフが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "evolved",
+      chainId: "acorn-leafy",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
         ears: "小さい",
         tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "acorn-leafy-lastevo",
+      name: "どんぐりリーフ・ラスエボ",
+      emoji: "🍃",
+      landId: "mitsukeru",
+      sheetFrame: 26,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/acorn-leafy-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "どんぐりリーフの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "lastevo",
+      chainId: "acorn-leafy",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
         wings: false,
         bodyShape: "丸型",
         soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "ember-frost-pup",
+      name: "エンバーフロストパップ",
+      emoji: "🧊",
+      landId: "hirameki",
+      sheetFrame: 27,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/ember-frost-pup.webp",
+      title: "パークの新しいともだち",
+      description: "エンバーフロストパップは ひらめき工房で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "base",
+      chainId: "ember-frost-pup",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "ember-frost-pup-evolved",
+      name: "エンバーフロストパップ・エボル",
+      emoji: "🧊",
+      landId: "hirameki",
+      sheetFrame: 28,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/ember-frost-pup-evolved.webp",
+      title: "しんかした すがた",
+      description: "エンバーフロストパップが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "ember-frost-pup",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "ember-frost-pup-lastevo",
+      name: "エンバーフロストパップ・ラスエボ",
+      emoji: "🧊",
+      landId: "hirameki",
+      sheetFrame: 29,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/ember-frost-pup-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "エンバーフロストパップの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "ember-frost-pup",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "forest-puru",
+      name: "森ぷる",
+      emoji: "🐾",
+      landId: "oto",
+      sheetFrame: 30,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/forest-puru.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "森ぷるは おともの海の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "base",
+      chainId: "forest-puru",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "forest-puru-evolved",
+      name: "森ぷる・エボル",
+      emoji: "🌷",
+      landId: "oto",
+      sheetFrame: 31,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/forest-puru-evolved.webp",
+      title: "しんかした すがた",
+      description: "森ぷるが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "evolved",
+      chainId: "forest-puru",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "forest-puru-lastevo",
+      name: "森ぷる・ラスエボ",
+      emoji: "🌷",
+      landId: "oto",
+      sheetFrame: 32,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/forest-puru-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく 森ぷる・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "lastevo",
+      chainId: "forest-puru",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "moss-pebble-golem",
+      name: "モスこいしゴーレム",
+      emoji: "🪨",
+      landId: "kirikae",
+      sheetFrame: 33,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/moss-pebble-golem.webp",
+      title: "ほのぼのマイペース",
+      description: "モスこいしゴーレムは きりかえサーカスの人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "base",
+      chainId: "moss-pebble-golem",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
         specialty: "おつかい",
         pattern: "stripes"
       }
     },
     {
-      id: "pikarin",
-      name: "ピカリン",
-      emoji: "🌟",
-      landId: "hirameki",
-      sheetFrame: 5,
-      uiIcon: "assets/ui/navian_5.png",
-      title: "ほしぞらクリスタル",
-      description: "ぷるぷる透きとおった体の中に小さな星がうかんでいるよ。うれしいとぽわっと明るく光る！",
-      favoriteSpot: "セントラル広場の噴水",
+      id: "moss-pebble-golem-evolved",
+      name: "モスこいしゴーレム・エボル",
+      emoji: "🪨",
+      landId: "kirikae",
+      sheetFrame: 34,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/moss-pebble-golem-evolved.webp",
+      title: "しんかした すがた",
+      description: "モスこいしゴーレムが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "evolved",
+      chainId: "moss-pebble-golem",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "moss-pebble-golem-lastevo",
+      name: "モスこいしゴーレム・ラスエボ",
+      emoji: "🪨",
+      landId: "kirikae",
+      sheetFrame: 35,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/moss-pebble-golem-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "モスこいしゴーレムの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "lastevo",
+      chainId: "moss-pebble-golem",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sakura-snow-puff",
+      name: "さくらスノーパフ",
+      emoji: "⛄",
+      landId: "kirikae",
+      sheetFrame: 36,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sakura-snow-puff.webp",
+      title: "ほのぼのマイペース",
+      description: "さくらスノーパフは きりかえサーカスの人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "base",
+      chainId: "sakura-snow-puff",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sakura-snow-puff-evolved",
+      name: "さくらスノーパフ・エボル",
+      emoji: "⛄",
+      landId: "kirikae",
+      sheetFrame: 37,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sakura-snow-puff-evolved.webp",
+      title: "しんかした すがた",
+      description: "さくらスノーパフが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "evolved",
+      chainId: "sakura-snow-puff",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sakura-snow-puff-lastevo",
+      name: "さくらスノーパフ・ラスエボ",
+      emoji: "⛄",
+      landId: "kirikae",
+      sheetFrame: 38,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sakura-snow-puff-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく さくらスノーパフ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "lastevo",
+      chainId: "sakura-snow-puff",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sand-ember-newt",
+      name: "サンドエンバーイモリ",
+      emoji: "🦎",
+      landId: "oto",
+      sheetFrame: 39,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sand-ember-newt.webp",
+      title: "元気いっぱいのなかま",
+      description: "サンドエンバーイモリは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "sand-ember-newt",
       traits: {
         mainColor: "きいろ",
         horns: 1,
@@ -712,24 +1574,6826 @@
         wings: true,
         bodyShape: "とがり",
         soundType: "bell",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sand-ember-newt-evolved",
+      name: "サンドエンバーイモリ・エボル",
+      emoji: "🦎",
+      landId: "oto",
+      sheetFrame: 40,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sand-ember-newt-evolved.webp",
+      title: "しんかした すがた",
+      description: "サンドエンバーイモリが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "evolved",
+      chainId: "sand-ember-newt",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "sand-ember-newt-lastevo",
+      name: "サンドエンバーイモリ・ラスエボ",
+      emoji: "🦎",
+      landId: "oto",
+      sheetFrame: 41,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sand-ember-newt-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく サンドエンバーイモリ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "lastevo",
+      chainId: "sand-ember-newt",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "snow-mushroom",
+      name: "スノーキノコ",
+      emoji: "🍄",
+      landId: "oto",
+      sheetFrame: 42,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/snow-mushroom.webp",
+      title: "みんなの人気者",
+      description: "おともの海でのんびり暮らしている スノーキノコ。なでてもらうのが大好き！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "base",
+      chainId: "snow-mushroom",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "snow-mushroom-evolved",
+      name: "スノーキノコ・エボル",
+      emoji: "🍄",
+      landId: "oto",
+      sheetFrame: 43,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/snow-mushroom-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった スノーキノコ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "evolved",
+      chainId: "snow-mushroom",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "snow-mushroom-lastevo",
+      name: "スノーキノコ・ラスエボ",
+      emoji: "🍄",
+      landId: "oto",
+      sheetFrame: 44,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/snow-mushroom-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "スノーキノコの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "lastevo",
+      chainId: "snow-mushroom",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "star-bat",
+      name: "スターバット",
+      emoji: "⭐",
+      landId: "hirameki",
+      sheetFrame: 45,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/star-bat.webp",
+      title: "やさしい森の子",
+      description: "ひらめき工房でのんびり暮らしている スターバット。なでてもらうのが大好き！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "base",
+      chainId: "star-bat",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "star-bat-evolved",
+      name: "スターバット・エボル",
+      emoji: "⭐",
+      landId: "hirameki",
+      sheetFrame: 46,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/star-bat-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった スターバット・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "工房のベランダ",
+      stage: "evolved",
+      chainId: "star-bat",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "star-bat-lastevo",
+      name: "スターバット・ラスエボ",
+      emoji: "⭐",
+      landId: "hirameki",
+      sheetFrame: 47,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/star-bat-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "スターバットの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "lastevo",
+      chainId: "star-bat",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "autumn-mushroom",
+      name: "オータムキノコ",
+      emoji: "🍄",
+      landId: "hirameki",
+      sheetFrame: 48,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/autumn-mushroom.webp",
+      title: "パークの新しいともだち",
+      description: "オータムキノコは ひらめき工房で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "base",
+      chainId: "autumn-mushroom",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "autumn-mushroom-evolved",
+      name: "オータムキノコ・エボル",
+      emoji: "🍄",
+      landId: "hirameki",
+      sheetFrame: 49,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/autumn-mushroom-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった オータムキノコ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "autumn-mushroom",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "autumn-mushroom-lastevo",
+      name: "オータムキノコ・ラスエボ",
+      emoji: "🍄",
+      landId: "hirameki",
+      sheetFrame: 50,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/autumn-mushroom-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "オータムキノコの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "lastevo",
+      chainId: "autumn-mushroom",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "berry-leafy",
+      name: "ベリーリーフ",
+      emoji: "🍃",
+      landId: "ugokasu",
+      sheetFrame: 51,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/berry-leafy.webp",
+      title: "元気いっぱいのなかま",
+      description: "ベリーリーフは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "berry-leafy",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "berry-leafy-evolved",
+      name: "ベリーリーフ・エボル",
+      emoji: "🍃",
+      landId: "ugokasu",
+      sheetFrame: 52,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/berry-leafy-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ベリーリーフ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "evolved",
+      chainId: "berry-leafy",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "berry-leafy-lastevo",
+      name: "ベリーリーフ・ラスエボ",
+      emoji: "🍃",
+      landId: "ugokasu",
+      sheetFrame: 53,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/berry-leafy-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ベリーリーフの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "lastevo",
+      chainId: "berry-leafy",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "night-snow-puff",
+      name: "ナイトスノーパフ",
+      emoji: "⛄",
+      landId: "hirameki",
+      sheetFrame: 54,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/night-snow-puff.webp",
+      title: "みんなの人気者",
+      description: "ひらめき工房でのんびり暮らしている ナイトスノーパフ。なでてもらうのが大好き！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "base",
+      chainId: "night-snow-puff",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "night-snow-puff-evolved",
+      name: "ナイトスノーパフ・エボル",
+      emoji: "⛄",
+      landId: "hirameki",
+      sheetFrame: 55,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/night-snow-puff-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ナイトスノーパフ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "night-snow-puff",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "night-snow-puff-lastevo",
+      name: "ナイトスノーパフ・ラスエボ",
+      emoji: "⛄",
+      landId: "hirameki",
+      sheetFrame: 56,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/night-snow-puff-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ナイトスノーパフの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "lastevo",
+      chainId: "night-snow-puff",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
         specialty: "変身",
         pattern: "star"
       }
     },
     {
-      id: "fuwarin",
-      name: "フワリン",
-      emoji: "🐰",
+      id: "rainy-bat",
+      name: "雨ふりバット",
+      emoji: "🌷",
+      landId: "mitsukeru",
+      sheetFrame: 57,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/rainy-bat.webp",
+      title: "元気いっぱいのなかま",
+      description: "雨ふりバットは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "rainy-bat",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "rainy-bat-evolved",
+      name: "雨ふりバット・エボル",
+      emoji: "🍀",
+      landId: "mitsukeru",
+      sheetFrame: 58,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/rainy-bat-evolved.webp",
+      title: "しんかした すがた",
+      description: "雨ふりバットが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "evolved",
+      chainId: "rainy-bat",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "rainy-bat-lastevo",
+      name: "雨ふりバット・ラスエボ",
+      emoji: "🌷",
+      landId: "mitsukeru",
+      sheetFrame: 59,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/rainy-bat-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく 雨ふりバット・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "lastevo",
+      chainId: "rainy-bat",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "spring-moss-pup",
+      name: "スプリングモスパップ",
+      emoji: "🍮",
+      landId: "mitsukeru",
+      sheetFrame: 60,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/spring-moss-pup.webp",
+      title: "みんなの人気者",
+      description: "みつける森でのんびり暮らしている スプリングモスパップ。なでてもらうのが大好き！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "base",
+      chainId: "spring-moss-pup",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "spring-moss-pup-evolved",
+      name: "スプリングモスパップ・エボル",
+      emoji: "🍮",
+      landId: "mitsukeru",
+      sheetFrame: 61,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/spring-moss-pup-evolved.webp",
+      title: "しんかした すがた",
+      description: "スプリングモスパップが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "evolved",
+      chainId: "spring-moss-pup",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "spring-moss-pup-lastevo",
+      name: "スプリングモスパップ・ラスエボ",
+      emoji: "🍮",
+      landId: "mitsukeru",
+      sheetFrame: 62,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/spring-moss-pup-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "スプリングモスパップの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "lastevo",
+      chainId: "spring-moss-pup",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sunset-puru",
+      name: "サンセットぷる",
+      emoji: "☀️",
+      landId: "mitsukeru",
+      sheetFrame: 63,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sunset-puru.webp",
+      title: "みんなの人気者",
+      description: "みつける森でのんびり暮らしている サンセットぷる。なでてもらうのが大好き！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "base",
+      chainId: "sunset-puru",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sunset-puru-evolved",
+      name: "サンセットぷる・エボル",
+      emoji: "☀️",
+      landId: "mitsukeru",
+      sheetFrame: 64,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sunset-puru-evolved.webp",
+      title: "しんかした すがた",
+      description: "サンセットぷるが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "evolved",
+      chainId: "sunset-puru",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sunset-puru-lastevo",
+      name: "サンセットぷる・ラスエボ",
+      emoji: "☀️",
+      landId: "mitsukeru",
+      sheetFrame: 65,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sunset-puru-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく サンセットぷる・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "lastevo",
+      chainId: "sunset-puru",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sunstone-golem",
+      name: "サンストーンゴーレム",
+      emoji: "🪨",
+      landId: "oboeru",
+      sheetFrame: 66,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sunstone-golem.webp",
+      title: "パークの新しいともだち",
+      description: "サンストーンゴーレムは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "sunstone-golem",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sunstone-golem-evolved",
+      name: "サンストーンゴーレム・エボル",
+      emoji: "🪨",
+      landId: "oboeru",
+      sheetFrame: 67,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sunstone-golem-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった サンストーンゴーレム・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "sunstone-golem",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sunstone-golem-lastevo",
+      name: "サンストーンゴーレム・ラスエボ",
+      emoji: "🪨",
+      landId: "oboeru",
+      sheetFrame: 68,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sunstone-golem-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "サンストーンゴーレムの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "lastevo",
+      chainId: "sunstone-golem",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "tidal-newt",
+      name: "タイダルイモリ",
+      emoji: "🦎",
+      landId: "oboeru",
+      sheetFrame: 69,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/tidal-newt.webp",
+      title: "ほのぼのマイペース",
+      description: "タイダルイモリは おぼえる遺跡の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "遺跡の広場",
+      stage: "base",
+      chainId: "tidal-newt",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "tidal-newt-evolved",
+      name: "タイダルイモリ・エボル",
+      emoji: "🦎",
+      landId: "oboeru",
+      sheetFrame: 70,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/tidal-newt-evolved.webp",
+      title: "しんかした すがた",
+      description: "タイダルイモリが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "evolved",
+      chainId: "tidal-newt",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "tidal-newt-lastevo",
+      name: "タイダルイモリ・ラスエボ",
+      emoji: "🦎",
+      landId: "oboeru",
+      sheetFrame: 71,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/tidal-newt-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "タイダルイモリの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "lastevo",
+      chainId: "tidal-newt",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "mizutama-kappa",
+      name: "みずたまカッパ",
+      emoji: "💧",
+      landId: "mitsukeru",
+      sheetFrame: 72,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/mizutama-kappa.webp",
+      title: "パークの新しいともだち",
+      description: "みずたまカッパは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "mizutama-kappa",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "mizutama-kappa-evolved",
+      name: "みずたまカッパ・エボル",
+      emoji: "💧",
+      landId: "mitsukeru",
+      sheetFrame: 73,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/mizutama-kappa-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった みずたまカッパ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "森の大きな木の下",
+      stage: "evolved",
+      chainId: "mizutama-kappa",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "mizutama-kappa-lastevo",
+      name: "みずたまカッパ・ラスエボ",
+      emoji: "💧",
+      landId: "mitsukeru",
+      sheetFrame: 74,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/mizutama-kappa-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "みずたまカッパの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "lastevo",
+      chainId: "mizutama-kappa",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "clover-mandragora",
+      name: "クローバーマンドラゴラ",
+      emoji: "🍀",
+      landId: "hirameki",
+      sheetFrame: 75,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/clover-mandragora.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "クローバーマンドラゴラは ひらめき工房の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "工房のベランダ",
+      stage: "base",
+      chainId: "clover-mandragora",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "clover-mandragora-evolved",
+      name: "クローバーマンドラゴラ・エボル",
+      emoji: "🍀",
+      landId: "hirameki",
+      sheetFrame: 76,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/clover-mandragora-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった クローバーマンドラゴラ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "clover-mandragora",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "clover-mandragora-lastevo",
+      name: "クローバーマンドラゴラ・ラスエボ",
+      emoji: "🍀",
+      landId: "hirameki",
+      sheetFrame: 77,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/clover-mandragora-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "クローバーマンドラゴラの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "lastevo",
+      chainId: "clover-mandragora",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "coral-bubble-crab",
+      name: "コーラルバブルクラブ",
+      emoji: "✨",
+      landId: "oto",
+      sheetFrame: 78,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/coral-bubble-crab.webp",
+      title: "ほのぼのマイペース",
+      description: "コーラルバブルクラブは おともの海の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "base",
+      chainId: "coral-bubble-crab",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "coral-bubble-crab-evolved",
+      name: "コーラルバブルクラブ・エボル",
+      emoji: "💎",
+      landId: "oto",
+      sheetFrame: 79,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/coral-bubble-crab-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった コーラルバブルクラブ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "evolved",
+      chainId: "coral-bubble-crab",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "coral-bubble-crab-lastevo",
+      name: "コーラルバブルクラブ・ラスエボ",
+      emoji: "🌟",
+      landId: "oto",
+      sheetFrame: 80,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/coral-bubble-crab-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "コーラルバブルクラブの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "lastevo",
+      chainId: "coral-bubble-crab",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "lantern-firefly",
+      name: "ランタンホタル",
+      emoji: "💎",
       landId: "ugokasu",
-      sheetFrame: 6,
-      uiIcon: "assets/ui/navian_6.png",
-      title: "くもばねウサギ",
-      description: "背中の小さな雲の羽根でふわっとジャンプ！風の向きを読むのがじょうずだよ。",
+      sheetFrame: 81,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/lantern-firefly.webp",
+      title: "ほのぼのマイペース",
+      description: "ランタンホタルは うごきの島の人気者。見つけたら タップしてあいさつしてね。",
       favoriteSpot: "空中庭園の花アーチ",
+      stage: "base",
+      chainId: "lantern-firefly",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "lantern-firefly-evolved",
+      name: "ランタンホタル・エボル",
+      emoji: "🎈",
+      landId: "ugokasu",
+      sheetFrame: 82,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/lantern-firefly-evolved.webp",
+      title: "しんかした すがた",
+      description: "ランタンホタルが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "evolved",
+      chainId: "lantern-firefly",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "lantern-firefly-lastevo",
+      name: "ランタンホタル・ラスエボ",
+      emoji: "💎",
+      landId: "ugokasu",
+      sheetFrame: 83,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/lantern-firefly-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ランタンホタル・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "lastevo",
+      chainId: "lantern-firefly",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "thunder-spark-fox",
+      name: "サンダースパークフォックス",
+      emoji: "☀️",
+      landId: "oto",
+      sheetFrame: 84,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/thunder-spark-fox.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "サンダースパークフォックスは おともの海の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "base",
+      chainId: "thunder-spark-fox",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "thunder-spark-fox-evolved",
+      name: "サンダースパークフォックス・エボル",
+      emoji: "☀️",
+      landId: "oto",
+      sheetFrame: 85,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/thunder-spark-fox-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった サンダースパークフォックス・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "evolved",
+      chainId: "thunder-spark-fox",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "thunder-spark-fox-lastevo",
+      name: "サンダースパークフォックス・ラスエボ",
+      emoji: "☀️",
+      landId: "oto",
+      sheetFrame: 86,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/thunder-spark-fox-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "サンダースパークフォックスの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "lastevo",
+      chainId: "thunder-spark-fox",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "moon-moth",
+      name: "月夜のモス",
+      emoji: "🌷",
+      landId: "hirameki",
+      sheetFrame: 87,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/moon-moth.webp",
+      title: "パークの新しいともだち",
+      description: "月夜のモスは ひらめき工房で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "base",
+      chainId: "moon-moth",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "moon-moth-evolved",
+      name: "月夜のモス・エボル",
+      emoji: "🍀",
+      landId: "hirameki",
+      sheetFrame: 88,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/moon-moth-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった 月夜のモス・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "moon-moth",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "moon-moth-lastevo",
+      name: "月夜のモス・ラスエボ",
+      emoji: "✨",
+      landId: "hirameki",
+      sheetFrame: 89,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/moon-moth-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "月夜のモスの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "lastevo",
+      chainId: "moon-moth",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "cloud-rain-rabbit",
+      name: "くもあめウサギ",
+      emoji: "🐰",
+      landId: "oboeru",
+      sheetFrame: 90,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/cloud-rain-rabbit.webp",
+      title: "ほのぼのマイペース",
+      description: "くもあめウサギは おぼえる遺跡の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "遺跡の広場",
+      stage: "base",
+      chainId: "cloud-rain-rabbit",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "cloud-rain-rabbit-evolved",
+      name: "くもあめウサギ・エボル",
+      emoji: "🐰",
+      landId: "oboeru",
+      sheetFrame: 91,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/cloud-rain-rabbit-evolved.webp",
+      title: "しんかした すがた",
+      description: "くもあめウサギが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "evolved",
+      chainId: "cloud-rain-rabbit",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "cloud-rain-rabbit-lastevo",
+      name: "くもあめウサギ・ラスエボ",
+      emoji: "🐰",
+      landId: "oboeru",
+      sheetFrame: 92,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/cloud-rain-rabbit-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "くもあめウサギの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "lastevo",
+      chainId: "cloud-rain-rabbit",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "honeycomb-bee",
+      name: "ハニカムビー",
+      emoji: "🎈",
+      landId: "hirameki",
+      sheetFrame: 93,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/honeycomb-bee.webp",
+      title: "みんなの人気者",
+      description: "ひらめき工房でのんびり暮らしている ハニカムビー。なでてもらうのが大好き！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "base",
+      chainId: "honeycomb-bee",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "honeycomb-bee-evolved",
+      name: "ハニカムビー・エボル",
+      emoji: "🍀",
+      landId: "hirameki",
+      sheetFrame: 94,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/honeycomb-bee-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ハニカムビー・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "工房のベランダ",
+      stage: "evolved",
+      chainId: "honeycomb-bee",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "honeycomb-bee-lastevo",
+      name: "ハニカムビー・ラスエボ",
+      emoji: "🌟",
+      landId: "hirameki",
+      sheetFrame: 95,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/honeycomb-bee-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ハニカムビーの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "honeycomb-bee",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "vine-chameleon",
+      name: "ヴァインカメレオン",
+      emoji: "🐢",
+      landId: "hirameki",
+      sheetFrame: 96,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/vine-chameleon.webp",
+      title: "やさしい森の子",
+      description: "ひらめき工房でのんびり暮らしている ヴァインカメレオン。なでてもらうのが大好き！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "base",
+      chainId: "vine-chameleon",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "vine-chameleon-evolved",
+      name: "ヴァインカメレオン・エボル",
+      emoji: "🐢",
+      landId: "hirameki",
+      sheetFrame: 97,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/vine-chameleon-evolved.webp",
+      title: "しんかした すがた",
+      description: "ヴァインカメレオンが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "vine-chameleon",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "vine-chameleon-lastevo",
+      name: "ヴァインカメレオン・ラスエボ",
+      emoji: "🐢",
+      landId: "hirameki",
+      sheetFrame: 98,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/vine-chameleon-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ヴァインカメレオン・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "lastevo",
+      chainId: "vine-chameleon",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "pebble-ram",
+      name: "こいしラム",
+      emoji: "🌟",
+      landId: "mitsukeru",
+      sheetFrame: 99,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/pebble-ram.webp",
+      title: "元気いっぱいのなかま",
+      description: "こいしラムは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "pebble-ram",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "pebble-ram-evolved",
+      name: "こいしラム・エボル",
+      emoji: "🍀",
+      landId: "mitsukeru",
+      sheetFrame: 100,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/pebble-ram-evolved.webp",
+      title: "しんかした すがた",
+      description: "こいしラムが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "evolved",
+      chainId: "pebble-ram",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "pebble-ram-lastevo",
+      name: "こいしラム・ラスエボ",
+      emoji: "🎈",
+      landId: "mitsukeru",
+      sheetFrame: 101,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/pebble-ram-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "こいしラムの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "lastevo",
+      chainId: "pebble-ram",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "ember-lantern-salamander",
+      name: "エンバーランタン・サラマンダー",
+      emoji: "🌟",
+      landId: "ugokasu",
+      sheetFrame: 102,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/ember-lantern-salamander.webp",
+      title: "パークの新しいともだち",
+      description: "エンバーランタン・サラマンダーは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "ember-lantern-salamander",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "ember-lantern-salamander-evolved",
+      name: "エンバーランタン・サラマンダー・エボル",
+      emoji: "🍀",
+      landId: "ugokasu",
+      sheetFrame: 103,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/ember-lantern-salamander-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった エンバーランタン・サラマンダー・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "ember-lantern-salamander",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "ember-lantern-salamander-lastevo",
+      name: "エンバーランタン・サラマンダー・ラスエボ",
+      emoji: "🔮",
+      landId: "ugokasu",
+      sheetFrame: 104,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/ember-lantern-salamander-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく エンバーランタン・サラマンダー・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "lastevo",
+      chainId: "ember-lantern-salamander",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "dusk-feather-owl",
+      name: "たそがれフクロウ",
+      emoji: "🦉",
+      landId: "mitsukeru",
+      sheetFrame: 105,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/dusk-feather-owl.webp",
+      title: "元気いっぱいのなかま",
+      description: "たそがれフクロウは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "dusk-feather-owl",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "dusk-feather-owl-evolved",
+      name: "たそがれフクロウ・エボル",
+      emoji: "🦉",
+      landId: "mitsukeru",
+      sheetFrame: 106,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/dusk-feather-owl-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった たそがれフクロウ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "evolved",
+      chainId: "dusk-feather-owl",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "dusk-feather-owl-lastevo",
+      name: "たそがれフクロウ・ラスエボ",
+      emoji: "🦉",
+      landId: "mitsukeru",
+      sheetFrame: 107,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/dusk-feather-owl-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "たそがれフクロウの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "lastevo",
+      chainId: "dusk-feather-owl",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "rainbow-shell-snail",
+      name: "レインボーシェル・スネイル",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 108,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/rainbow-shell-snail.webp",
+      title: "パークの新しいともだち",
+      description: "レインボーシェル・スネイルは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "rainbow-shell-snail",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "rainbow-shell-snail-evolved",
+      name: "レインボーシェル・スネイル・エボル",
+      emoji: "🍀",
+      landId: "oto",
+      sheetFrame: 109,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/rainbow-shell-snail-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった レインボーシェル・スネイル・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "evolved",
+      chainId: "rainbow-shell-snail",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "rainbow-shell-snail-lastevo",
+      name: "レインボーシェル・スネイル・ラスエボ",
+      emoji: "🍀",
+      landId: "oto",
+      sheetFrame: 110,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/rainbow-shell-snail-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく レインボーシェル・スネイル・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "lastevo",
+      chainId: "rainbow-shell-snail",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "puddle-mudling",
+      name: "みずたまりマドリン",
+      emoji: "💧",
+      landId: "ugokasu",
+      sheetFrame: 111,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/puddle-mudling.webp",
+      title: "ほのぼのマイペース",
+      description: "みずたまりマドリンは うごきの島の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "base",
+      chainId: "puddle-mudling",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "puddle-mudling-evolved",
+      name: "みずたまりマドリン・エボル",
+      emoji: "💧",
+      landId: "ugokasu",
+      sheetFrame: 112,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/puddle-mudling-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった みずたまりマドリン・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "evolved",
+      chainId: "puddle-mudling",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "puddle-mudling-lastevo",
+      name: "みずたまりマドリン・ラスエボ",
+      emoji: "💧",
+      landId: "ugokasu",
+      sheetFrame: 113,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/puddle-mudling-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "みずたまりマドリンの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "lastevo",
+      chainId: "puddle-mudling",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "shadow-crest-ferret",
+      name: "シャドウクレストフェレット",
+      emoji: "🐾",
+      landId: "oboeru",
+      sheetFrame: 114,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/shadow-crest-ferret.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "シャドウクレストフェレットは おぼえる遺跡の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "遺跡の広場",
+      stage: "base",
+      chainId: "shadow-crest-ferret",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "shadow-crest-ferret-evolved",
+      name: "シャドウクレストフェレット・エボル",
+      emoji: "🍀",
+      landId: "oboeru",
+      sheetFrame: 115,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/shadow-crest-ferret-evolved.webp",
+      title: "しんかした すがた",
+      description: "シャドウクレストフェレットが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "shadow-crest-ferret",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "shadow-crest-ferret-lastevo",
+      name: "シャドウクレストフェレット・ラスエボ",
+      emoji: "🐾",
+      landId: "oboeru",
+      sheetFrame: 116,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/shadow-crest-ferret-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "シャドウクレストフェレットの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "lastevo",
+      chainId: "shadow-crest-ferret",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "bubblefin-frog",
+      name: "バブルフィンカエル",
+      emoji: "🐸",
+      landId: "oto",
+      sheetFrame: 117,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/bubblefin-frog.webp",
+      title: "パークの新しいともだち",
+      description: "バブルフィンカエルは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "bubblefin-frog",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "bubblefin-frog-evolved",
+      name: "バブルフィンカエル・エボル",
+      emoji: "🐸",
+      landId: "oto",
+      sheetFrame: 118,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/bubblefin-frog-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった バブルフィンカエル・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "evolved",
+      chainId: "bubblefin-frog",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "bubblefin-frog-lastevo",
+      name: "バブルフィンカエル・ラスエボ",
+      emoji: "🐸",
+      landId: "oto",
+      sheetFrame: 119,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/bubblefin-frog-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "バブルフィンカエルの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "lastevo",
+      chainId: "bubblefin-frog",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "peach-puff-panda",
+      name: "ピーチパフパンダ",
+      emoji: "🐼",
+      landId: "oto",
+      sheetFrame: 120,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/peach-puff-panda.webp",
+      title: "元気いっぱいのなかま",
+      description: "ピーチパフパンダは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "peach-puff-panda",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "peach-puff-panda-evolved",
+      name: "ピーチパフパンダ・エボル",
+      emoji: "🐼",
+      landId: "oto",
+      sheetFrame: 121,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/peach-puff-panda-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ピーチパフパンダ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "evolved",
+      chainId: "peach-puff-panda",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "peach-puff-panda-lastevo",
+      name: "ピーチパフパンダ・ラスエボ",
+      emoji: "🐼",
+      landId: "oto",
+      sheetFrame: 122,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/peach-puff-panda-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ピーチパフパンダ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "lastevo",
+      chainId: "peach-puff-panda",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sprout-shell-turtle",
+      name: "スプラウトシェルカメ",
+      emoji: "🐢",
+      landId: "oboeru",
+      sheetFrame: 123,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sprout-shell-turtle.webp",
+      title: "ほのぼのマイペース",
+      description: "スプラウトシェルカメは おぼえる遺跡の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "遺跡の広場",
+      stage: "base",
+      chainId: "sprout-shell-turtle",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "sprout-shell-turtle-evolved",
+      name: "スプラウトシェルカメ・エボル",
+      emoji: "🐢",
+      landId: "oboeru",
+      sheetFrame: 124,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sprout-shell-turtle-evolved.webp",
+      title: "しんかした すがた",
+      description: "スプラウトシェルカメが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "evolved",
+      chainId: "sprout-shell-turtle",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "sprout-shell-turtle-lastevo",
+      name: "スプラウトシェルカメ・ラスエボ",
+      emoji: "🐢",
+      landId: "oboeru",
+      sheetFrame: 125,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sprout-shell-turtle-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "スプラウトシェルカメの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "lastevo",
+      chainId: "sprout-shell-turtle",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "ribbon-tailed-mouse",
+      name: "リボンテイルねずみ",
+      emoji: "🍀",
+      landId: "oboeru",
+      sheetFrame: 126,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/ribbon-tailed-mouse.webp",
+      title: "パークの新しいともだち",
+      description: "リボンテイルねずみは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "ribbon-tailed-mouse",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "ribbon-tailed-mouse-evolved",
+      name: "リボンテイルねずみ・エボル",
+      emoji: "💎",
+      landId: "oboeru",
+      sheetFrame: 127,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/ribbon-tailed-mouse-evolved.webp",
+      title: "しんかした すがた",
+      description: "リボンテイルねずみが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "ribbon-tailed-mouse",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "ribbon-tailed-mouse-lastevo",
+      name: "リボンテイルねずみ・ラスエボ",
+      emoji: "🐾",
+      landId: "oboeru",
+      sheetFrame: 128,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/ribbon-tailed-mouse-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "リボンテイルねずみの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "lastevo",
+      chainId: "ribbon-tailed-mouse",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "honeydrop-bear",
+      name: "ハニードロップベア",
+      emoji: "🍯",
+      landId: "ugokasu",
+      sheetFrame: 129,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/honeydrop-bear.webp",
+      title: "みんなの人気者",
+      description: "うごきの島でのんびり暮らしている ハニードロップベア。なでてもらうのが大好き！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "base",
+      chainId: "honeydrop-bear",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "honeydrop-bear-evolved",
+      name: "ハニードロップベア・エボル",
+      emoji: "🍯",
+      landId: "ugokasu",
+      sheetFrame: 130,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/honeydrop-bear-evolved.webp",
+      title: "しんかした すがた",
+      description: "ハニードロップベアが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "honeydrop-bear",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "honeydrop-bear-lastevo",
+      name: "ハニードロップベア・ラスエボ",
+      emoji: "🍯",
+      landId: "ugokasu",
+      sheetFrame: 131,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/honeydrop-bear-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ハニードロップベア・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "lastevo",
+      chainId: "honeydrop-bear",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "shadow-crest-lynx",
+      name: "シャドウクレストリンクス",
+      emoji: "🕊️",
+      landId: "hirameki",
+      sheetFrame: 132,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/shadow-crest-lynx.webp",
+      title: "元気いっぱいのなかま",
+      description: "シャドウクレストリンクスは ひらめき工房で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "base",
+      chainId: "shadow-crest-lynx",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "shadow-crest-lynx-evolved",
+      name: "シャドウクレストリンクス・エボル",
+      emoji: "🕊️",
+      landId: "hirameki",
+      sheetFrame: 133,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/shadow-crest-lynx-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった シャドウクレストリンクス・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "shadow-crest-lynx",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "shadow-crest-lynx-lastevo",
+      name: "シャドウクレストリンクス・ラスエボ",
+      emoji: "🕊️",
+      landId: "hirameki",
+      sheetFrame: 134,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/shadow-crest-lynx-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく シャドウクレストリンクス・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "shadow-crest-lynx",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "cobalt-blade-mantis",
+      name: "コバルトブレードカマキリ",
+      emoji: "🍀",
+      landId: "ugokasu",
+      sheetFrame: 135,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/cobalt-blade-mantis.webp",
+      title: "ほのぼのマイペース",
+      description: "コバルトブレードカマキリは うごきの島の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "base",
+      chainId: "cobalt-blade-mantis",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "cobalt-blade-mantis-evolved",
+      name: "コバルトブレードカマキリ・エボル",
+      emoji: "💎",
+      landId: "ugokasu",
+      sheetFrame: 136,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/cobalt-blade-mantis-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった コバルトブレードカマキリ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "evolved",
+      chainId: "cobalt-blade-mantis",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "cobalt-blade-mantis-lastevo",
+      name: "コバルトブレードカマキリ・ラスエボ",
+      emoji: "🎈",
+      landId: "ugokasu",
+      sheetFrame: 137,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/cobalt-blade-mantis-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "コバルトブレードカマキリの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "lastevo",
+      chainId: "cobalt-blade-mantis",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "stormhorn-kid",
+      name: "ストームホーンキッド",
+      emoji: "✨",
+      landId: "kirikae",
+      sheetFrame: 138,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/stormhorn-kid.webp",
+      title: "元気いっぱいのなかま",
+      description: "ストームホーンキッドは きりかえサーカスで出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "base",
+      chainId: "stormhorn-kid",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "stormhorn-kid-evolved",
+      name: "ストームホーンキッド・エボル",
+      emoji: "🔮",
+      landId: "kirikae",
+      sheetFrame: 139,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/stormhorn-kid-evolved.webp",
+      title: "しんかした すがた",
+      description: "ストームホーンキッドが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "evolved",
+      chainId: "stormhorn-kid",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "stormhorn-kid-lastevo",
+      name: "ストームホーンキッド・ラスエボ",
+      emoji: "💎",
+      landId: "kirikae",
+      sheetFrame: 140,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/stormhorn-kid-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ストームホーンキッドの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "stormhorn-kid",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "emberwing-raven",
+      name: "エンバーウィングレイヴン",
+      emoji: "✨",
+      landId: "kirikae",
+      sheetFrame: 141,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/emberwing-raven.webp",
+      title: "やさしい森の子",
+      description: "きりかえサーカスでのんびり暮らしている エンバーウィングレイヴン。なでてもらうのが大好き！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "base",
+      chainId: "emberwing-raven",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "emberwing-raven-evolved",
+      name: "エンバーウィングレイヴン・エボル",
+      emoji: "💎",
+      landId: "kirikae",
+      sheetFrame: 142,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/emberwing-raven-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった エンバーウィングレイヴン・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "evolved",
+      chainId: "emberwing-raven",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "emberwing-raven-lastevo",
+      name: "エンバーウィングレイヴン・ラスエボ",
+      emoji: "🍀",
+      landId: "kirikae",
+      sheetFrame: 143,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/emberwing-raven-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく エンバーウィングレイヴン・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "emberwing-raven",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "frostfang-weasel",
+      name: "フロストファングイタチ",
+      emoji: "🧊",
+      landId: "mitsukeru",
+      sheetFrame: 144,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/frostfang-weasel.webp",
+      title: "やさしい森の子",
+      description: "みつける森でのんびり暮らしている フロストファングイタチ。なでてもらうのが大好き！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "base",
+      chainId: "frostfang-weasel",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "frostfang-weasel-evolved",
+      name: "フロストファングイタチ・エボル",
+      emoji: "🧊",
+      landId: "mitsukeru",
+      sheetFrame: 145,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/frostfang-weasel-evolved.webp",
+      title: "しんかした すがた",
+      description: "フロストファングイタチが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "evolved",
+      chainId: "frostfang-weasel",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "frostfang-weasel-lastevo",
+      name: "フロストファングイタチ・ラスエボ",
+      emoji: "🧊",
+      landId: "mitsukeru",
+      sheetFrame: 146,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/frostfang-weasel-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく フロストファングイタチ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "lastevo",
+      chainId: "frostfang-weasel",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "ironleaf-panther",
+      name: "アイアンリーフパンサー",
+      emoji: "🍃",
+      landId: "oto",
+      sheetFrame: 147,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/ironleaf-panther.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "アイアンリーフパンサーは おともの海の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "base",
+      chainId: "ironleaf-panther",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "ironleaf-panther-evolved",
+      name: "アイアンリーフパンサー・エボル",
+      emoji: "🍃",
+      landId: "oto",
+      sheetFrame: 148,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/ironleaf-panther-evolved.webp",
+      title: "しんかした すがた",
+      description: "アイアンリーフパンサーが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "evolved",
+      chainId: "ironleaf-panther",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "ironleaf-panther-lastevo",
+      name: "アイアンリーフパンサー・ラスエボ",
+      emoji: "🍃",
+      landId: "oto",
+      sheetFrame: 149,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/ironleaf-panther-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "アイアンリーフパンサーの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "lastevo",
+      chainId: "ironleaf-panther",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "prism-tail-drake",
+      name: "プリズムテイルドレイク",
+      emoji: "🌷",
+      landId: "hirameki",
+      sheetFrame: 150,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/prism-tail-drake.webp",
+      title: "ほのぼのマイペース",
+      description: "プリズムテイルドレイクは ひらめき工房の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "工房のベランダ",
+      stage: "base",
+      chainId: "prism-tail-drake",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "prism-tail-drake-evolved",
+      name: "プリズムテイルドレイク・エボル",
+      emoji: "🌟",
+      landId: "hirameki",
+      sheetFrame: 151,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/prism-tail-drake-evolved.webp",
+      title: "しんかした すがた",
+      description: "プリズムテイルドレイクが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "prism-tail-drake",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "prism-tail-drake-lastevo",
+      name: "プリズムテイルドレイク・ラスエボ",
+      emoji: "🔮",
+      landId: "hirameki",
+      sheetFrame: 152,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/prism-tail-drake-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "プリズムテイルドレイクの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "prism-tail-drake",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "thunderclaw-ram",
+      name: "サンダークローラム",
+      emoji: "☀️",
+      landId: "mitsukeru",
+      sheetFrame: 153,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/thunderclaw-ram.webp",
+      title: "元気いっぱいのなかま",
+      description: "サンダークローラムは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "thunderclaw-ram",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "thunderclaw-ram-evolved",
+      name: "サンダークローラム・エボル",
+      emoji: "☀️",
+      landId: "mitsukeru",
+      sheetFrame: 154,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/thunderclaw-ram-evolved.webp",
+      title: "しんかした すがた",
+      description: "サンダークローラムが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "evolved",
+      chainId: "thunderclaw-ram",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "thunderclaw-ram-lastevo",
+      name: "サンダークローラム・ラスエボ",
+      emoji: "☀️",
+      landId: "mitsukeru",
+      sheetFrame: 155,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/thunderclaw-ram-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "サンダークローラムの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "lastevo",
+      chainId: "thunderclaw-ram",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "duskblade-fox",
+      name: "ダスクブレードフォックス",
+      emoji: "🍀",
+      landId: "oboeru",
+      sheetFrame: 156,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/duskblade-fox.webp",
+      title: "パークの新しいともだち",
+      description: "ダスクブレードフォックスは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "duskblade-fox",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "duskblade-fox-evolved",
+      name: "ダスクブレードフォックス・エボル",
+      emoji: "🐾",
+      landId: "oboeru",
+      sheetFrame: 157,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/duskblade-fox-evolved.webp",
+      title: "しんかした すがた",
+      description: "ダスクブレードフォックスが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "evolved",
+      chainId: "duskblade-fox",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "duskblade-fox-lastevo",
+      name: "ダスクブレードフォックス・ラスエボ",
+      emoji: "🌷",
+      landId: "oboeru",
+      sheetFrame: 158,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/duskblade-fox-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ダスクブレードフォックス・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "遺跡の広場",
+      stage: "lastevo",
+      chainId: "duskblade-fox",
       traits: {
         mainColor: "ピンク",
         horns: 0,
         hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "glacier-crest-hawk",
+      name: "グレイシャークレストホーク",
+      emoji: "🌷",
+      landId: "hirameki",
+      sheetFrame: 159,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/glacier-crest-hawk.webp",
+      title: "やさしい森の子",
+      description: "ひらめき工房でのんびり暮らしている グレイシャークレストホーク。なでてもらうのが大好き！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "base",
+      chainId: "glacier-crest-hawk",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "glacier-crest-hawk-evolved",
+      name: "グレイシャークレストホーク・エボル",
+      emoji: "🐾",
+      landId: "hirameki",
+      sheetFrame: 160,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/glacier-crest-hawk-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった グレイシャークレストホーク・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "glacier-crest-hawk",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "glacier-crest-hawk-lastevo",
+      name: "グレイシャークレストホーク・ラスエボ",
+      emoji: "✨",
+      landId: "hirameki",
+      sheetFrame: 161,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/glacier-crest-hawk-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "グレイシャークレストホークの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "glacier-crest-hawk",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "skyfin-shark",
+      name: "スカイフィンシャーク",
+      emoji: "🎈",
+      landId: "kirikae",
+      sheetFrame: 162,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/skyfin-shark.webp",
+      title: "やさしい森の子",
+      description: "きりかえサーカスでのんびり暮らしている スカイフィンシャーク。なでてもらうのが大好き！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "base",
+      chainId: "skyfin-shark",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "skyfin-shark-evolved",
+      name: "スカイフィンシャーク・エボル",
+      emoji: "🔮",
+      landId: "kirikae",
+      sheetFrame: 163,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/skyfin-shark-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった スカイフィンシャーク・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "evolved",
+      chainId: "skyfin-shark",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "skyfin-shark-lastevo",
+      name: "スカイフィンシャーク・ラスエボ",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 164,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/skyfin-shark-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく スカイフィンシャーク・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "lastevo",
+      chainId: "skyfin-shark",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "aurora-shell-lizard",
+      name: "オーロラシェルリザード",
+      emoji: "🌈",
+      landId: "oboeru",
+      sheetFrame: 165,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/aurora-shell-lizard.webp",
+      title: "みんなの人気者",
+      description: "おぼえる遺跡でのんびり暮らしている オーロラシェルリザード。なでてもらうのが大好き！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "base",
+      chainId: "aurora-shell-lizard",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "aurora-shell-lizard-evolved",
+      name: "オーロラシェルリザード・エボル",
+      emoji: "🌈",
+      landId: "oboeru",
+      sheetFrame: 166,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/aurora-shell-lizard-evolved.webp",
+      title: "しんかした すがた",
+      description: "オーロラシェルリザードが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "evolved",
+      chainId: "aurora-shell-lizard",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "aurora-shell-lizard-lastevo",
+      name: "オーロラシェルリザード・ラスエボ",
+      emoji: "🌈",
+      landId: "oboeru",
+      sheetFrame: 167,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/aurora-shell-lizard-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく オーロラシェルリザード・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "lastevo",
+      chainId: "aurora-shell-lizard",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "whispering-mask-imp",
+      name: "ささやきマスクインプ",
+      emoji: "🌟",
+      landId: "kirikae",
+      sheetFrame: 168,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/whispering-mask-imp.webp",
+      title: "やさしい森の子",
+      description: "きりかえサーカスでのんびり暮らしている ささやきマスクインプ。なでてもらうのが大好き！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "base",
+      chainId: "whispering-mask-imp",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "whispering-mask-imp-evolved",
+      name: "ささやきマスクインプ・エボル",
+      emoji: "💎",
+      landId: "kirikae",
+      sheetFrame: 169,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/whispering-mask-imp-evolved.webp",
+      title: "しんかした すがた",
+      description: "ささやきマスクインプが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "evolved",
+      chainId: "whispering-mask-imp",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "whispering-mask-imp-lastevo",
+      name: "ささやきマスクインプ・ラスエボ",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 170,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/whispering-mask-imp-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ささやきマスクインプの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "whispering-mask-imp",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "lantern-eye-moth",
+      name: "ランタンアイモス",
+      emoji: "🔮",
+      landId: "hirameki",
+      sheetFrame: 171,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/lantern-eye-moth.webp",
+      title: "ほのぼのマイペース",
+      description: "ランタンアイモスは ひらめき工房の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "工房のベランダ",
+      stage: "base",
+      chainId: "lantern-eye-moth",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "lantern-eye-moth-evolved",
+      name: "ランタンアイモス・エボル",
+      emoji: "🎈",
+      landId: "hirameki",
+      sheetFrame: 172,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/lantern-eye-moth-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ランタンアイモス・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "lantern-eye-moth",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "lantern-eye-moth-lastevo",
+      name: "ランタンアイモス・ラスエボ",
+      emoji: "✨",
+      landId: "hirameki",
+      sheetFrame: 173,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/lantern-eye-moth-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ランタンアイモスの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "lantern-eye-moth",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "hollow-hat-scarecrow",
+      name: "ホロウハットかかし",
+      emoji: "✨",
+      landId: "oboeru",
+      sheetFrame: 174,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/hollow-hat-scarecrow.webp",
+      title: "ほのぼのマイペース",
+      description: "ホロウハットかかしは おぼえる遺跡の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "遺跡の広場",
+      stage: "base",
+      chainId: "hollow-hat-scarecrow",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "hollow-hat-scarecrow-evolved",
+      name: "ホロウハットかかし・エボル",
+      emoji: "🍀",
+      landId: "oboeru",
+      sheetFrame: 175,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/hollow-hat-scarecrow-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ホロウハットかかし・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "hollow-hat-scarecrow",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "hollow-hat-scarecrow-lastevo",
+      name: "ホロウハットかかし・ラスエボ",
+      emoji: "🍀",
+      landId: "oboeru",
+      sheetFrame: 176,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/hollow-hat-scarecrow-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ホロウハットかかしの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "lastevo",
+      chainId: "hollow-hat-scarecrow",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "root-tangle-goblin",
+      name: "ルートタングルゴブリン",
+      emoji: "🍀",
+      landId: "ugokasu",
+      sheetFrame: 177,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/root-tangle-goblin.webp",
+      title: "ほのぼのマイペース",
+      description: "ルートタングルゴブリンは うごきの島の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "base",
+      chainId: "root-tangle-goblin",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "root-tangle-goblin-evolved",
+      name: "ルートタングルゴブリン・エボル",
+      emoji: "🍀",
+      landId: "ugokasu",
+      sheetFrame: 178,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/root-tangle-goblin-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ルートタングルゴブリン・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "root-tangle-goblin",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "root-tangle-goblin-lastevo",
+      name: "ルートタングルゴブリン・ラスエボ",
+      emoji: "🌷",
+      landId: "ugokasu",
+      sheetFrame: 179,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/root-tangle-goblin-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ルートタングルゴブリンの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "lastevo",
+      chainId: "root-tangle-goblin",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "pond-mirror-spirit",
+      name: "みずうみミラー精霊",
+      emoji: "💧",
+      landId: "oboeru",
+      sheetFrame: 180,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/pond-mirror-spirit.webp",
+      title: "やさしい森の子",
+      description: "おぼえる遺跡でのんびり暮らしている みずうみミラー精霊。なでてもらうのが大好き！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "base",
+      chainId: "pond-mirror-spirit",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "pond-mirror-spirit-evolved",
+      name: "みずうみミラー精霊・エボル",
+      emoji: "💧",
+      landId: "oboeru",
+      sheetFrame: 181,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/pond-mirror-spirit-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった みずうみミラー精霊・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "遺跡の広場",
+      stage: "evolved",
+      chainId: "pond-mirror-spirit",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "pond-mirror-spirit-lastevo",
+      name: "みずうみミラー精霊・ラスエボ",
+      emoji: "💧",
+      landId: "oboeru",
+      sheetFrame: 182,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/pond-mirror-spirit-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "みずうみミラー精霊の さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "lastevo",
+      chainId: "pond-mirror-spirit",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "shadow-puppet-cat",
+      name: "シャドウあやつりネコ",
+      emoji: "🐱",
+      landId: "ugokasu",
+      sheetFrame: 183,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/shadow-puppet-cat.webp",
+      title: "ほのぼのマイペース",
+      description: "シャドウあやつりネコは うごきの島の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "base",
+      chainId: "shadow-puppet-cat",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "shadow-puppet-cat-evolved",
+      name: "シャドウあやつりネコ・エボル",
+      emoji: "🐱",
+      landId: "ugokasu",
+      sheetFrame: 184,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/shadow-puppet-cat-evolved.webp",
+      title: "しんかした すがた",
+      description: "シャドウあやつりネコが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "shadow-puppet-cat",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "shadow-puppet-cat-lastevo",
+      name: "シャドウあやつりネコ・ラスエボ",
+      emoji: "🐱",
+      landId: "ugokasu",
+      sheetFrame: 185,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/shadow-puppet-cat-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "シャドウあやつりネコの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "lastevo",
+      chainId: "shadow-puppet-cat",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "moonlit-wisp",
+      name: "月あかりウィスプ",
+      emoji: "🎈",
+      landId: "ugokasu",
+      sheetFrame: 186,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/moonlit-wisp.webp",
+      title: "ほのぼのマイペース",
+      description: "月あかりウィスプは うごきの島の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "base",
+      chainId: "moonlit-wisp",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "moonlit-wisp-evolved",
+      name: "月あかりウィスプ・エボル",
+      emoji: "✨",
+      landId: "ugokasu",
+      sheetFrame: 187,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/moonlit-wisp-evolved.webp",
+      title: "しんかした すがた",
+      description: "月あかりウィスプが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "moonlit-wisp",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "moonlit-wisp-lastevo",
+      name: "月あかりウィスプ・ラスエボ",
+      emoji: "🐾",
+      landId: "ugokasu",
+      sheetFrame: 188,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/moonlit-wisp-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく 月あかりウィスプ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "lastevo",
+      chainId: "moonlit-wisp",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "candy-coral-slug",
+      name: "キャンディコーラルナメクジ",
+      emoji: "🍬",
+      landId: "mitsukeru",
+      sheetFrame: 189,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/candy-coral-slug.webp",
+      title: "やさしい森の子",
+      description: "みつける森でのんびり暮らしている キャンディコーラルナメクジ。なでてもらうのが大好き！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "base",
+      chainId: "candy-coral-slug",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "candy-coral-slug-evolved",
+      name: "キャンディコーラルナメクジ・エボル",
+      emoji: "🍬",
+      landId: "mitsukeru",
+      sheetFrame: 190,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/candy-coral-slug-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった キャンディコーラルナメクジ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "evolved",
+      chainId: "candy-coral-slug",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "candy-coral-slug-lastevo",
+      name: "キャンディコーラルナメクジ・ラスエボ",
+      emoji: "🍬",
+      landId: "mitsukeru",
+      sheetFrame: 191,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/candy-coral-slug-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく キャンディコーラルナメクジ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "lastevo",
+      chainId: "candy-coral-slug",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "cogwheel-beetle",
+      name: "コグホイール甲虫",
+      emoji: "🎈",
+      landId: "kirikae",
+      sheetFrame: 192,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/cogwheel-beetle.webp",
+      title: "元気いっぱいのなかま",
+      description: "コグホイール甲虫は きりかえサーカスで出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "base",
+      chainId: "cogwheel-beetle",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "cogwheel-beetle-evolved",
+      name: "コグホイール甲虫・エボル",
+      emoji: "✨",
+      landId: "kirikae",
+      sheetFrame: 193,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/cogwheel-beetle-evolved.webp",
+      title: "しんかした すがた",
+      description: "コグホイール甲虫が しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "evolved",
+      chainId: "cogwheel-beetle",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "cogwheel-beetle-lastevo",
+      name: "コグホイール甲虫・ラスエボ",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 194,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/cogwheel-beetle-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく コグホイール甲虫・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "大サーカステントの前",
+      stage: "lastevo",
+      chainId: "cogwheel-beetle",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "paper-crane-spirit",
+      name: "ペーパーつる精霊",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 195,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/paper-crane-spirit.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "ペーパーつる精霊は きりかえサーカスの人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "base",
+      chainId: "paper-crane-spirit",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "paper-crane-spirit-evolved",
+      name: "ペーパーつる精霊・エボル",
+      emoji: "🌟",
+      landId: "kirikae",
+      sheetFrame: 196,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/paper-crane-spirit-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ペーパーつる精霊・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "evolved",
+      chainId: "paper-crane-spirit",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "paper-crane-spirit-lastevo",
+      name: "ペーパーつる精霊・ラスエボ",
+      emoji: "🎈",
+      landId: "kirikae",
+      sheetFrame: 197,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/paper-crane-spirit-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ペーパーつる精霊・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "lastevo",
+      chainId: "paper-crane-spirit",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "mossy-porcupine",
+      name: "モッシーヤマアラシ",
+      emoji: "🌊",
+      landId: "oto",
+      sheetFrame: 198,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/mossy-porcupine.webp",
+      title: "みんなの人気者",
+      description: "おともの海でのんびり暮らしている モッシーヤマアラシ。なでてもらうのが大好き！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "base",
+      chainId: "mossy-porcupine",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "mossy-porcupine-evolved",
+      name: "モッシーヤマアラシ・エボル",
+      emoji: "🌊",
+      landId: "oto",
+      sheetFrame: 199,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/mossy-porcupine-evolved.webp",
+      title: "しんかした すがた",
+      description: "モッシーヤマアラシが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "evolved",
+      chainId: "mossy-porcupine",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "mossy-porcupine-lastevo",
+      name: "モッシーヤマアラシ・ラスエボ",
+      emoji: "🌊",
+      landId: "oto",
+      sheetFrame: 200,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/mossy-porcupine-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく モッシーヤマアラシ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "lastevo",
+      chainId: "mossy-porcupine",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "violet-reef-seahorse",
+      name: "ヴァイオレットリーフタツノオトシゴ",
+      emoji: "🕊️",
+      landId: "ugokasu",
+      sheetFrame: 201,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/violet-reef-seahorse.webp",
+      title: "元気いっぱいのなかま",
+      description: "ヴァイオレットリーフタツノオトシゴは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "violet-reef-seahorse",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "violet-reef-seahorse-evolved",
+      name: "ヴァイオレットリーフタツノオトシゴ・エボル",
+      emoji: "🕊️",
+      landId: "ugokasu",
+      sheetFrame: 202,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/violet-reef-seahorse-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ヴァイオレットリーフタツノオトシゴ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "violet-reef-seahorse",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "violet-reef-seahorse-lastevo",
+      name: "ヴァイオレットリーフタツノオトシゴ・ラスエボ",
+      emoji: "🕊️",
+      landId: "ugokasu",
+      sheetFrame: 203,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/violet-reef-seahorse-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ヴァイオレットリーフタツノオトシゴ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "lastevo",
+      chainId: "violet-reef-seahorse",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "gearbit-mouse",
+      name: "ギアビットねずみ",
+      emoji: "🍀",
+      landId: "oboeru",
+      sheetFrame: 204,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/gearbit-mouse.webp",
+      title: "元気いっぱいのなかま",
+      description: "ギアビットねずみは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "gearbit-mouse",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "gearbit-mouse-evolved",
+      name: "ギアビットねずみ・エボル",
+      emoji: "✨",
+      landId: "oboeru",
+      sheetFrame: 205,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/gearbit-mouse-evolved.webp",
+      title: "しんかした すがた",
+      description: "ギアビットねずみが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "gearbit-mouse",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "gearbit-mouse-lastevo",
+      name: "ギアビットねずみ・ラスエボ",
+      emoji: "💎",
+      landId: "oboeru",
+      sheetFrame: 206,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/gearbit-mouse-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ギアビットねずみの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "lastevo",
+      chainId: "gearbit-mouse",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "steam-sprocket-mole",
+      name: "スチームスプロケット・モグラ",
+      emoji: "🌟",
+      landId: "ugokasu",
+      sheetFrame: 207,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/steam-sprocket-mole.webp",
+      title: "元気いっぱいのなかま",
+      description: "スチームスプロケット・モグラは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "steam-sprocket-mole",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "steam-sprocket-mole-evolved",
+      name: "スチームスプロケット・モグラ・エボル",
+      emoji: "🍀",
+      landId: "ugokasu",
+      sheetFrame: 208,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/steam-sprocket-mole-evolved.webp",
+      title: "しんかした すがた",
+      description: "スチームスプロケット・モグラが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "steam-sprocket-mole",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "steam-sprocket-mole-lastevo",
+      name: "スチームスプロケット・モグラ・ラスエボ",
+      emoji: "🔮",
+      landId: "ugokasu",
+      sheetFrame: 209,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/steam-sprocket-mole-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "スチームスプロケット・モグラの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "lastevo",
+      chainId: "steam-sprocket-mole",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "rivet-bloom-beetle",
+      name: "リベットブルーム甲虫",
+      emoji: "🍀",
+      landId: "hirameki",
+      sheetFrame: 210,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/rivet-bloom-beetle.webp",
+      title: "元気いっぱいのなかま",
+      description: "リベットブルーム甲虫は ひらめき工房で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "base",
+      chainId: "rivet-bloom-beetle",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "rivet-bloom-beetle-evolved",
+      name: "リベットブルーム甲虫・エボル",
+      emoji: "🔮",
+      landId: "hirameki",
+      sheetFrame: 211,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/rivet-bloom-beetle-evolved.webp",
+      title: "しんかした すがた",
+      description: "リベットブルーム甲虫が しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "evolved",
+      chainId: "rivet-bloom-beetle",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "rivet-bloom-beetle-lastevo",
+      name: "リベットブルーム甲虫・ラスエボ",
+      emoji: "✨",
+      landId: "hirameki",
+      sheetFrame: 212,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/rivet-bloom-beetle-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "リベットブルーム甲虫の さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "rivet-bloom-beetle",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "hoshizora-penguin",
+      name: "ほしぞらペンギン",
+      emoji: "🐧",
+      landId: "kirikae",
+      sheetFrame: 213,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/hoshizora-penguin.webp",
+      title: "パークの新しいともだち",
+      description: "ほしぞらペンギンは きりかえサーカスで出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "base",
+      chainId: "hoshizora-penguin",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "hoshizora-penguin-evolved",
+      name: "ほしぞらペンギン・エボル",
+      emoji: "🐧",
+      landId: "kirikae",
+      sheetFrame: 214,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/hoshizora-penguin-evolved.webp",
+      title: "しんかした すがた",
+      description: "ほしぞらペンギンが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "evolved",
+      chainId: "hoshizora-penguin",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "hoshizora-penguin-lastevo",
+      name: "ほしぞらペンギン・ラスエボ",
+      emoji: "🐧",
+      landId: "kirikae",
+      sheetFrame: 215,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/hoshizora-penguin-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ほしぞらペンギン・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "lastevo",
+      chainId: "hoshizora-penguin",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "sango-octopus",
+      name: "サンゴタコ",
+      emoji: "🐙",
+      landId: "mitsukeru",
+      sheetFrame: 216,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sango-octopus.webp",
+      title: "元気いっぱいのなかま",
+      description: "サンゴタコは みつける森で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "base",
+      chainId: "sango-octopus",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sango-octopus-evolved",
+      name: "サンゴタコ・エボル",
+      emoji: "🐙",
+      landId: "mitsukeru",
+      sheetFrame: 217,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sango-octopus-evolved.webp",
+      title: "しんかした すがた",
+      description: "サンゴタコが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "evolved",
+      chainId: "sango-octopus",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "sango-octopus-lastevo",
+      name: "サンゴタコ・ラスエボ",
+      emoji: "🐙",
+      landId: "mitsukeru",
+      sheetFrame: 218,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sango-octopus-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく サンゴタコ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "lastevo",
+      chainId: "sango-octopus",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yume-kurage",
+      name: "ゆめクラゲ",
+      emoji: "💭",
+      landId: "ugokasu",
+      sheetFrame: 219,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/yume-kurage.webp",
+      title: "みんなの人気者",
+      description: "うごきの島でのんびり暮らしている ゆめクラゲ。なでてもらうのが大好き！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "base",
+      chainId: "yume-kurage",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yume-kurage-evolved",
+      name: "ゆめクラゲ・エボル",
+      emoji: "💭",
+      landId: "ugokasu",
+      sheetFrame: 220,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/yume-kurage-evolved.webp",
+      title: "しんかした すがた",
+      description: "ゆめクラゲが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "yume-kurage",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "yume-kurage-lastevo",
+      name: "ゆめクラゲ・ラスエボ",
+      emoji: "💭",
+      landId: "ugokasu",
+      sheetFrame: 221,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/yume-kurage-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ゆめクラゲ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "lastevo",
+      chainId: "yume-kurage",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "kumo-whale",
+      name: "くもクジラ",
+      emoji: "☁️",
+      landId: "mitsukeru",
+      sheetFrame: 222,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/kumo-whale.webp",
+      title: "やさしい森の子",
+      description: "みつける森でのんびり暮らしている くもクジラ。なでてもらうのが大好き！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "base",
+      chainId: "kumo-whale",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "kumo-whale-evolved",
+      name: "くもクジラ・エボル",
+      emoji: "☁️",
+      landId: "mitsukeru",
+      sheetFrame: 223,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/kumo-whale-evolved.webp",
+      title: "しんかした すがた",
+      description: "くもクジラが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "evolved",
+      chainId: "kumo-whale",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "kumo-whale-lastevo",
+      name: "くもクジラ・ラスエボ",
+      emoji: "☁️",
+      landId: "mitsukeru",
+      sheetFrame: 224,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/kumo-whale-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "くもクジラの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "lastevo",
+      chainId: "kumo-whale",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "matcha-tanuki",
+      name: "まっちゃタヌキ",
+      emoji: "🔮",
+      landId: "oto",
+      sheetFrame: 225,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/matcha-tanuki.webp",
+      title: "元気いっぱいのなかま",
+      description: "まっちゃタヌキは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "matcha-tanuki",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "matcha-tanuki-evolved",
+      name: "まっちゃタヌキ・エボル",
+      emoji: "🍀",
+      landId: "oto",
+      sheetFrame: 226,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/matcha-tanuki-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった まっちゃタヌキ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "evolved",
+      chainId: "matcha-tanuki",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "matcha-tanuki-lastevo",
+      name: "まっちゃタヌキ・ラスエボ",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 227,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/matcha-tanuki-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく まっちゃタヌキ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "lastevo",
+      chainId: "matcha-tanuki",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "haru-swallow",
+      name: "はるツバメ",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 228,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/haru-swallow.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "はるツバメは きりかえサーカスの人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "base",
+      chainId: "haru-swallow",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "haru-swallow-evolved",
+      name: "はるツバメ・エボル",
+      emoji: "🌟",
+      landId: "kirikae",
+      sheetFrame: 229,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/haru-swallow-evolved.webp",
+      title: "しんかした すがた",
+      description: "はるツバメが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "evolved",
+      chainId: "haru-swallow",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "haru-swallow-lastevo",
+      name: "はるツバメ・ラスエボ",
+      emoji: "🍀",
+      landId: "kirikae",
+      sheetFrame: 230,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/haru-swallow-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "はるツバメの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "lastevo",
+      chainId: "haru-swallow",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "biribiri-eel",
+      name: "ビリビリウナギ",
+      emoji: "🔮",
+      landId: "kirikae",
+      sheetFrame: 231,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/biribiri-eel.webp",
+      title: "パークの新しいともだち",
+      description: "ビリビリウナギは きりかえサーカスで出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "base",
+      chainId: "biribiri-eel",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "biribiri-eel-evolved",
+      name: "ビリビリウナギ・エボル",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 232,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/biribiri-eel-evolved.webp",
+      title: "しんかした すがた",
+      description: "ビリビリウナギが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "evolved",
+      chainId: "biribiri-eel",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "biribiri-eel-lastevo",
+      name: "ビリビリウナギ・ラスエボ",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 233,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/biribiri-eel-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ビリビリウナギの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "biribiri-eel",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "yoru-glider",
+      name: "よるモモンガ",
+      emoji: "🍀",
+      landId: "oto",
+      sheetFrame: 234,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/yoru-glider.webp",
+      title: "元気いっぱいのなかま",
+      description: "よるモモンガは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "yoru-glider",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yoru-glider-evolved",
+      name: "よるモモンガ・エボル",
+      emoji: "🌷",
+      landId: "oto",
+      sheetFrame: 235,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/yoru-glider-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった よるモモンガ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "evolved",
+      chainId: "yoru-glider",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "yoru-glider-lastevo",
+      name: "よるモモンガ・ラスエボ",
+      emoji: "🌟",
+      landId: "oto",
+      sheetFrame: 236,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/yoru-glider-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "よるモモンガの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "lastevo",
+      chainId: "yoru-glider",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "nanahoshi-ladybug",
+      name: "ほしぼしテントウ",
+      emoji: "⭐",
+      landId: "oboeru",
+      sheetFrame: 237,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/nanahoshi-ladybug.webp",
+      title: "元気いっぱいのなかま",
+      description: "ほしぼしテントウは おぼえる遺跡で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "base",
+      chainId: "nanahoshi-ladybug",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "nanahoshi-ladybug-evolved",
+      name: "ほしぼしテントウ・エボル",
+      emoji: "⭐",
+      landId: "oboeru",
+      sheetFrame: 238,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/nanahoshi-ladybug-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ほしぼしテントウ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "nanahoshi-ladybug",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "nanahoshi-ladybug-lastevo",
+      name: "ほしぼしテントウ・ラスエボ",
+      emoji: "⭐",
+      landId: "oboeru",
+      sheetFrame: 239,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/nanahoshi-ladybug-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ほしぼしテントウの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "lastevo",
+      chainId: "nanahoshi-ladybug",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "kuwagata-stag-beetle",
+      name: "クワガタマン",
+      emoji: "🎈",
+      landId: "oboeru",
+      sheetFrame: 240,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/kuwagata-stag-beetle.webp",
+      title: "みんなの人気者",
+      description: "おぼえる遺跡でのんびり暮らしている クワガタマン。なでてもらうのが大好き！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "base",
+      chainId: "kuwagata-stag-beetle",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "kuwagata-stag-beetle-evolved",
+      name: "クワガタマン・エボル",
+      emoji: "🐾",
+      landId: "oboeru",
+      sheetFrame: 241,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/kuwagata-stag-beetle-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった クワガタマン・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "遺跡の広場",
+      stage: "evolved",
+      chainId: "kuwagata-stag-beetle",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bell",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "kuwagata-stag-beetle-lastevo",
+      name: "クワガタマン・ラスエボ",
+      emoji: "🎈",
+      landId: "oboeru",
+      sheetFrame: 242,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/kuwagata-stag-beetle-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく クワガタマン・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "遺跡の広場",
+      stage: "lastevo",
+      chainId: "kuwagata-stag-beetle",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "marshmallow-alpaca",
+      name: "マシュマロアルパカ",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 243,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/marshmallow-alpaca.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "マシュマロアルパカは きりかえサーカスの人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "base",
+      chainId: "marshmallow-alpaca",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "marshmallow-alpaca-evolved",
+      name: "マシュマロアルパカ・エボル",
+      emoji: "🌟",
+      landId: "kirikae",
+      sheetFrame: 244,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/marshmallow-alpaca-evolved.webp",
+      title: "しんかした すがた",
+      description: "マシュマロアルパカが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "evolved",
+      chainId: "marshmallow-alpaca",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "marshmallow-alpaca-lastevo",
+      name: "マシュマロアルパカ・ラスエボ",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 245,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/marshmallow-alpaca-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "マシュマロアルパカの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "marshmallow-alpaca",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "nami-seagull",
+      name: "なみウミネコ",
+      emoji: "🐱",
+      landId: "mitsukeru",
+      sheetFrame: 246,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/nami-seagull.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "なみウミネコは みつける森の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "base",
+      chainId: "nami-seagull",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "nami-seagull-evolved",
+      name: "なみウミネコ・エボル",
+      emoji: "🐱",
+      landId: "mitsukeru",
+      sheetFrame: 247,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/nami-seagull-evolved.webp",
+      title: "しんかした すがた",
+      description: "なみウミネコが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "evolved",
+      chainId: "nami-seagull",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "chirp",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "nami-seagull-lastevo",
+      name: "なみウミネコ・ラスエボ",
+      emoji: "🐱",
+      landId: "mitsukeru",
+      sheetFrame: 248,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/nami-seagull-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく なみウミネコ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "lastevo",
+      chainId: "nami-seagull",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "tanpopo-fluff-fairy",
+      name: "たんぽぽワタゲ",
+      emoji: "✨",
+      landId: "kirikae",
+      sheetFrame: 249,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/tanpopo-fluff-fairy.webp",
+      title: "パークの新しいともだち",
+      description: "たんぽぽワタゲは きりかえサーカスで出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "base",
+      chainId: "tanpopo-fluff-fairy",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "tanpopo-fluff-fairy-evolved",
+      name: "たんぽぽワタゲ・エボル",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 250,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/tanpopo-fluff-fairy-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった たんぽぽワタゲ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "evolved",
+      chainId: "tanpopo-fluff-fairy",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "tanpopo-fluff-fairy-lastevo",
+      name: "たんぽぽワタゲ・ラスエボ",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 251,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/tanpopo-fluff-fairy-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "たんぽぽワタゲの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "tanpopo-fluff-fairy",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "hikari-butterfly",
+      name: "ひかりチョウ",
+      emoji: "🦋",
+      landId: "oto",
+      sheetFrame: 252,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/hikari-butterfly.webp",
+      title: "元気いっぱいのなかま",
+      description: "ひかりチョウは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "hikari-butterfly",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "hikari-butterfly-evolved",
+      name: "ひかりチョウ・エボル",
+      emoji: "🦋",
+      landId: "oto",
+      sheetFrame: 253,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/hikari-butterfly-evolved.webp",
+      title: "しんかした すがた",
+      description: "ひかりチョウが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "evolved",
+      chainId: "hikari-butterfly",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "hikari-butterfly-lastevo",
+      name: "ひかりチョウ・ラスエボ",
+      emoji: "🦋",
+      landId: "oto",
+      sheetFrame: 254,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/hikari-butterfly-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ひかりチョウ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "lastevo",
+      chainId: "hikari-butterfly",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "yousei-shrimp",
+      name: "ようせいエビ",
+      emoji: "🧚",
+      landId: "mitsukeru",
+      sheetFrame: 255,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/yousei-shrimp.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "ようせいエビは みつける森の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "base",
+      chainId: "yousei-shrimp",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yousei-shrimp-evolved",
+      name: "ようせいエビ・エボル",
+      emoji: "🧚",
+      landId: "mitsukeru",
+      sheetFrame: 256,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/yousei-shrimp-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ようせいエビ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "evolved",
+      chainId: "yousei-shrimp",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "yousei-shrimp-lastevo",
+      name: "ようせいエビ・ラスエボ",
+      emoji: "🧚",
+      landId: "mitsukeru",
+      sheetFrame: 257,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/yousei-shrimp-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ようせいエビ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "みつける森のひなた",
+      stage: "lastevo",
+      chainId: "yousei-shrimp",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "kaze-cheetah",
+      name: "かぜチーター",
+      emoji: "🍃",
+      landId: "oboeru",
+      sheetFrame: 258,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/kaze-cheetah.webp",
+      title: "みんなの人気者",
+      description: "おぼえる遺跡でのんびり暮らしている かぜチーター。なでてもらうのが大好き！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "base",
+      chainId: "kaze-cheetah",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "kaze-cheetah-evolved",
+      name: "かぜチーター・エボル",
+      emoji: "🍃",
+      landId: "oboeru",
+      sheetFrame: 259,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/kaze-cheetah-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった かぜチーター・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "evolved",
+      chainId: "kaze-cheetah",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "kaze-cheetah-lastevo",
+      name: "かぜチーター・ラスエボ",
+      emoji: "🍃",
+      landId: "oboeru",
+      sheetFrame: 260,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/kaze-cheetah-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "かぜチーターの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "lastevo",
+      chainId: "kaze-cheetah",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "sumi-squid",
+      name: "すみイカ",
+      emoji: "🐾",
+      landId: "oto",
+      sheetFrame: 261,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/sumi-squid.webp",
+      title: "元気いっぱいのなかま",
+      description: "すみイカは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "sumi-squid",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sumi-squid-evolved",
+      name: "すみイカ・エボル",
+      emoji: "🌟",
+      landId: "oto",
+      sheetFrame: 262,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/sumi-squid-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった すみイカ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "evolved",
+      chainId: "sumi-squid",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "sumi-squid-lastevo",
+      name: "すみイカ・ラスエボ",
+      emoji: "🔮",
+      landId: "oto",
+      sheetFrame: 263,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/sumi-squid-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "すみイカの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "lastevo",
+      chainId: "sumi-squid",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "yume-koala",
+      name: "ゆめコアラ",
+      emoji: "🐨",
+      landId: "hirameki",
+      sheetFrame: 264,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/yume-koala.webp",
+      title: "ほのぼのマイペース",
+      description: "ゆめコアラは ひらめき工房の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "工房のベランダ",
+      stage: "base",
+      chainId: "yume-koala",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "yume-koala-evolved",
+      name: "ゆめコアラ・エボル",
+      emoji: "🐨",
+      landId: "hirameki",
+      sheetFrame: 265,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/yume-koala-evolved.webp",
+      title: "しんかした すがた",
+      description: "ゆめコアラが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "yume-koala",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "yume-koala-lastevo",
+      name: "ゆめコアラ・ラスエボ",
+      emoji: "🐨",
+      landId: "hirameki",
+      sheetFrame: 266,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/yume-koala-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ゆめコアラ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "yume-koala",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "kamonohashi-platypus",
+      name: "ミズノハシ",
+      emoji: "🌷",
+      landId: "mitsukeru",
+      sheetFrame: 267,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/kamonohashi-platypus.webp",
+      title: "キラキラ笑顔のなかま",
+      description: "ミズノハシは みつける森の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "base",
+      chainId: "kamonohashi-platypus",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "kamonohashi-platypus-evolved",
+      name: "ミズノハシ・エボル",
+      emoji: "💎",
+      landId: "mitsukeru",
+      sheetFrame: 268,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/kamonohashi-platypus-evolved.webp",
+      title: "しんかした すがた",
+      description: "ミズノハシが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "evolved",
+      chainId: "kamonohashi-platypus",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "kamonohashi-platypus-lastevo",
+      name: "ミズノハシ・ラスエボ",
+      emoji: "🍀",
+      landId: "mitsukeru",
+      sheetFrame: 269,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/kamonohashi-platypus-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ミズノハシ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "lastevo",
+      chainId: "kamonohashi-platypus",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "tane-hamster",
+      name: "たねハムスター",
+      emoji: "⭐",
+      landId: "ugokasu",
+      sheetFrame: 270,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/tane-hamster.webp",
+      title: "パークの新しいともだち",
+      description: "たねハムスターは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "tane-hamster",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "tane-hamster-evolved",
+      name: "たねハムスター・エボル",
+      emoji: "⭐",
+      landId: "ugokasu",
+      sheetFrame: 271,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/tane-hamster-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった たねハムスター・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "tane-hamster",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "chirp",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "tane-hamster-lastevo",
+      name: "たねハムスター・ラスエボ",
+      emoji: "⭐",
+      landId: "ugokasu",
+      sheetFrame: 272,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/tane-hamster-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "たねハムスターの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "lastevo",
+      chainId: "tane-hamster",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yuyake-flamingo",
+      name: "ゆうやけフラミンゴ",
+      emoji: "🐾",
+      landId: "kirikae",
+      sheetFrame: 273,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/yuyake-flamingo.webp",
+      title: "ほのぼのマイペース",
+      description: "ゆうやけフラミンゴは きりかえサーカスの人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "base",
+      chainId: "yuyake-flamingo",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "yuyake-flamingo-evolved",
+      name: "ゆうやけフラミンゴ・エボル",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 274,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/yuyake-flamingo-evolved.webp",
+      title: "しんかした すがた",
+      description: "ゆうやけフラミンゴが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "evolved",
+      chainId: "yuyake-flamingo",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "yuyake-flamingo-lastevo",
+      name: "ゆうやけフラミンゴ・ラスエボ",
+      emoji: "💎",
+      landId: "kirikae",
+      sheetFrame: 275,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/yuyake-flamingo-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく ゆうやけフラミンゴ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "lastevo",
+      chainId: "yuyake-flamingo",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "taiyo-meerkat",
+      name: "たいようミーアキャット",
+      emoji: "🐱",
+      landId: "hirameki",
+      sheetFrame: 276,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/taiyo-meerkat.webp",
+      title: "ほのぼのマイペース",
+      description: "たいようミーアキャットは ひらめき工房の人気者。見つけたら タップしてあいさつしてね。",
+      favoriteSpot: "工房のベランダ",
+      stage: "base",
+      chainId: "taiyo-meerkat",
+      traits: {
+        mainColor: "ピンク",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "taiyo-meerkat-evolved",
+      name: "たいようミーアキャット・エボル",
+      emoji: "🐱",
+      landId: "hirameki",
+      sheetFrame: 277,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/taiyo-meerkat-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった たいようミーアキャット・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "evolved",
+      chainId: "taiyo-meerkat",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "taiyo-meerkat-lastevo",
+      name: "たいようミーアキャット・ラスエボ",
+      emoji: "🐱",
+      landId: "hirameki",
+      sheetFrame: 278,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/taiyo-meerkat-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "たいようミーアキャットの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "lastevo",
+      chainId: "taiyo-meerkat",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "onsen-capybara",
+      name: "おんせんカピバラ",
+      emoji: "🐾",
+      landId: "ugokasu",
+      sheetFrame: 279,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/onsen-capybara.webp",
+      title: "元気いっぱいのなかま",
+      description: "おんせんカピバラは うごきの島で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "base",
+      chainId: "onsen-capybara",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "onsen-capybara-evolved",
+      name: "おんせんカピバラ・エボル",
+      emoji: "🍀",
+      landId: "ugokasu",
+      sheetFrame: 280,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/onsen-capybara-evolved.webp",
+      title: "しんかした すがた",
+      description: "おんせんカピバラが しんかした すがた。もっと元気で、もっとキラキラになったよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "evolved",
+      chainId: "onsen-capybara",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "onsen-capybara-lastevo",
+      name: "おんせんカピバラ・ラスエボ",
+      emoji: "🌟",
+      landId: "ugokasu",
+      sheetFrame: 281,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/onsen-capybara-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "キラキラに かがやく おんせんカピバラ・ラスエボ。会えたら とってもラッキー！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "lastevo",
+      chainId: "onsen-capybara",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "korogari-armadillo",
+      name: "ころがりアルマジロ",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 282,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako/korogari-armadillo.webp",
+      title: "元気いっぱいのなかま",
+      description: "ころがりアルマジロは おともの海で出会えるナビアン。いっしょに遊ぶと とってもよろこぶよ。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "base",
+      chainId: "korogari-armadillo",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "korogari-armadillo-evolved",
+      name: "ころがりアルマジロ・エボル",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 283,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-evolved/korogari-armadillo-evolved.webp",
+      title: "しんかした すがた",
+      description: "しんかして たくましくなった ころがりアルマジロ・エボル。でも やさしさは そのまま。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "evolved",
+      chainId: "korogari-armadillo",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "korogari-armadillo-lastevo",
+      name: "ころがりアルマジロ・ラスエボ",
+      emoji: "🍀",
+      landId: "oto",
+      sheetFrame: 284,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/zako-lastevo/korogari-armadillo-lastevo.webp",
+      title: "かがやく さいしゅうしんか",
+      description: "ころがりアルマジロの さいしゅうしんかの すがた。パークでも めったに会えない すごいナビアンだよ！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "lastevo",
+      chainId: "korogari-armadillo",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "aqua-slime-king",
+      name: "アクアスライム王",
+      emoji: "🫧",
+      landId: "kirikae",
+      sheetFrame: 285,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/aqua-slime-king.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、アクアスライム王。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "boss",
+      chainId: "aqua-slime-king",
+      traits: {
+        mainColor: "きいろ",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "bakuretsu-boar",
+      name: "ばくれつイノシシ",
+      emoji: "🐗",
+      landId: "kirikae",
+      sheetFrame: 286,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/bakuretsu-boar.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、ばくれつイノシシ。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "boss",
+      chainId: "bakuretsu-boar",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "crystal-golem",
+      name: "クリスタルゴーレム",
+      emoji: "🐿️",
+      landId: "ugokasu",
+      sheetFrame: 287,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/crystal-golem.webp",
+      title: "うごきの島のボス",
+      description: "うごきの島のボス、クリスタルゴーレム。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "boss",
+      chainId: "crystal-golem",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "forest-horn-king",
+      name: "森のホーンキング",
+      emoji: "🐾",
+      landId: "ugokasu",
+      sheetFrame: 288,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/forest-horn-king.webp",
+      title: "うごきの島のボス",
+      description: "森のホーンキングは うごきの島をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "boss",
+      chainId: "forest-horn-king",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "長い",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "thunder-griffon",
+      name: "サンダーグリフォン",
+      emoji: "🦅",
+      landId: "hirameki",
+      sheetFrame: 289,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/thunder-griffon.webp",
+      title: "ひらめき工房のボス",
+      description: "サンダーグリフォンは ひらめき工房をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "boss",
+      chainId: "thunder-griffon",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "twilight-cat-mage",
+      name: "黄昏ネコ魔導士",
+      emoji: "🐱",
+      landId: "kirikae",
+      sheetFrame: 290,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/twilight-cat-mage.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、黄昏ネコ魔導士。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "boss",
+      chainId: "twilight-cat-mage",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "autumn-horn-king",
+      name: "オータムホーンキング",
+      emoji: "🍂",
+      landId: "hirameki",
+      sheetFrame: 291,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/autumn-horn-king.webp",
+      title: "ひらめき工房のボス",
+      description: "オータムホーンキングは ひらめき工房をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "boss",
+      chainId: "autumn-horn-king",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "berry-boar-king",
+      name: "ベリーイノシシキング",
+      emoji: "🐗",
+      landId: "oto",
+      sheetFrame: 292,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/berry-boar-king.webp",
+      title: "おともの海のボス",
+      description: "ベリーイノシシキングは おともの海をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "boss",
+      chainId: "berry-boar-king",
+      traits: {
+        mainColor: "みどり",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "dawn-cat-mage",
+      name: "あかつきネコメイジ",
+      emoji: "🐱",
+      landId: "kirikae",
+      sheetFrame: 293,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/dawn-cat-mage.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、あかつきネコメイジ。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "boss",
+      chainId: "dawn-cat-mage",
+      traits: {
+        mainColor: "あか",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "moon-crystal-golem",
+      name: "ムーンクリスタルゴーレム",
+      emoji: "🐿️",
+      landId: "oboeru",
+      sheetFrame: 294,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/moon-crystal-golem.webp",
+      title: "おぼえる遺跡のボス",
+      description: "ムーンクリスタルゴーレムは おぼえる遺跡をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "boss",
+      chainId: "moon-crystal-golem",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "solar-griffon-king",
+      name: "太陽グリフォンキング",
+      emoji: "🦅",
+      landId: "kirikae",
+      sheetFrame: 295,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/solar-griffon-king.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、太陽グリフォンキング。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "boss",
+      chainId: "solar-griffon-king",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "tide-slime-king",
+      name: "タイドスライムキング",
+      emoji: "🫧",
+      landId: "ugokasu",
+      sheetFrame: 296,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/tide-slime-king.webp",
+      title: "うごきの島のボス",
+      description: "タイドスライムキングは うごきの島をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "boss",
+      chainId: "tide-slime-king",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "aurora-slime-king",
+      name: "オーロラスライムキング",
+      emoji: "🫧",
+      landId: "oboeru",
+      sheetFrame: 297,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/aurora-slime-king.webp",
+      title: "おぼえる遺跡のボス",
+      description: "オーロラスライムキングは おぼえる遺跡をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "boss",
+      chainId: "aurora-slime-king",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "dream-cat-mage",
+      name: "夢見ネコメイジ",
+      emoji: "🐱",
+      landId: "mitsukeru",
+      sheetFrame: 298,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/dream-cat-mage.webp",
+      title: "みつける森のボス",
+      description: "夢見ネコメイジは みつける森をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "boss",
+      chainId: "dream-cat-mage",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "moss-ruin-horn-king",
+      name: "モス遺跡ホーンキング",
+      emoji: "🌷",
+      landId: "ugokasu",
+      sheetFrame: 299,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/moss-ruin-horn-king.webp",
+      title: "うごきの島のボス",
+      description: "モス遺跡ホーンキングは うごきの島をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "島の木の橋のそば",
+      stage: "boss",
+      chainId: "moss-ruin-horn-king",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "prism-crystal-golem",
+      name: "プリズムクリスタルゴーレム",
+      emoji: "🐿️",
+      landId: "hirameki",
+      sheetFrame: 300,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/prism-crystal-golem.webp",
+      title: "ひらめき工房のボス",
+      description: "プリズムクリスタルゴーレムは ひらめき工房をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "boss",
+      chainId: "prism-crystal-golem",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "変身",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "sky-ruin-griffon",
+      name: "スカイ遺跡グリフォン",
+      emoji: "🦅",
+      landId: "ugokasu",
+      sheetFrame: 301,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/sky-ruin-griffon.webp",
+      title: "うごきの島のボス",
+      description: "スカイ遺跡グリフォンは うごきの島をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "boss",
+      chainId: "sky-ruin-griffon",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "volcano-boar-king",
+      name: "ボルケーノイノシシキング",
+      emoji: "🐗",
+      landId: "oboeru",
+      sheetFrame: 302,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/volcano-boar-king.webp",
+      title: "おぼえる遺跡のボス",
+      description: "おぼえる遺跡のボス、ボルケーノイノシシキング。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "boss",
+      chainId: "volcano-boar-king",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "azure-sky-dragon",
+      name: "蒼天ドラゴン",
+      emoji: "🐉",
+      landId: "ugokasu",
+      sheetFrame: 303,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/azure-sky-dragon.webp",
+      title: "うごきの島のボス",
+      description: "蒼天ドラゴンは うごきの島をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "うごきの島の丘のうえ",
+      stage: "boss",
+      chainId: "azure-sky-dragon",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "chirp",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "flare-leo",
+      name: "フレアレオ",
+      emoji: "✨",
+      landId: "hirameki",
+      sheetFrame: 304,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/flare-leo.webp",
+      title: "ひらめき工房のボス",
+      description: "フレアレオは ひらめき工房をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "工房のベランダ",
+      stage: "boss",
+      chainId: "flare-leo",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "lumina-moon-phoenix",
+      name: "月夜のフェニックス",
+      emoji: "🌷",
+      landId: "kirikae",
+      sheetFrame: 305,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/lumina-moon-phoenix.webp",
+      title: "きりかえサーカスのボス",
+      description: "月夜のフェニックスは きりかえサーカスをまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "サーカスの星あかりベンチ",
+      stage: "boss",
+      chainId: "lumina-moon-phoenix",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "crimson-inferno-dragon",
+      name: "深紅の魔獣王",
+      emoji: "🎈",
+      landId: "hirameki",
+      sheetFrame: 306,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/crimson-inferno-dragon.webp",
+      title: "ひらめき工房のボス",
+      description: "深紅の魔獣王は ひらめき工房をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "boss",
+      chainId: "crimson-inferno-dragon",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "音",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "frost-crystal-lion",
+      name: "フロストクリスタルライオン",
+      emoji: "🐿️",
+      landId: "kirikae",
+      sheetFrame: 307,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/frost-crystal-lion.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、フロストクリスタルライオン。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "大サーカステントの前",
+      stage: "boss",
+      chainId: "frost-crystal-lion",
+      traits: {
+        mainColor: "きいろ",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "eclipse-shadow-phoenix",
+      name: "エクリプスシャドウフェニックス",
+      emoji: "🐾",
+      landId: "oboeru",
+      sheetFrame: 308,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/eclipse-shadow-phoenix.webp",
+      title: "おぼえる遺跡のボス",
+      description: "おぼえる遺跡のボス、エクリプスシャドウフェニックス。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "boss",
+      chainId: "eclipse-shadow-phoenix",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "音",
+        pattern: "star"
+      }
+    },
+    {
+      id: "noxstella-star-eater",
+      name: "星喰いのノクステラ",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 309,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/noxstella-star-eater.webp",
+      title: "おともの海のボス",
+      description: "星喰いのノクステラは おともの海をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "boss",
+      chainId: "noxstella-star-eater",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "なし",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "none"
+      }
+    },
+    {
+      id: "coral-tide-serpent",
+      name: "コーラルタイドサーペント",
+      emoji: "✨",
+      landId: "oboeru",
+      sheetFrame: 310,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/coral-tide-serpent.webp",
+      title: "おぼえる遺跡のボス",
+      description: "おぼえる遺跡のボス、コーラルタイドサーペント。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "遺跡の広場",
+      stage: "boss",
+      chainId: "coral-tide-serpent",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "すばしっこい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "stormcloud-owl-king",
+      name: "ストームクラウドフクロウキング",
+      emoji: "🦉",
+      landId: "mitsukeru",
+      sheetFrame: 311,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/stormcloud-owl-king.webp",
+      title: "みつける森のボス",
+      description: "みつける森のボス、ストームクラウドフクロウキング。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "みつける森のひなた",
+      stage: "boss",
+      chainId: "stormcloud-owl-king",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "verdant-shell-titan",
+      name: "翠緑シェルタイタン",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 312,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/verdant-shell-titan.webp",
+      title: "おともの海のボス",
+      description: "翠緑シェルタイタンは おともの海をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "boss",
+      chainId: "verdant-shell-titan",
+      traits: {
+        mainColor: "むらさき",
+        horns: 0,
+        hornColor: "あか",
         ears: "大きい",
         tail: "まるい",
         wings: true,
@@ -740,137 +8404,595 @@
       }
     },
     {
-      id: "kazemaru",
-      name: "カゼマル",
-      emoji: "🐲",
-      landId: "ugokasu",
-      sheetFrame: 7,
-      uiIcon: "assets/ui/navian_7.png",
-      title: "かざぐるまミニ竜",
-      description: "長いしっぽをクルクル回しながら走る元気なちびドラゴン。橋をわたるのが大好き。",
-      favoriteSpot: "うごきの島の木の橋",
-      traits: {
-        mainColor: "みどり",
-        horns: 2,
-        hornColor: "あか",
-        ears: "小さい",
-        tail: "長い",
-        wings: true,
-        bodyShape: "とがり",
-        soundType: "drum",
-        specialty: "すばしっこい",
-        pattern: "stripes"
-      }
-    },
-    {
-      id: "pieron",
-      name: "ピエロン",
-      emoji: "🧸",
-      landId: "kirikae",
-      sheetFrame: 8,
-      uiIcon: "assets/ui/navian_8.png",
-      title: "ほしぼうしクマちゃん",
-      description: "赤い角がじまんのサーカスぐま。みんなを笑顔にするのが一番のしあわせ！",
-      favoriteSpot: "大サーカステントの前",
-      traits: {
-        mainColor: "あか",
-        horns: 2,
-        hornColor: "あか",
-        ears: "小さい",
-        tail: "まるい",
-        wings: false,
-        bodyShape: "ふっくら",
-        soundType: "drum",
-        specialty: "すばしっこい",
-        pattern: "star"
-      }
-    },
-    {
-      id: "tamakoro",
-      name: "タマコロ",
-      emoji: "👾",
-      landId: "kirikae",
-      sheetFrame: 9,
-      uiIcon: "assets/ui/navian_9.png",
-      title: "きらきら玉のりスライム",
-      description: "星もようのピンクの体で玉あそびをする陽気なナビアン。テンポよくはずむのが得意だよ。",
-      favoriteSpot: "きりかえサーカスの芝生",
+      id: "amber-dune-scarab",
+      name: "アンバー砂丘スカラベ",
+      emoji: "🐾",
+      landId: "hirameki",
+      sheetFrame: 313,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/amber-dune-scarab.webp",
+      title: "ひらめき工房のボス",
+      description: "ひらめき工房のボス、アンバー砂丘スカラベ。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "boss",
+      chainId: "amber-dune-scarab",
       traits: {
         mainColor: "ピンク",
-        horns: 1,
+        horns: 0,
         hornColor: "きいろ",
-        ears: "なし",
-        tail: "長い",
-        wings: false,
-        bodyShape: "丸型",
-        soundType: "boing",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "harp",
         specialty: "変身",
         pattern: "star"
       }
     },
     {
-      id: "sherina",
-      name: "シェリーナ",
-      emoji: "🦦",
+      id: "aurora-ice-moth",
+      name: "オーロラアイスモス",
+      emoji: "🌈",
       landId: "oto",
-      sheetFrame: 10,
-      uiIcon: "assets/ui/navian_10.png",
-      title: "真珠貝のラッコさん",
-      description: "ピンクの貝がらをたいせつに抱えているラッコのナビアン。貝がらを鳴らして合図するよ。",
-      favoriteSpot: "おともの海の砂浜",
+      sheetFrame: 314,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/aurora-ice-moth.webp",
+      title: "おともの海のボス",
+      description: "オーロラアイスモスは おともの海をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "音楽堂のまわり",
+      stage: "boss",
+      chainId: "aurora-ice-moth",
       traits: {
-        mainColor: "あお",
-        horns: 0,
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "harp",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "void-moon-wyvern",
+      name: "ヴォイドムーンワイバーン",
+      emoji: "🌙",
+      landId: "mitsukeru",
+      sheetFrame: 315,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/void-moon-wyvern.webp",
+      title: "みつける森のボス",
+      description: "ヴォイドムーンワイバーンは みつける森をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "森の大きな木の下",
+      stage: "boss",
+      chainId: "void-moon-wyvern",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "abyssal-mirror-leviathan",
+      name: "深海ミラーリヴァイアサン",
+      emoji: "☀️",
+      landId: "oboeru",
+      sheetFrame: 316,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/abyssal-mirror-leviathan.webp",
+      title: "おぼえる遺跡のボス",
+      description: "おぼえる遺跡のボス、深海ミラーリヴァイアサン。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "遺跡の塔のまわり",
+      stage: "boss",
+      chainId: "abyssal-mirror-leviathan",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
         hornColor: "しろ",
         ears: "小さい",
-        tail: "長い",
+        tail: "しま模様",
         wings: false,
         bodyShape: "ふっくら",
         soundType: "bubble",
         specialty: "音",
-        pattern: "spots"
+        pattern: "none"
       }
     },
     {
-      id: "merodin",
-      name: "メロディン",
-      emoji: "🪼",
-      landId: "oto",
-      sheetFrame: 11,
-      uiIcon: "assets/ui/navian_11.png",
-      title: "おんぷクラゲ",
-      description: "ゆらゆら浮かびながらきれいなハープみたいな音をかなでるよ。星あかりの夜に会えるとラッキー！",
-      favoriteSpot: "音楽堂のまわり",
+      id: "gloomthorn-forest-titan",
+      name: "グルームソーンフォレストタイタン",
+      emoji: "🌲",
+      landId: "oboeru",
+      sheetFrame: 317,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/gloomthorn-forest-titan.webp",
+      title: "おぼえる遺跡のボス",
+      description: "グルームソーンフォレストタイタンは おぼえる遺跡をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "遺跡の広場",
+      stage: "boss",
+      chainId: "gloomthorn-forest-titan",
       traits: {
         mainColor: "むらさき",
-        horns: 1,
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "drum",
+        specialty: "変身",
+        pattern: "star"
+      }
+    },
+    {
+      id: "nightveil-raven-king",
+      name: "ナイトヴェールレイヴンキング",
+      emoji: "🌟",
+      landId: "kirikae",
+      sheetFrame: 318,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/nightveil-raven-king.webp",
+      title: "きりかえサーカスのボス",
+      description: "きりかえサーカスのボス、ナイトヴェールレイヴンキング。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "きりかえサーカスの芝生",
+      stage: "boss",
+      chainId: "nightveil-raven-king",
+      traits: {
+        mainColor: "みどり",
+        horns: 2,
         hornColor: "あか",
         ears: "なし",
         tail: "しま模様",
         wings: true,
         bodyShape: "丸型",
+        soundType: "bell",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "obsidian-comet-wyvern",
+      name: "黒曜コメットワイバーン",
+      emoji: "🌟",
+      landId: "mitsukeru",
+      sheetFrame: 319,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/obsidian-comet-wyvern.webp",
+      title: "みつける森のボス",
+      description: "みつける森のボス、黒曜コメットワイバーン。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "森の大きな木の下",
+      stage: "boss",
+      chainId: "obsidian-comet-wyvern",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "ふっくら",
         soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "phantom-lantern-dragon",
+      name: "ファントムランタンドラゴン",
+      emoji: "🐉",
+      landId: "oboeru",
+      sheetFrame: 320,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/phantom-lantern-dragon.webp",
+      title: "おぼえる遺跡のボス",
+      description: "ファントムランタンドラゴンは おぼえる遺跡をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "boss",
+      chainId: "phantom-lantern-dragon",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "flute",
+        specialty: "かくれんぼ",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "ironclock-colossus",
+      name: "アイアンクロック・コロッサス",
+      emoji: "🌷",
+      landId: "ugokasu",
+      sheetFrame: 321,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/ironclock-colossus.webp",
+      title: "うごきの島のボス",
+      description: "うごきの島のボス、アイアンクロック・コロッサス。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "boss",
+      chainId: "ironclock-colossus",
+      traits: {
+        mainColor: "あか",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bell",
+        specialty: "変身",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "magitech-gear-dragon",
+      name: "マギテック・ギアドラゴン",
+      emoji: "🐉",
+      landId: "oto",
+      sheetFrame: 322,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/magitech-gear-dragon.webp",
+      title: "おともの海のボス",
+      description: "マギテック・ギアドラゴンは おともの海をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "boss",
+      chainId: "magitech-gear-dragon",
+      traits: {
+        mainColor: "あお",
+        horns: 1,
+        hornColor: "あか",
+        ears: "なし",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "moon-rabbit-queen",
+      name: "つきうさぎ女王",
+      emoji: "🐰",
+      landId: "hirameki",
+      sheetFrame: 323,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/moon-rabbit-queen.webp",
+      title: "ひらめき工房のボス",
+      description: "ひらめき工房のボス、つきうさぎ女王。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "工房の歯車タワーの下",
+      stage: "boss",
+      chainId: "moon-rabbit-queen",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "boing",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "volcano-turtle-king",
+      name: "ようがんガメ王",
+      emoji: "🎈",
+      landId: "hirameki",
+      sheetFrame: 324,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/volcano-turtle-king.webp",
+      title: "ひらめき工房のボス",
+      description: "ひらめき工房のボス、ようがんガメ王。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "工房のベランダ",
+      stage: "boss",
+      chainId: "volcano-turtle-king",
+      traits: {
+        mainColor: "むらさき",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "変身",
+        pattern: "none"
+      }
+    },
+    {
+      id: "aurora-sky-whale",
+      name: "オーロラクジラ",
+      emoji: "🌈",
+      landId: "mitsukeru",
+      sheetFrame: 325,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/aurora-sky-whale.webp",
+      title: "みつける森のボス",
+      description: "オーロラクジラは みつける森をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "boss",
+      chainId: "aurora-sky-whale",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "boing",
         specialty: "音",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "desert-sphinx",
+      name: "さばくスフィンクス",
+      emoji: "🔮",
+      landId: "oto",
+      sheetFrame: 326,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/desert-sphinx.webp",
+      title: "おともの海のボス",
+      description: "さばくスフィンクスは おともの海をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "boss",
+      chainId: "desert-sphinx",
+      traits: {
+        mainColor: "みどり",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "なし",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "ancient-treant",
+      name: "こだいトレント",
+      emoji: "💎",
+      landId: "ugokasu",
+      sheetFrame: 327,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/ancient-treant.webp",
+      title: "うごきの島のボス",
+      description: "こだいトレントは うごきの島をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "空中庭園の花アーチ",
+      stage: "boss",
+      chainId: "ancient-treant",
+      traits: {
+        mainColor: "あお",
+        horns: 2,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "まるい",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "音",
+        pattern: "none"
+      }
+    },
+    {
+      id: "storm-unicorn",
+      name: "あらしユニコーン",
+      emoji: "🎈",
+      landId: "oto",
+      sheetFrame: 328,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/storm-unicorn.webp",
+      title: "おともの海のボス",
+      description: "おともの海のボス、あらしユニコーン。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "海のさんごベンチ",
+      stage: "boss",
+      chainId: "storm-unicorn",
+      traits: {
+        mainColor: "あお",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: false,
+        bodyShape: "とがり",
+        soundType: "flute",
+        specialty: "すばしっこい",
+        pattern: "stripes"
+      }
+    },
+    {
+      id: "frost-swan-queen",
+      name: "こおりハクチョウ女王",
+      emoji: "🦋",
+      landId: "oto",
+      sheetFrame: 329,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/frost-swan-queen.webp",
+      title: "おともの海のボス",
+      description: "おともの海のボス、こおりハクチョウ女王。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "おともの海の砂浜",
+      stage: "boss",
+      chainId: "frost-swan-queen",
+      traits: {
+        mainColor: "ピンク",
+        horns: 2,
+        hornColor: "しろ",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "ふっくら",
+        soundType: "harp",
+        specialty: "かくれんぼ",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "golden-kabuto-emperor",
+      name: "おうごんカブト皇帝",
+      emoji: "🔮",
+      landId: "hirameki",
+      sheetFrame: 330,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/golden-kabuto-emperor.webp",
+      title: "ひらめき工房のボス",
+      description: "ひらめき工房のボス、おうごんカブト皇帝。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "ひらめき工房のまえ",
+      stage: "boss",
+      chainId: "golden-kabuto-emperor",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "drum",
+        specialty: "おつかい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "abyss-kraken",
+      name: "しんかいクラーケン",
+      emoji: "💎",
+      landId: "mitsukeru",
+      sheetFrame: 331,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/abyss-kraken.webp",
+      title: "みつける森のボス",
+      description: "みつける森のボス、しんかいクラーケン。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "boss",
+      chainId: "abyss-kraken",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "bubble",
+        specialty: "かくれんぼ",
+        pattern: "star"
+      }
+    },
+    {
+      id: "clockwork-peacock",
+      name: "ぜんまいクジャク",
+      emoji: "💎",
+      landId: "mitsukeru",
+      sheetFrame: 332,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/clockwork-peacock.webp",
+      title: "みつける森のボス",
+      description: "ぜんまいクジャクは みつける森をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "boss",
+      chainId: "clockwork-peacock",
+      traits: {
+        mainColor: "きいろ",
+        horns: 1,
+        hornColor: "しろ",
+        ears: "なし",
+        tail: "長い",
+        wings: false,
+        bodyShape: "ふっくら",
+        soundType: "bubble",
+        specialty: "おつかい",
+        pattern: "spots"
+      }
+    },
+    {
+      id: "glacier-fox-queen",
+      name: "ひょうがキツネ女王",
+      emoji: "🦊",
+      landId: "mitsukeru",
+      sheetFrame: 333,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/glacier-fox-queen.webp",
+      title: "みつける森のボス",
+      description: "ひょうがキツネ女王は みつける森をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "boss",
+      chainId: "glacier-fox-queen",
+      traits: {
+        mainColor: "むらさき",
+        horns: 1,
+        hornColor: "きいろ",
+        ears: "小さい",
+        tail: "しま模様",
+        wings: true,
+        bodyShape: "とがり",
+        soundType: "marimba",
+        specialty: "すばしっこい",
+        pattern: "star"
+      }
+    },
+    {
+      id: "tempest-albatross-king",
+      name: "あらしアホウドリ王",
+      emoji: "🎈",
+      landId: "oboeru",
+      sheetFrame: 334,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/tempest-albatross-king.webp",
+      title: "おぼえる遺跡のボス",
+      description: "おぼえる遺跡のボス、あらしアホウドリ王。ボスちょうせんで すごさを見せると、なかまになってくれるよ。やさしくて みんなの人気者。",
+      favoriteSpot: "おぼえる遺跡の石段",
+      stage: "boss",
+      chainId: "tempest-albatross-king",
+      traits: {
+        mainColor: "あか",
+        horns: 0,
+        hornColor: "あか",
+        ears: "大きい",
+        tail: "長い",
+        wings: false,
+        bodyShape: "丸型",
+        soundType: "marimba",
+        specialty: "おつかい",
+        pattern: "none"
+      }
+    },
+    {
+      id: "magma-cerberus",
+      name: "ようがんケルベロス",
+      emoji: "🌷",
+      landId: "mitsukeru",
+      sheetFrame: 335,
+      uiIcon: "https://tt-sensei.github.io/navi-character-/assets/web/fantasy/monsters/boss/magma-cerberus.webp",
+      title: "みつける森のボス",
+      description: "ようがんケルベロスは みつける森をまもる ボス。勝負に勝つと パークのなかまに なってくれるよ！",
+      favoriteSpot: "森のアスレチックのそば",
+      stage: "boss",
+      chainId: "magma-cerberus",
+      traits: {
+        mainColor: "ピンク",
+        horns: 0,
+        hornColor: "きいろ",
+        ears: "なし",
+        tail: "まるい",
+        wings: true,
+        bodyShape: "丸型",
+        soundType: "harp",
+        specialty: "かくれんぼ",
         pattern: "none"
       }
     }
   ];
   function getNaviansByLand(landId) {
-    if (landId === "plaza") return NAVIANS.slice(0, 4);
+    if (landId === "plaza") return NAVIANS.filter((n) => n.stage !== "boss").slice(0, 4);
     return NAVIANS.filter((n) => n.landId === landId);
   }
   function getNavianById(id) {
     return NAVIANS.find((n) => n.id === id);
   }
-  function formatTraitBadges(traits) {
-    return [
-      `いろ：${traits.mainColor}`,
-      traits.horns === 0 ? "角：なし" : `角：${traits.horns}本`,
-      `耳：${traits.ears}`,
-      `しっぽ：${traits.tail}`,
-      traits.wings ? "羽：あり" : "羽：なし",
-      `形：${traits.bodyShape}`
-    ];
+  function getEncounterNaviansByLand(landId) {
+    if (landId === "plaza") return [];
+    return NAVIANS.filter((n) => n.landId === landId && n.stage !== "boss");
+  }
+  function getBossesByLand(landId) {
+    if (landId === "plaza") return [];
+    return NAVIANS.filter((n) => n.landId === landId && n.stage === "boss");
   }
   function createRandomTraits(overrides = {}) {
     const pick5 = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1140,18 +9262,11 @@
   var FOUNTAIN_X = 1024;
   var FOUNTAIN_Y = 488;
   var FESTIVAL_NAVIAN_LINES = {
-    morimofu: ["ビヨーン♪ ランタンあったかいね！", "みんなといっしょで ぽかぽか〜！"],
-    kinopiko: ["ポコポコ♪ ほしのおまつりだー！", "キラキラで かくれんぼわすれちゃう！"],
-    runebee: ["ホー♪ おなかの宝石も光ってるよ✨", "すてきな星あかりの夜だね！"],
-    sunatchi: ["ピピッ♪ 花火みたいにキラキラ〜！", "わーい！みんなと輪になって踊ろう！"],
-    hagurun: ["ポコポコ♪ すごい音楽がひらめいた！", "噴水がピカピカで わくわくするね！"],
-    pikarin: ["チリン♪ ほしぞらと おそろいだよ✨", "きらきら噴水 だいすき〜！"],
-    fuwarin: ["ピピッ♪ ふわっと星までとべそう！", "ランタンといっしょに ぴょんぴょん♪"],
-    kazemaru: ["トントン♪ たいこみたいに元気いっぱい！", "おまつりだー！みんなでかけっこしよう！"],
-    pieron: ["トントン♪ 今夜はとくべつなショーだよ！", "みんなが笑顔で いちばんうれしい！"],
-    tamakoro: ["ビヨーン♪ ぽよんと星までジャンプ！", "キラキラ花火 もういっかい見たいな！"],
-    sherina: ["ポワワン♪ すてきなメロディだね〜！", "噴水のお水が 宝石みたいに光ってるよ！"],
-    merodin: ["ポロロン♪ 星あかりのハープを奏でよう✨", "今夜の音楽 とってもロマンチックだね♪"]
+    "purun-little-magic-slime": ["ポワワン♪ ランタンあったかいね！", "みんなといっしょで ぽかぽか〜！"],
+    "happa-squirrel-leafy": ["ピピッ♪ ほしのおまつりだー！", "キラキラで うれしくなっちゃう！"],
+    "kinoko-apple-mushroom": ["ポコポコ♪ ほしのおまつりだー！", "キラキラで かくれんぼわすれちゃう！"],
+    "yukimaru-snow-puff": ["ポワワン♪ ゆきみたいにキラキラ〜！", "わーい！みんなと輪になって踊ろう！"],
+    "hinoko-ember-newt": ["ピピッ♪ 花火みたいにキラキラ〜！", "ほのおも ゆらゆら踊ってるよ！"]
   };
   var DAY_NAVIAN_LINES = [
     "わーい！なでてくれてありがとう💖",
@@ -1162,6 +9277,7 @@
     cb;
     buildingVisuals = /* @__PURE__ */ new Map();
     navians = [];
+    navianTextureLoading = /* @__PURE__ */ new Set();
     timeOverlay;
     fireflies = [];
     starSparkles = [];
@@ -1193,10 +9309,6 @@
     }
     preload() {
       this.load.image("park-map", "assets/backgrounds/park_map.png");
-      this.load.spritesheet("navians", "assets/sprites/navians_sheet_4x4.png", {
-        frameWidth: 512,
-        frameHeight: 512
-      });
       this.load.spritesheet("buildings", "assets/sprites/buildings_sheet_4x4.png", {
         frameWidth: 512,
         frameHeight: 512
@@ -1594,40 +9706,95 @@
       this.applyParkTime(save.parkTime, save);
     }
     syncNavians(save) {
-      const existingIds = new Set(this.navians.map((n) => n.id));
-      const activeIds = /* @__PURE__ */ new Set(["morimofu", "pikarin", "fuwarin", "sherina", "pieron"]);
-      for (const n of NAVIANS) {
-        if (save.navians[n.id]?.discovered) activeIds.add(n.id);
+      const RESIDENTS = [
+        "purun-little-magic-slime",
+        "happa-squirrel-leafy",
+        "kinoko-apple-mushroom",
+        "yukimaru-snow-puff",
+        "hinoko-ember-newt"
+      ];
+      const activeIds = new Set(RESIDENTS);
+      const discovered = NAVIANS.filter((n) => save.navians[n.id]?.discovered && !activeIds.has(n.id));
+      discovered.sort((a, b) => (save.navians[b.id]?.hearts ?? 0) - (save.navians[a.id]?.hearts ?? 0));
+      for (const n of discovered) {
+        if (activeIds.size >= 16) break;
+        activeIds.add(n.id);
       }
       for (const def of NAVIANS) {
-        if (!activeIds.has(def.id) || existingIds.has(def.id)) continue;
-        const land = LANDS.find((l) => l.id === def.landId) ?? LANDS[0];
-        const nearPlaza = def.id === "morimofu" || def.id === "pikarin";
-        const homeX = nearPlaza ? 945 + (Math.random() - 0.5) * 180 : land.mapX + (Math.random() - 0.5) * 140;
-        const homeY = nearPlaza ? 520 + (Math.random() - 0.5) * 80 : land.mapY + (Math.random() - 0.5) * 80;
-        const glow = this.add.image(homeX, homeY - 12, "soft-glow").setScale(0.75).setTint(16773288).setBlendMode(phaser_global_shim_default.BlendModes.ADD).setDepth(7.5).setAlpha(0);
-        const baseScale = 0.185;
-        const sprite = this.add.sprite(homeX, homeY, "navians", def.sheetFrame).setOrigin(0.5, 0.85).setScale(baseScale).setDepth(9).setInteractive({ useHandCursor: true });
-        const wn = {
-          id: def.id,
-          sprite,
-          glow,
-          homeX,
-          homeY,
-          targetX: homeX,
-          targetY: homeY,
-          waitTimer: 0.5 + Math.random() * 2.5,
-          bobPhase: Math.random() * Math.PI * 2,
-          baseScale,
-          gatherIndex: this.navians.length,
-          celebratingUntil: 0
-        };
-        sprite.on("pointerup", (ptr) => {
-          if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
-          this.triggerNavianReaction(wn);
-        });
-        this.navians.push(wn);
+        if (!activeIds.has(def.id)) continue;
+        if (this.navians.some((n) => n.id === def.id)) continue;
+        this.ensureNavianTexture(def, () => this.spawnNavianSprite(def));
       }
+      this.navians.forEach((n, idx) => {
+        n.gatherIndex = idx;
+      });
+    }
+    ensureNavianTexture(def, onReady) {
+      const key = `navian-img-${def.id}`;
+      if (this.textures.exists(key)) {
+        onReady();
+        return;
+      }
+      if (this.navianTextureLoading.has(key)) {
+        const timer = this.time.addEvent({
+          delay: 150,
+          loop: true,
+          callback: () => {
+            if (!this.isCreated || this.textures.exists(key)) {
+              timer.remove();
+              if (this.isCreated && this.textures.exists(key)) onReady();
+            }
+          }
+        });
+        return;
+      }
+      this.navianTextureLoading.add(key);
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        if (!this.isCreated) return;
+        if (!this.textures.exists(key)) {
+          this.textures.addImage(key, img);
+        }
+        onReady();
+      };
+      img.onerror = () => {
+        this.navianTextureLoading.delete(key);
+      };
+      img.src = def.uiIcon;
+    }
+    spawnNavianSprite(def) {
+      if (!this.isCreated) return;
+      if (this.navians.some((n) => n.id === def.id)) return;
+      const key = `navian-img-${def.id}`;
+      if (!this.textures.exists(key)) return;
+      const land = LANDS.find((l) => l.id === def.landId) ?? LANDS[0];
+      const nearPlaza = def.id === "purun-little-magic-slime" || def.id === "happa-squirrel-leafy";
+      const homeX = nearPlaza ? 945 + (Math.random() - 0.5) * 180 : land.mapX + (Math.random() - 0.5) * 140;
+      const homeY = nearPlaza ? 520 + (Math.random() - 0.5) * 80 : land.mapY + (Math.random() - 0.5) * 80;
+      const glow = this.add.image(homeX, homeY - 12, "soft-glow").setScale(0.75).setTint(16773288).setBlendMode(phaser_global_shim_default.BlendModes.ADD).setDepth(7.5).setAlpha(0);
+      const srcHeight = this.textures.get(key).getSourceImage().height || 512;
+      const baseScale = 100 / srcHeight;
+      const sprite = this.add.image(homeX, homeY, key).setOrigin(0.5, 0.85).setScale(baseScale).setDepth(9).setInteractive({ useHandCursor: true });
+      const wn = {
+        id: def.id,
+        sprite,
+        glow,
+        homeX,
+        homeY,
+        targetX: homeX,
+        targetY: homeY,
+        waitTimer: 0.5 + Math.random() * 2.5,
+        bobPhase: Math.random() * Math.PI * 2,
+        baseScale,
+        gatherIndex: this.navians.length,
+        celebratingUntil: 0
+      };
+      sprite.on("pointerup", (ptr) => {
+        if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+        this.triggerNavianReaction(wn);
+      });
+      this.navians.push(wn);
       this.navians.forEach((n, idx) => {
         n.gatherIndex = idx;
       });
@@ -2496,6 +10663,307 @@
       basePoints: 20,
       materialId: "sea-pearl",
       hasTimeBonus: false
+    },
+    // === 追加ゲーム（2026-12 改修で接続） ===
+    {
+      id: "hide-and-seek",
+      selectionNo: "18",
+      landId: "mitsukeru",
+      name: "かくれんぼハンター",
+      description: "たくさんのナビアンの中から おめあての子をさがそう！",
+      howToPlay: "うえに表示される「おめあてのナビアン」をよく見て、ボードの中から同じ子をタップしよう！高いレベルでは しげみに隠れたり、すがたが反転したりするよ。",
+      adultNote: "多数の似た刺激の中から目標個体を探索する課題です。遮蔽や反転が加わり、部分情報から全体を推測する力も促します。",
+      domain: "視覚探索",
+      difficultyDescs: [
+        "Lv.1：6マスから 1ひきをさがす（3ラウンド）",
+        "Lv.2：9マスから 1ひきをさがす",
+        "Lv.3：12マス・しげみに隠れた子もさがそう",
+        "Lv.4：12マス・2ひきをさがす",
+        "Lv.5：16マス・2ひき＋反転した子も登場！"
+      ],
+      basePoints: 20,
+      materialId: "forest-leaf",
+      hasTimeBonus: false
+    },
+    {
+      id: "spot-difference",
+      selectionNo: "19",
+      landId: "mitsukeru",
+      name: "まちがいさがしパーク",
+      description: "左と右の絵を見くらべて ちがう場所を見つけよう！",
+      howToPlay: "左の「おてほん」と右の絵を見くらべて、色・形・ナビアン・向きがちがう場所をタップしよう！",
+      adultNote: "2つの場面を往復して比較し、細部の差異を検出する課題です。観察の持続と正確さを促します。",
+      domain: "視覚探索",
+      difficultyDescs: [
+        "Lv.1：3×2の絵・ちがい2つ（2ラウンド）",
+        "Lv.2：3×3の絵・ちがい2つ",
+        "Lv.3：3×3の絵・ちがい3つ（3ラウンド）",
+        "Lv.4：4×3の絵・ちがい3つ・向きの変化も登場",
+        "Lv.5：4×3の絵・ちがい4つの達人チャレンジ！"
+      ],
+      basePoints: 22,
+      materialId: "forest-leaf",
+      hasTimeBonus: false
+    },
+    {
+      id: "treasure-hunter",
+      selectionNo: "20",
+      landId: "mitsukeru",
+      name: "たからものハンター",
+      description: "マスをタップして かくれた宝ものを全部さがそう！",
+      howToPlay: "おだいの宝ものを覚えて、ボードのマスをタップして探そう！ちがう物が出たら観察して、宝ものだけを集めてね。",
+      adultNote: "目標物の特徴を保持しながら場面を探索し、妨害刺激と区別して選択する課題です。",
+      domain: "視覚探索",
+      difficultyDescs: [
+        "Lv.1：12マス・宝もの1種類を3つさがす",
+        "Lv.2：16マス・宝もの1種類を4つさがす",
+        "Lv.3：20マス・広いボードで探索！",
+        "Lv.4：20マス・宝もの2種類をさがす",
+        "Lv.5：25マス・2種類×4つ＋時間ボーナスつき！"
+      ],
+      basePoints: 20,
+      materialId: "forest-leaf",
+      hasTimeBonus: false
+    },
+    {
+      id: "order-memory",
+      selectionNo: "21",
+      landId: "oboeru",
+      name: "じゅんばんメモリー",
+      description: "光ったナビアンの順番をおぼえて 同じ順にタップしよう！",
+      howToPlay: "ナビアンたちが順番に光るよ。よく見て覚えたら、同じ順番でタップしてね！",
+      adultNote: "提示された順序情報を一時的に保持し、その順序どおりに再生する課題です。",
+      domain: "視覚記憶",
+      difficultyDescs: [
+        "Lv.1：4ひき・3つの順番をおぼえる（ゆったり）",
+        "Lv.2：6ひき・3つの順番をおぼえる",
+        "Lv.3：9ひき・4つの順番をおぼえる",
+        "Lv.4：9ひき・5つの順番をおぼえる",
+        "Lv.5：12ひき・5つの順番（はやめの提示）"
+      ],
+      basePoints: 22,
+      materialId: "ruin-stone",
+      hasTimeBonus: false
+    },
+    {
+      id: "rune-pairs",
+      selectionNo: "22",
+      landId: "oboeru",
+      name: "ルーンのペアさがし",
+      description: "石板をめくって 同じナビアンのペアをそろえよう！",
+      howToPlay: "石板を2枚めくって、同じナビアンが出たらペア成立！場所を覚えて全部のペアをそろえよう。",
+      adultNote: "裏返したカードの内容と位置を結びつけて記憶し、想起しながら探索する課題です。",
+      domain: "視覚記憶",
+      difficultyDescs: [
+        "Lv.1：3ペアの石板あわせ",
+        "Lv.2：4ペアに挑戦",
+        "Lv.3：6ペア・広い盤面！",
+        "Lv.4：8ペアの大盤面！",
+        "Lv.5：8ペア＋よく似たナビアンがまぎれる！"
+      ],
+      basePoints: 20,
+      materialId: "ruin-stone",
+      hasTimeBonus: false
+    },
+    {
+      id: "treasure-location",
+      selectionNo: "23",
+      landId: "oboeru",
+      name: "たからばこの きおく",
+      description: "ナビアンが隠れた宝箱の場所をおぼえて 当てよう！",
+      howToPlay: "ナビアンが宝箱に隠れる様子をよく見て覚えよう。隠れたあと、どの宝箱にいたかタップしてね！",
+      adultNote: "対象が隠れた位置を保持し、遮蔽後に正確に想起する課題です。",
+      domain: "視覚記憶",
+      difficultyDescs: [
+        "Lv.1：6つの宝箱・2ひきの場所をおぼえる",
+        "Lv.2：9つの宝箱・3ひき分をおぼえる",
+        "Lv.3：9つの宝箱・4ひき分をおぼえる",
+        "Lv.4：12つの宝箱・4ひき分（4ラウンド）",
+        "Lv.5：16つの宝箱・5ひき分の達人チャレンジ！"
+      ],
+      basePoints: 22,
+      materialId: "ruin-stone",
+      hasTimeBonus: false
+    },
+    {
+      id: "next-pattern",
+      selectionNo: "24",
+      landId: "hirameki",
+      name: "つぎは なにかな？",
+      description: "ならび方のきまりを見つけて 次に来るものを当てよう！",
+      howToPlay: "色・形・ナビアンの並びをよく見て、きまりを見つけよう。「？」に入るものを下から選んでね！",
+      adultNote: "繰り返しパターン（AB・ABC・AABB等）の規則を読み取り、次の要素を予測する課題です。",
+      domain: "推理・分類",
+      difficultyDescs: [
+        "Lv.1：ABのくり返しパターン（5もん）",
+        "Lv.2：ABCのくり返しパターン",
+        "Lv.3：AABBのくり返しパターン（6もん）",
+        "Lv.4：2つのきまりが重なるパターン",
+        "Lv.5：まんなかが空いたパターンも登場！（7もん）"
+      ],
+      basePoints: 20,
+      materialId: "workshop-gear",
+      hasTimeBonus: false
+    },
+    {
+      id: "odd-one-out",
+      selectionNo: "25",
+      landId: "hirameki",
+      name: "なかまはずれは だれ？",
+      description: "ひとつだけちがう「なかまはずれ」を見つけよう！",
+      howToPlay: "カードをよく見くらべて、色・形・大きさ・かず・向きのうち、ひとつだけちがうカードをタップしよう！",
+      adultNote: "共通特徴の把握と逸脱の検出を通して、属性に注目する観察と分類の基礎を育てる課題です。",
+      domain: "推理・分類",
+      difficultyDescs: [
+        "Lv.1：4枚・色のちがいを見つける（5もん）",
+        "Lv.2：4枚・形のちがいを見つける",
+        "Lv.3：4枚・大きさや かずのちがいも登場",
+        "Lv.4：6枚・向きのちがいも登場（6もん）",
+        "Lv.5：6枚・いろいろなちがいが混ざる達人編！"
+      ],
+      basePoints: 20,
+      materialId: "workshop-gear",
+      hasTimeBonus: false
+    },
+    {
+      id: "sort-puzzle",
+      selectionNo: "26",
+      landId: "hirameki",
+      name: "わけてスッキリ！",
+      description: "ルールに合わせて アイテムを正しい箱に分けよう！",
+      howToPlay: "出てくるアイテムをよく見て、うえのルール（色・形・大きさ）に合う箱をタップして分けよう！",
+      adultNote: "提示された分類基準に沿って対象を振り分ける課題です。高レベルでは2条件の組み合わせ（複合分類）に発展します。",
+      domain: "推理・分類",
+      difficultyDescs: [
+        "Lv.1：色で2つの箱に分ける",
+        "Lv.2：形で3つの箱に分ける",
+        "Lv.3：大きさで2つの箱に分ける",
+        "Lv.4：色と形の2つの条件で分ける",
+        "Lv.5：途中でルールが切り替わるチャレンジ！"
+      ],
+      basePoints: 20,
+      materialId: "workshop-gear",
+      hasTimeBonus: false
+    },
+    {
+      id: "island-mirror",
+      selectionNo: "27",
+      landId: "ugokasu",
+      name: "しまの かがみあそび",
+      description: "おてほんの島と 同じ（かがみ）になるよう ナビアンをおこう！",
+      howToPlay: "左のおてほんの島を見て、右の島にタップでナビアンをおこう！高いレベルでは「かがみに映った場所」におくよ。",
+      adultNote: "配置の再現から左右反転（鏡映）の再現へ発展し、空間的な対応づけを促す課題です。",
+      domain: "空間認知",
+      difficultyDescs: [
+        "Lv.1：3×3の島・同じ場所に3ひきおく",
+        "Lv.2：3×3の島・4ひきおく",
+        "Lv.3：かがみ映しに3ひきおく",
+        "Lv.4：4×3の広い島・かがみ映し4ひき",
+        "Lv.5：4×4の大島・かがみ映し5ひき！"
+      ],
+      basePoints: 22,
+      materialId: "sky-feather",
+      hasTimeBonus: false
+    },
+    {
+      id: "path-rotate",
+      selectionNo: "28",
+      landId: "ugokasu",
+      name: "みちを まわそう",
+      description: "パネルを回して ナビアンの道をつなげよう！",
+      howToPlay: "道のパネルをタップすると回るよ。スタートのナビアンから お友だちのところまで、道がつながるように回そう！",
+      adultNote: "タイルの向きを頭の中で回転させ、経路の接続を計画する課題です。",
+      domain: "空間認知",
+      difficultyDescs: [
+        "Lv.1：3×3のボードで道つなぎ",
+        "Lv.2：3×3・少し長い道に挑戦",
+        "Lv.3：4×4のボードで道つなぎ",
+        "Lv.4：4×4・長い道をつなげよう",
+        "Lv.5：5×5の大ボード達人チャレンジ！"
+      ],
+      basePoints: 22,
+      materialId: "sky-feather",
+      hasTimeBonus: false
+    },
+    {
+      id: "spin-silhouette",
+      selectionNo: "29",
+      landId: "ugokasu",
+      name: "くるくるシルエット",
+      description: "ピースを回して おてほんの影と同じ向きにしよう！",
+      howToPlay: "ピースをタップで回したり裏返したりして、おてほんのシルエット（影）とぴったり同じ形・向きにしよう！",
+      adultNote: "図形の回転・鏡映変換をイメージして操作する課題です。",
+      domain: "空間認知",
+      difficultyDescs: [
+        "Lv.1：かんたんな形を回して合わせる（4ラウンド）",
+        "Lv.2：少し複雑な形に挑戦",
+        "Lv.3：5ラウンド・複雑な形が増える",
+        "Lv.4：裏返し（反転）も使って合わせる",
+        "Lv.5：難しい形＋反転の達人チャレンジ！（6ラウンド）"
+      ],
+      basePoints: 22,
+      materialId: "sky-feather",
+      hasTimeBonus: false
+    },
+    {
+      id: "circus-rule-target",
+      selectionNo: "30",
+      landId: "kirikae",
+      name: "ルールまとあて",
+      description: "今のルールに合う風船だけを わってね！",
+      howToPlay: "うえの「今のルール」（色・形・いちばん多い数）に合う風船をタップしてわろう！途中でルールが切り替わるから、よく見てね。",
+      adultNote: "分類ルールが途中で切り替わる中で、注目する属性を柔軟に切り替える実行機能課題です。",
+      domain: "注意・切り替え",
+      difficultyDescs: [
+        "Lv.1：色のルール・3つの風船（8かい）",
+        "Lv.2：色と形のルールが切り替わる（10かい）",
+        "Lv.3：切り替わりが速くなる（10かい）",
+        "Lv.4：「いちばん多い数」のルールも登場（12かい）",
+        "Lv.5：3つのルールが次々切り替わる本番編！（14かい）"
+      ],
+      basePoints: 22,
+      materialId: "circus-star",
+      hasTimeBonus: false
+    },
+    {
+      id: "color-shape-switch",
+      selectionNo: "31",
+      landId: "kirikae",
+      name: "いろ・かたちスイッチ",
+      description: "ルールに合うカードのときだけ タッチ！",
+      howToPlay: "カードが次々出てくるよ。今のルールに合うときだけタップ！ちがう時はガマンして待とう。途中でルールが切り替わるよ。",
+      adultNote: "Go/No-Go型の課題で、ルールに合う刺激にだけ反応し、衝動的なタップを抑える力を養います。",
+      domain: "注意・切り替え",
+      difficultyDescs: [
+        "Lv.1：ゆったりペース・10枚のカード",
+        "Lv.2：少し速いペース・10枚",
+        "Lv.3：ルール切り替わり1回（12枚）",
+        "Lv.4：ルール切り替わり2回（12枚）",
+        "Lv.5：速いペース＋切り替わり2回（14枚）"
+      ],
+      basePoints: 22,
+      materialId: "circus-star",
+      hasTimeBonus: true
+    },
+    {
+      id: "red-blue-stop",
+      selectionNo: "32",
+      landId: "kirikae",
+      name: "あか・あおストップ",
+      description: "合図に合わせてボタンをおそう！ストップではガマン！",
+      howToPlay: "🔴あかの合図→赤いボタン、🔵あおの合図→青いボタン、✋ストップの合図→おさずにガマン！高いレベルでは「あべこべタイム」で反対になるよ。",
+      adultNote: "合図の種類に応じた反応選択と、ストップ合図での抑制、さらに逆転ルールへの適応を組み合わせた課題です。",
+      domain: "注意・切り替え",
+      difficultyDescs: [
+        "Lv.1：ゆったり合図（10かい）",
+        "Lv.2：少し速い合図（12かい）",
+        "Lv.3：もっと速い合図（12かい）",
+        "Lv.4：「あべこべタイム」登場！（14かい）",
+        "Lv.5：速い合図＋あべこべの本番編！（16かい）"
+      ],
+      basePoints: 22,
+      materialId: "circus-star",
+      hasTimeBonus: true
     }
   ];
   function getGamesByLand(landId) {
@@ -2506,6 +10974,10 @@
   }
 
   // src/data/badges.ts
+  var BOSS_IDS = new Set(NAVIANS.filter((n) => n.stage === "boss").map((n) => n.id));
+  function countDiscoveredBosses(s) {
+    return Object.entries(s.navians).filter(([id, n]) => n.discovered && BOSS_IDS.has(id)).length;
+  }
   var BADGES = [
     {
       id: "first-play",
@@ -2599,6 +11071,62 @@
       description: "5つ以上の施設をパークにそろえた！",
       hint: "ポイントと素材をあつめて、パークに5つ以上の施設を建てよう！",
       check: (s) => Object.values(s.buildings).filter((lv) => lv >= 1).length >= 5
+    },
+    {
+      id: "navian-friend-30",
+      name: "ナビアン大好き",
+      icon: "💖",
+      description: "ナビアンを30種類以上発見した！",
+      hint: "いろんなランドで遊んで、30種類のナビアンに出会おう！",
+      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 30
+    },
+    {
+      id: "navian-friend-100",
+      name: "ナビアンマスター",
+      icon: "🌟",
+      description: "ナビアンを100種類以上発見した！",
+      hint: "しんかした姿のナビアンにも出会って、100種類をめざそう！",
+      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 100
+    },
+    {
+      id: "navian-friend-200",
+      name: "ナビアン大博士",
+      icon: "🎓",
+      description: "ナビアンを200種類以上発見した！",
+      hint: "さいしゅうしんかのナビアンにも出会って、200種類をめざそう！",
+      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 200
+    },
+    {
+      id: "navian-friend-all",
+      name: "ナビアン全員集合",
+      icon: "🏆",
+      description: "全336種類のナビアンと出会った！",
+      hint: "ボスもふくめて、全336種類のナビアンと出会おう！",
+      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 336
+    },
+    {
+      id: "boss-friend-1",
+      name: "はじめてのボス",
+      icon: "👑",
+      description: "ボスちょうせんで勝って、ボスがなかまになった！",
+      hint: "ランドの「ボスちょうせん」で勝負に勝ってみよう！",
+      check: (s) => countDiscoveredBosses(s) >= 1
+    },
+    {
+      id: "boss-friend-10",
+      name: "ボスハンター",
+      icon: "👑",
+      description: "ボス10体がなかまになった！",
+      hint: "いろんなランドのボスちょうせんに勝ってみよう！",
+      check: (s) => countDiscoveredBosses(s) >= 10
+    },
+    {
+      id: "boss-friend-all",
+      name: "ボス全員なかま",
+      icon: "👑",
+      description: "全51体のボスがなかまになった！",
+      hint: "全51体のボスちょうせんに勝ってみよう！",
+      check: (s) => countDiscoveredBosses(s) >= 51
     },
     {
       id: "starlight-keeper",
@@ -2728,11 +11256,11 @@
     const navians = {};
     for (const n of NAVIANS) {
       navians[n.id] = {
-        discovered: n.id === "morimofu",
+        discovered: n.id === "purun-little-magic-slime",
         // Starter friend living at Monster Playhouse!
-        encounters: n.id === "morimofu" ? 1 : 0,
-        hearts: n.id === "morimofu" ? 1 : 0,
-        firstMetDate: n.id === "morimofu" ? todayStr() : ""
+        encounters: n.id === "purun-little-magic-slime" ? 1 : 0,
+        hearts: n.id === "purun-little-magic-slime" ? 1 : 0,
+        firstMetDate: n.id === "purun-little-magic-slime" ? todayStr() : ""
       };
     }
     return {
@@ -2754,7 +11282,7 @@
       badges: [],
       badgeDates: {},
       totalPlays: 0,
-      selectedNavicharId: "haru",
+      selectedNavicharId: "riku",
       parkTime: "day",
       muted: false,
       missionProgress: {
@@ -2946,7 +11474,7 @@
         bestAccuracy: practice ? prev?.bestAccuracy : Math.max(prev?.bestAccuracy ?? 0, accuracy),
         clearedLevels: nextCleared
       };
-      const landNavians = getNaviansByLand(game.landId);
+      const landNavians = getEncounterNaviansByLand(game.landId);
       const undiscovered = landNavians.filter((n) => !this.data.navians[n.id]?.discovered);
       const chosen = undiscovered.length > 0 ? undiscovered[Math.floor(Math.random() * undiscovered.length)] : landNavians[Math.floor(Math.random() * landNavians.length)];
       let isNewNavian = false;
@@ -2980,6 +11508,87 @@
         newBadges
       };
     }
+    /**
+     * Boss challenge result: play the boss's designated mini-game.
+     * Accuracy >= 0.6 befriends the boss. No penalty for falling short —
+     * the child can retry any time. Rewards mirror a normal play plus a boss bonus.
+     */
+    recordBossResult(bossId, gameId, level, score, maxScore) {
+      const game = getGameById(gameId);
+      const boss = getNavianById(bossId);
+      const accuracy = maxScore > 0 ? Math.min(1, Math.max(0, score / maxScore)) : 1;
+      const bossCleared = accuracy >= 0.6;
+      const levelMult = 1 + (level - 1) * 0.25;
+      let pointsEarned = Math.max(10, Math.round(game.basePoints * levelMult * (0.55 + 0.45 * accuracy)));
+      const materialEarned = accuracy >= 0.7 ? 2 : 1;
+      let acornsEarned = accuracy >= 0.8 ? 2 : 1;
+      if (bossCleared) {
+        pointsEarned += 40;
+        acornsEarned += 1;
+      }
+      this.data.points += pointsEarned;
+      this.data.materials[game.materialId] = (this.data.materials[game.materialId] ?? 0) + materialEarned;
+      this.data.glowingAcorns += acornsEarned;
+      this.data.totalPlays += 1;
+      if (this.data.missionProgress.date !== todayStr()) {
+        this.data.missionProgress = { date: todayStr(), playsToday: 1, claimed: false };
+      } else {
+        this.data.missionProgress.playsToday += 1;
+      }
+      const prev = this.data.records[gameId];
+      const stars = accuracy >= 0.85 ? 3 : accuracy >= 0.55 ? 2 : 1;
+      const isNewBest = !prev || score > prev.bestScore || level > prev.bestLevel;
+      const prevCleared = Array.isArray(prev?.clearedLevels) ? prev.clearedLevels : [];
+      const nextCleared = Array.from(/* @__PURE__ */ new Set([...prevCleared, level])).sort((a, b) => a - b);
+      this.data.records[gameId] = {
+        gameId,
+        playCount: (prev?.playCount ?? 0) + 1,
+        bestScore: Math.max(prev?.bestScore ?? 0, score),
+        bestLevel: Math.max(prev?.bestLevel ?? 0, level),
+        lastPlayedDate: todayStr(),
+        bestStars: Math.max(prev?.bestStars ?? 0, stars),
+        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, accuracy),
+        clearedLevels: nextCleared
+      };
+      let isNewNavian = false;
+      if (boss) {
+        const entry = this.data.navians[boss.id];
+        if (entry) {
+          entry.encounters += 1;
+          if (bossCleared) {
+            if (!entry.discovered) {
+              entry.discovered = true;
+              entry.firstMetDate = todayStr();
+              isNewNavian = true;
+            }
+            entry.hearts += 3;
+          } else {
+            entry.hearts += 1;
+          }
+        }
+      }
+      const newBadges = this.checkBadges();
+      this.persist();
+      this.emit();
+      return {
+        gameId,
+        level,
+        practice: false,
+        score,
+        maxScore,
+        accuracy,
+        pointsEarned,
+        materialId: game.materialId,
+        materialEarned,
+        acornsEarned,
+        isNewBest,
+        encounteredNavianId: boss?.id ?? null,
+        isNewNavian,
+        newBadges,
+        bossId: boss?.id ?? null,
+        bossCleared
+      };
+    }
     checkBadges() {
       const earned = [];
       if (!this.data.badgeDates) {
@@ -3011,11 +11620,11 @@
   // src/data/characters.ts
   var NAVICHARS = [
     {
-      id: "haru",
-      name: "ハル",
-      role: "探検ガイド",
-      uiIcon: "assets/ui/navichar_0.png",
-      color: "#3aa667",
+      id: "riku",
+      name: "リク",
+      role: "忍者の案内役",
+      uiIcon: "assets/ui/guide_riku.webp",
+      color: "#3a8f5f",
       greetings: [
         "やあ！今日はどのランドへ探検に行こうか？",
         "マップの好きなランドをタップしてね！",
@@ -3027,43 +11636,11 @@
       ]
     },
     {
-      id: "mio",
-      name: "ミオ",
-      role: "お花と建設の案内役",
-      uiIcon: "assets/ui/navichar_1.png",
-      color: "#e06d6d",
-      greetings: [
-        "ようこそ！パークにすてきな建物をふやしていこうね。",
-        "ナビコインが集まったら「星あかりの夜」も見てみて！",
-        "モンスターのおうちでナビアンたちが休んでいるよ。"
-      ],
-      encouragements: [
-        "とっても上手！パークがもっと明るくなったよ！",
-        "やさしい気持ちで取り組めたね。えらいよ！"
-      ]
-    },
-    {
-      id: "ren",
-      name: "レン",
-      role: "ひらめき発明ガイド",
-      uiIcon: "assets/ui/navichar_2.png",
-      color: "#d97538",
-      greetings: [
-        "おっ、いい目をしてるね！今日はどんなひらめきに出会えるかな？",
-        "どのゲームもレベル1から5まで自由にえらべるよ！",
-        "素材が集まったら「建設・発展」をのぞいてみよう！"
-      ],
-      encouragements: [
-        "大発明レベルのひらめきだ！",
-        "じっくり考えぬいたね、かっこいいぞ！"
-      ]
-    },
-    {
       id: "sora",
       name: "ソラ",
-      role: "にぎやか応援ガイド",
-      uiIcon: "assets/ui/navichar_3.png",
-      color: "#e05872",
+      role: "剣士の応援役",
+      uiIcon: "assets/ui/guide_sora.webp",
+      color: "#4a7fc9",
       greetings: [
         "わくわくするね！好きなゲームからどんどん遊んじゃおう！",
         "今日のミッションをクリアするとボーナスがもらえるよ！",
@@ -3075,11 +11652,43 @@
       ]
     },
     {
-      id: "kaito",
-      name: "カイト",
-      role: "図鑑と記録の案内役",
-      uiIcon: "assets/ui/navichar_4.png",
-      color: "#2e8b8b",
+      id: "kai",
+      name: "カイ",
+      role: "魔法使いの案内役",
+      uiIcon: "assets/ui/guide_kai.webp",
+      color: "#7a5fc0",
+      greetings: [
+        "おっ、いい目をしてるね！今日はどんなひらめきに出会えるかな？",
+        "どのゲームもレベル1から5まで自由にえらべるよ！",
+        "素材が集まったら「建設・発展」をのぞいてみよう！"
+      ],
+      encouragements: [
+        "大魔法レベルのひらめきだ！",
+        "じっくり考えぬいたね、かっこいいぞ！"
+      ]
+    },
+    {
+      id: "saku",
+      name: "サク",
+      role: "聖職者の案内役",
+      uiIcon: "assets/ui/guide_saku.webp",
+      color: "#c9a227",
+      greetings: [
+        "ようこそ！パークにすてきな建物をふやしていこうね。",
+        "ナビコインが集まったら「星あかりの夜」も見てみて！",
+        "モンスターのおうちでナビアンたちが休んでいるよ。"
+      ],
+      encouragements: [
+        "とっても上手！パークがもっと明るくなったよ！",
+        "やさしい気持ちで取り組めたね。えらいよ！"
+      ]
+    },
+    {
+      id: "tsuki",
+      name: "ツキ",
+      role: "弓使いの案内役",
+      uiIcon: "assets/ui/guide_tsuki.webp",
+      color: "#5aa469",
       greetings: [
         "こんにちは。新しいナビアンに出会ったら図鑑に登録されるよ。",
         "あそんだ記録は「図鑑・記録」でいつでもふり返れるよ。",
@@ -3091,18 +11700,18 @@
       ]
     },
     {
-      id: "yui",
-      name: "ユイ",
-      role: "おとと星あかりの案内役",
-      uiIcon: "assets/ui/navichar_5.png",
-      color: "#7f62d9",
+      id: "nami",
+      name: "ナミ",
+      role: "守護騎士の案内役",
+      uiIcon: "assets/ui/guide_nami.webp",
+      color: "#56707f",
       greetings: [
         "すてきな音がきこえるよ。おともの海にも遊びに行ってみてね。",
-        "夕方や夜のパークもとってもロマンチックなんだよ。",
+        "夕方や夜のパークもとってもきれいなんだよ。",
         "ナビアンたちと仲良くなると、パークがもっと好きになるよ。"
       ],
       encouragements: [
-        "きれいなリズムだったね！うっとりしちゃった！",
+        "立派な挑戦だったね！うれしくなっちゃった！",
         "心がぽかぽかするプレイだったよ！"
       ]
     }
@@ -6346,7 +14955,7 @@
     function startRound() {
       clearKeyHandler();
       cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
-      const rescuer = NAVIANS.find((n) => n.id === "kazemaru") ?? NAVIANS[7];
+      const rescuer = NAVIANS.find((n) => n.landId === "ugokasu" && n.stage !== "boss") ?? NAVIANS[0];
       const lostPool = NAVIANS.filter((n) => n.id !== rescuer.id).sort(() => Math.random() - 0.5);
       const lostNavs = lostPool.slice(0, cfg.targets);
       const start = { r: cfg.rows - 1, c: 0 };
@@ -7481,6 +16090,1491 @@
     };
   }
 
+  // src/games/circus-rule-target.ts
+  var COLORS = [
+    { name: "あか", hex: "#f06363" },
+    { name: "あお", hex: "#4cb5f5" },
+    { name: "きいろ", hex: "#ffd447" },
+    { name: "みどり", hex: "#4ec978" }
+  ];
+  var SHAPES = [
+    { shape: "star", name: "ほし" },
+    { shape: "heart", name: "ハート" },
+    { shape: "circle", name: "まる" },
+    { shape: "diamond", name: "ひし形" }
+  ];
+  function shuffle6(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function startCircusRuleTarget(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { rounds: 8, choices: 3, schedule: ["color"], switchEvery: 8 },
+      { rounds: 10, choices: 4, schedule: ["color", "shape"], switchEvery: 5 },
+      { rounds: 10, choices: 4, schedule: ["color", "shape", "color"], switchEvery: 4 },
+      { rounds: 12, choices: 6, schedule: ["color", "shape", "maxnum"], switchEvery: 4 },
+      { rounds: 14, choices: 6, schedule: ["color", "maxnum", "shape", "color", "maxnum"], switchEvery: 3 }
+    ];
+    const cfg = practice ? { rounds: 5, choices: 3, schedule: ["color", "shape"], switchEvery: 3 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const circusNavians = getNaviansForMiniGame("kirikae");
+    let round = 0;
+    let score = 0;
+    let streak = 0;
+    let lastRule = null;
+    const maxScore = cfg.rounds * 15;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function generateTrial(rule) {
+      const cPool = shuffle6(COLORS);
+      const sPool = shuffle6(SHAPES);
+      const nums = shuffle6([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, cfg.choices);
+      const maxNum = Math.max(...nums);
+      const balloons = [];
+      let promptText = "";
+      let isMatch;
+      if (rule === "color") {
+        const targetColor = cPool[0];
+        const otherColors = cPool.slice(1);
+        promptText = `🎨 「${targetColor.name}」の風船をわろう！`;
+        isMatch = (b) => b.colorName === targetColor.name;
+        balloons.push({
+          colorName: targetColor.name,
+          colorHex: targetColor.hex,
+          shape: sPool[0].shape,
+          shapeName: sPool[0].name,
+          num: nums[0]
+        });
+        for (let i = 1; i < cfg.choices; i++) {
+          const oc = otherColors[(i - 1) % otherColors.length];
+          const os = sPool[i % sPool.length];
+          balloons.push({
+            colorName: oc.name,
+            colorHex: oc.hex,
+            shape: os.shape,
+            shapeName: os.name,
+            num: nums[i]
+          });
+        }
+      } else if (rule === "shape") {
+        const targetShape = sPool[0];
+        const otherShapes = sPool.slice(1);
+        promptText = `⭐ 「${targetShape.name}」のマークの風船をわろう！`;
+        isMatch = (b) => b.shape === targetShape.shape;
+        balloons.push({
+          colorName: cPool[0].name,
+          colorHex: cPool[0].hex,
+          shape: targetShape.shape,
+          shapeName: targetShape.name,
+          num: nums[0]
+        });
+        for (let i = 1; i < cfg.choices; i++) {
+          const oc = cPool[i % cPool.length];
+          const os = otherShapes[(i - 1) % otherShapes.length];
+          balloons.push({
+            colorName: oc.name,
+            colorHex: oc.hex,
+            shape: os.shape,
+            shapeName: os.name,
+            num: nums[i]
+          });
+        }
+      } else {
+        promptText = `🔢 いちばん「大きい数字」の風船をわろう！`;
+        isMatch = (b) => b.num === maxNum;
+        for (let i = 0; i < cfg.choices; i++) {
+          const oc = cPool[i % cPool.length];
+          const os = sPool[i % sPool.length];
+          balloons.push({
+            colorName: oc.name,
+            colorHex: oc.hex,
+            shape: os.shape,
+            shapeName: os.name,
+            num: nums[i]
+          });
+        }
+      }
+      return { balloons: shuffle6(balloons), promptText, isMatch };
+    }
+    function startRound() {
+      if (round >= cfg.rounds) {
+        cb.onComplete(score, maxScore);
+        return;
+      }
+      const phaseIdx = Math.min(cfg.schedule.length - 1, Math.floor(round / cfg.switchEvery));
+      const rule = cfg.schedule[phaseIdx];
+      const switched = lastRule !== null && lastRule !== rule;
+      lastRule = rule;
+      const host = circusNavians[round % circusNavians.length];
+      const streakText = streak >= 2 ? ` ｜ 🔥${streak}れんぞく` : "";
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}${streakText}`);
+      const trial = generateTrial(rule);
+      let locked = false;
+      let wrongOnce = false;
+      const ruleBadge = switched ? `<span style="background:#e05872;color:#fff;padding:3px 10px;border-radius:99px;font-size:13px;">🔄 ルールチェンジ！</span>` : "";
+      const cols = cfg.choices >= 6 ? 3 : cfg.choices === 4 ? 2 : 3;
+      container.innerHTML = `
+      <div class="mg-prompt-banner" style="${switched ? "background:#ffe8f0;border-color:#e05872;" : ""}">
+        ${ruleBadge}
+        <span>${trial.promptText}</span>
+      </div>
+      ${renderNavianCheerChip(host, switched ? "ルールがかわったよ！よく見てわろう！" : "ぴったりの風船をパンッとわってね！", "crt-navian")}
+      <div class="crt-grid" style="grid-template-columns: repeat(${cols}, 1fr);--cols:${cols};--rows:${Math.ceil(cfg.choices / cols)};"></div>
+      <div class="mg-feedback" id="crt-fb">${switched ? "あたらしいルールに切りかわったよ！" : "ルールに合う風船をタップしよう！"}</div>
+    `;
+      if (switched) audio.playChirp();
+      const gridEl = container.querySelector(".crt-grid");
+      const fbEl = container.querySelector("#crt-fb");
+      trial.balloons.forEach((b, bIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "crt-balloon";
+        const sticker = circusNavians[bIdx % circusNavians.length];
+        btn.innerHTML = `
+        <span style="position:absolute;top:6px;left:8px;font-size:16px;" aria-hidden="true">${sticker.emoji}</span>
+        <div class="crt-shape-wrap">${renderShapeSvg(b.shape, b.colorHex, 58)}</div>
+        <span class="crt-num-badge">${b.num}</span>
+      `;
+        btn.addEventListener("click", () => {
+          if (destroyed || locked) return;
+          if (trial.isMatch(b)) {
+            locked = true;
+            btn.classList.add("popped");
+            streak++;
+            score += wrongOnce ? 10 : 15;
+            audio.playCorrect();
+            spawnTapSparkle(btn, streak >= 2 ? `💥 ${streak}れんぞく！` : "パンッ！🎉", "ok");
+            fbEl.textContent = `${host.emoji} パンッ！大せいかい！🎉`;
+            fbEl.style.color = "#2a8551";
+            round++;
+            schedule(() => startRound(), 650);
+          } else {
+            wrongOnce = true;
+            streak = 0;
+            audio.playWrong();
+            spawnTapSparkle(btn, "あれっ？", "miss");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            fbEl.textContent = "おしい！うえのルールをもういちど見てね♪";
+            fbEl.style.color = "#c24545";
+          }
+        });
+        gridEl.appendChild(btn);
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/color-shape-switch.ts
+  var COLORS2 = [
+    { key: "red", hex: "#f05b6d" },
+    { key: "blue", hex: "#4ba9e8" },
+    { key: "yellow", hex: "#f5bd42" },
+    { key: "green", hex: "#44b574" }
+  ];
+  var SHAPES2 = ["star", "circle", "heart", "triangle"];
+  var RULES = [
+    { label: "「あか」のときだけ タップ！", matches: (c) => c.colorKey === "red" },
+    { label: "「ほし」のときだけ タップ！", matches: (c) => c.shape === "star" },
+    { label: "「あお」のときだけ タップ！", matches: (c) => c.colorKey === "blue" },
+    { label: "「ハート」のときだけ タップ！", matches: (c) => c.shape === "heart" }
+  ];
+  function startColorShapeSwitch(container, level, practice, cb) {
+    let destroyed = false;
+    let cardTimer = null;
+    const configs = [
+      { cards: 10, ms: 2400, switches: 0 },
+      { cards: 10, ms: 2150, switches: 0 },
+      { cards: 12, ms: 2e3, switches: 1 },
+      { cards: 12, ms: 1850, switches: 2 },
+      { cards: 14, ms: 1650, switches: 2 }
+    ];
+    const cfg = practice ? { cards: 6, ms: 2600, switches: 0 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const circusNavians = getNaviansForMiniGame("kirikae");
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    let ruleIdx = level === 2 ? 1 : 0;
+    let currentCard = null;
+    let tappedThisCard = false;
+    container.innerHTML = `
+    <div class="mg-prompt-banner" id="cs-rule"></div>
+    ${renderNavianCheerChip(circusNavians[0], "ルールに合うときだけカードをタッチ！", "cs-navian")}
+    <div class="circus-stage">
+      <button type="button" class="circus-card-btn" id="cs-card" style="position:relative;"></button>
+      <div class="mg-feedback" id="cs-fb">ルールに合うときだけタップ！ちがう時は待ってね！</div>
+    </div>
+  `;
+    const ruleEl = container.querySelector("#cs-rule");
+    const cardBtn = container.querySelector("#cs-card");
+    const fbEl = container.querySelector("#cs-fb");
+    const cheerEl = container.querySelector("#cs-navian");
+    const cheerEmoji = cheerEl.querySelector(".mg-navian-emoji");
+    const cheerLine = cheerEl.querySelector(".mg-navian-line");
+    const updateNavian = (navIdx, line) => {
+      const n = circusNavians[navIdx % circusNavians.length];
+      cheerEmoji.textContent = n.emoji;
+      cheerLine.innerHTML = `<strong>${n.name}：</strong>${line}`;
+      cheerEl.classList.remove("hop");
+      void cheerEl.offsetWidth;
+      cheerEl.classList.add("hop");
+    };
+    function makeCard(rule) {
+      const wantMatch = Math.random() < 0.5;
+      for (let t = 0; t < 20; t++) {
+        const c = COLORS2[Math.floor(Math.random() * COLORS2.length)];
+        const s = SHAPES2[Math.floor(Math.random() * SHAPES2.length)];
+        const card = { colorKey: c.key, colorHex: c.hex, shape: s };
+        if (rule.matches(card) === wantMatch) return card;
+      }
+      return { colorKey: "red", colorHex: "#f05b6d", shape: "star" };
+    }
+    function nextCard() {
+      if (destroyed) return;
+      if (cardTimer !== null) clearTimeout(cardTimer);
+      if (idx >= cfg.cards) {
+        cb.onComplete(score * 10, cfg.cards * 10);
+        return;
+      }
+      let switched = false;
+      if (cfg.switches >= 1 && idx === Math.floor(cfg.cards / 2)) {
+        ruleIdx = (ruleIdx + 1) % RULES.length;
+        switched = true;
+      } else if (cfg.switches >= 2 && idx === Math.floor(cfg.cards * 2 / 3)) {
+        ruleIdx = (ruleIdx + 1) % RULES.length;
+        switched = true;
+      }
+      const rule = RULES[ruleIdx];
+      const presenter = circusNavians[idx % circusNavians.length];
+      ruleEl.innerHTML = switched ? `<span style="color:#c24545;">🎪 ルールチェンジ！</span> ${rule.label}` : `🎪 ${rule.label}`;
+      if (switched) {
+        audio.playChirp();
+        updateNavian(1, "ルールチェンジだよ！あたらしい合図をよく見てね！");
+      }
+      const streakText = streak >= 2 ? ` ｜ 🔥${streak}れんぞく` : "";
+      cb.onStatus(`カード：${idx + 1} / ${cfg.cards} ｜ せいかい：${score}${streakText}`);
+      currentCard = makeCard(rule);
+      tappedThisCard = false;
+      cardBtn.innerHTML = `
+      ${renderShapeSvg(currentCard.shape, currentCard.colorHex, 128)}
+      <span style="position:absolute;top:10px;right:12px;font-size:26px;" aria-hidden="true">${presenter.emoji}</span>
+    `;
+      cardBtn.style.borderColor = "#fff";
+      cardBtn.classList.remove("card-pop-in");
+      void cardBtn.offsetWidth;
+      cardBtn.classList.add("card-pop-in");
+      cardTimer = window.setTimeout(() => {
+        if (destroyed) return;
+        if (!tappedThisCard && currentCard) {
+          if (!rule.matches(currentCard)) {
+            score++;
+            streak++;
+            audio.playPop();
+            spawnTapSparkle(cardBtn, streak >= 2 ? `✨ ${streak}れんぞく！` : "ナイスガマン！", "ok");
+            fbEl.textContent = "ナイスガマン！よく見わけたね！✨";
+            fbEl.style.color = "#2a8551";
+            updateNavian(0, "ぐっとガマンできたね！かっこいー！");
+          } else {
+            streak = 0;
+            fbEl.textContent = "あっ、いまのはタップだったよ！つぎいこう♪";
+            fbEl.style.color = "#b8660b";
+          }
+        }
+        idx++;
+        nextCard();
+      }, cfg.ms);
+    }
+    cardBtn.addEventListener("click", () => {
+      if (destroyed || !currentCard || tappedThisCard) return;
+      tappedThisCard = true;
+      const rule = RULES[ruleIdx];
+      if (rule.matches(currentCard)) {
+        score++;
+        streak++;
+        audio.playCorrect();
+        cardBtn.style.borderColor = "#44b574";
+        spawnTapSparkle(cardBtn, streak >= 2 ? `🔥 ${streak}れんぞく！` : "+10 ✨", "ok");
+        fbEl.textContent = "ばっちり！ナイスキャッチ！✨";
+        fbEl.style.color = "#2a8551";
+        updateNavian(1, "ナイスキャッチ！サーカス大成功だね！🎉");
+      } else {
+        streak = 0;
+        audio.playWrong();
+        cardBtn.style.borderColor = "#f06363";
+        spawnTapSparkle(cardBtn, "おっと！", "miss");
+        fbEl.textContent = "おっと！ちがうカードだったよ！";
+        fbEl.style.color = "#c24545";
+        updateNavian(0, "まちがえても大丈夫！うえのルールを見てね♪");
+      }
+      if (cardTimer !== null) clearTimeout(cardTimer);
+      cardTimer = window.setTimeout(() => {
+        idx++;
+        nextCard();
+      }, 450);
+    });
+    nextCard();
+    return {
+      destroy() {
+        destroyed = true;
+        if (cardTimer !== null) clearTimeout(cardTimer);
+      }
+    };
+  }
+
+  // src/games/hide-and-seek.ts
+  function shuffle7(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function startHideAndSeek(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { cols: 3, total: 6, targets: 1, rounds: 3, bushCover: false, flipRandom: false },
+      { cols: 3, total: 9, targets: 1, rounds: 3, bushCover: false, flipRandom: false },
+      { cols: 4, total: 12, targets: 1, rounds: 4, bushCover: true, flipRandom: false },
+      { cols: 4, total: 12, targets: 2, rounds: 4, bushCover: true, flipRandom: false },
+      { cols: 4, total: 16, targets: 2, rounds: 4, bushCover: true, flipRandom: true }
+    ];
+    const cfg = practice ? { cols: 3, total: 6, targets: 1, rounds: 2, bushCover: false, flipRandom: false } : configs[Math.min(4, Math.max(0, level - 1))];
+    let round = 0;
+    let score = 0;
+    let mistakes = 0;
+    const maxScore = cfg.rounds * 20;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function startRound() {
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
+      const pool = shuffle7(NAVIANS);
+      const targetNavian = pool[0];
+      const decoys = pool.slice(1);
+      const cells = [];
+      for (let i = 0; i < cfg.targets; i++) {
+        cells.push({ navian: targetNavian, isTarget: true });
+      }
+      while (cells.length < cfg.total) {
+        const d = decoys[Math.floor(Math.random() * decoys.length)];
+        cells.push({ navian: d, isTarget: false });
+      }
+      const board = shuffle7(cells);
+      let found = 0;
+      let locked = false;
+      container.innerHTML = `
+      <div class="mg-prompt-banner">
+        <span>このナビアンを ${cfg.targets}ひき さがそう！</span>
+        <span class="hs-target-chip">
+          <span style="font-size:24px;">${targetNavian.emoji}</span>
+          <img src="${targetNavian.uiIcon}" alt="${targetNavian.name}">
+          <span>${targetNavian.name}</span>
+        </span>
+      </div>
+      <div class="hs-board" style="grid-template-columns: repeat(${cfg.cols}, 1fr);--cols:${cfg.cols};--rows:${Math.ceil(cfg.total / cfg.cols)};"></div>
+      <div class="mg-feedback" id="hs-fb">しげみの中をよく見てタップしてね！</div>
+    `;
+      const boardEl = container.querySelector(".hs-board");
+      const fbEl = container.querySelector("#hs-fb");
+      board.forEach((cell) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hs-cell";
+        const flip = cfg.flipRandom && Math.random() < 0.5 ? -1 : 1;
+        const tilt = cfg.flipRandom ? Math.round((Math.random() - 0.5) * 24) : 0;
+        const showLeaf = cfg.bushCover && Math.random() < 0.65;
+        btn.innerHTML = `
+        <span class="hs-emoji-badge" aria-hidden="true">${cell.navian.emoji}</span>
+        <img class="hs-sprite" src="${cell.navian.uiIcon}" alt="${cell.navian.name}"
+          style="transform: scaleX(${flip}) rotate(${tilt}deg);">
+        ${showLeaf ? `<span class="hs-bush" aria-hidden="true">🌿</span>` : ""}
+      `;
+        btn.addEventListener("click", () => {
+          if (destroyed || locked || btn.classList.contains("found")) return;
+          if (cell.isTarget) {
+            btn.classList.add("found");
+            found++;
+            audio.playCorrect();
+            spawnTapSparkle(btn, `${targetNavian.emoji} みつけた！✨`, "ok");
+            if (found >= cfg.targets) {
+              locked = true;
+              score += Math.max(10, 20 - mistakes * 2);
+              mistakes = 0;
+              spawnRoundBurst(container, targetNavian.emoji);
+              fbEl.textContent = `${targetNavian.emoji} みーつけた！${targetNavian.name}がよろこんでるよ！✨`;
+              fbEl.style.color = "#2a8551";
+              round++;
+              if (round >= cfg.rounds) {
+                schedule(() => cb.onComplete(score, maxScore), 720);
+              } else {
+                schedule(() => startRound(), 850);
+              }
+            } else {
+              fbEl.textContent = `${targetNavian.emoji} やったね！あと ${cfg.targets - found} ひき！`;
+              fbEl.style.color = "#2a8551";
+            }
+          } else {
+            mistakes++;
+            audio.playWrong();
+            spawnTapSparkle(btn, `${cell.navian.emoji} ちがうよ`, "miss");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            fbEl.textContent = `あれっ、${cell.navian.name}だったよ！もういちど探そう♪`;
+            fbEl.style.color = "#c24545";
+          }
+        });
+        boardEl.appendChild(btn);
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/island-mirror.ts
+  function startIslandMirror(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { cols: 3, rows: 3, count: 3, mirror: false, rounds: 3 },
+      { cols: 3, rows: 3, count: 4, mirror: false, rounds: 3 },
+      { cols: 3, rows: 3, count: 3, mirror: true, rounds: 3 },
+      { cols: 4, rows: 3, count: 4, mirror: true, rounds: 4 },
+      { cols: 4, rows: 4, count: 5, mirror: true, rounds: 4 }
+    ];
+    const cfg = practice ? { cols: 3, rows: 3, count: 3, mirror: false, rounds: 2 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const islandNavians = getNaviansForMiniGame("ugokasu");
+    let round = 0;
+    let score = 0;
+    const maxScore = cfg.rounds * 20;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function startRound() {
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
+      const visitor = islandNavians[round % islandNavians.length];
+      const total = cfg.cols * cfg.rows;
+      const indices = Array.from({ length: total }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const leftSet = new Set(indices.slice(0, cfg.count));
+      const expectedSet = /* @__PURE__ */ new Set();
+      leftSet.forEach((idx) => {
+        const r = Math.floor(idx / cfg.cols);
+        const c = idx % cfg.cols;
+        const targetC = cfg.mirror ? cfg.cols - 1 - c : c;
+        expectedSet.add(r * cfg.cols + targetC);
+      });
+      const playerSet = /* @__PURE__ */ new Set();
+      let locked = false;
+      let mistakes = 0;
+      const emojiSize = cfg.cols >= 4 ? 26 : 32;
+      const navianSpotHtml = `<span style="font-size:${emojiSize}px;line-height:1;" title="${visitor.name}">${visitor.emoji}</span>`;
+      const modeTitle = cfg.mirror ? `🪞 かがみの川！左の島と「左右はんたい」の場所に ${visitor.emoji}${visitor.name} をおこう！` : `🏝️ おてほんの島を見て、おなじ場所に ${visitor.emoji}${visitor.name} をおこう！`;
+      container.innerHTML = `
+      <div class="mg-prompt-banner">${modeTitle}</div>
+      ${renderNavianCheerChip(visitor, cfg.mirror ? "かがみにうつった場所にならべてね！" : "おてほんと同じ場所にタップでおいてね！")}
+      <div class="mirror-wrap" style="--cols:${cfg.cols};--rows:${cfg.rows};">
+        <div class="mirror-island">
+          <div class="sd-label">🏝️ おてほんの島</div>
+          <div class="mirror-grid" id="mir-left" style="grid-template-columns: repeat(${cfg.cols}, 1fr);"></div>
+        </div>
+        <div class="mirror-divider">${cfg.mirror ? "🪞<br>か<br>が<br>み" : "➡️"}</div>
+        <div class="mirror-island mirror-island-right">
+          <div class="sd-label">${visitor.emoji} あなたの島</div>
+          <div class="mirror-grid" id="mir-right" style="grid-template-columns: repeat(${cfg.cols}, 1fr);"></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:center;">
+        <button type="button" class="btn btn-emerald" id="mir-check">✨ これでOK！</button>
+      </div>
+      <div class="mg-feedback" id="mir-fb">右のマスをタップして ${visitor.emoji} を ${cfg.count} つ おこう！</div>
+    `;
+      const leftEl = container.querySelector("#mir-left");
+      const rightEl = container.querySelector("#mir-right");
+      const fbEl = container.querySelector("#mir-fb");
+      for (let i = 0; i < total; i++) {
+        const div = document.createElement("div");
+        div.className = "mirror-cell" + (leftSet.has(i) ? " has-flower" : "");
+        div.innerHTML = leftSet.has(i) ? navianSpotHtml : "";
+        leftEl.appendChild(div);
+      }
+      const rightCells = [];
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mirror-cell mirror-cell-btn";
+        btn.addEventListener("click", () => {
+          if (destroyed || locked) return;
+          audio.playPop();
+          if (playerSet.has(i)) {
+            playerSet.delete(i);
+            btn.classList.remove("has-flower");
+            btn.innerHTML = "";
+          } else {
+            playerSet.add(i);
+            btn.classList.add("has-flower");
+            btn.innerHTML = navianSpotHtml;
+          }
+          fbEl.textContent = `いま ${playerSet.size} / ${cfg.count} ひき おいているよ！`;
+          fbEl.style.color = "#7a5c44";
+        });
+        rightEl.appendChild(btn);
+        rightCells.push(btn);
+      }
+      container.querySelector("#mir-check")?.addEventListener("click", () => {
+        if (destroyed || locked) return;
+        let match = playerSet.size === expectedSet.size;
+        if (match) {
+          expectedSet.forEach((idx) => {
+            if (!playerSet.has(idx)) match = false;
+          });
+        }
+        if (match) {
+          locked = true;
+          score += Math.max(10, 20 - mistakes * 3);
+          audio.playCorrect();
+          rightCells.forEach((btn, idx) => {
+            if (expectedSet.has(idx)) btn.classList.add("lit");
+          });
+          spawnTapSparkle(rightEl, `${visitor.emoji} ぴったり！✨`, "ok");
+          spawnRoundBurst(container, visitor.emoji);
+          fbEl.textContent = `${visitor.emoji} ぴったり！楽しいナビアンの島ができたよ！✨`;
+          fbEl.style.color = "#2a8551";
+          round++;
+          if (round >= cfg.rounds) {
+            schedule(() => cb.onComplete(score, maxScore), 780);
+          } else {
+            schedule(() => startRound(), 980);
+          }
+        } else {
+          mistakes++;
+          audio.playWrong();
+          spawnTapSparkle(rightEl, "おしい♪", "miss");
+          fbEl.textContent = cfg.mirror ? "おしい！かがみの川に近い列と遠い列をたしかめてみよう♪" : "おしい！左の島と同じたて・よこの場所かな？もういちど確認しよう♪";
+          fbEl.style.color = "#c24545";
+        }
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/next-pattern.ts
+  var SHAPES3 = ["circle", "star", "triangle", "square", "heart", "diamond"];
+  var COLORS3 = ["#f06363", "#4cb5f5", "#ffd447", "#4ec978", "#b07cf5", "#f58b42"];
+  function shuffle8(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function tokenKey(t) {
+    return t.kind === "navian" ? `n:${t.navian.id}` : `s:${t.shape}|${t.color}`;
+  }
+  function renderTokenHtml(t, size) {
+    if (t.kind === "navian") {
+      const fontSize = Math.round(size * 0.72);
+      return `<div style="display:flex;flex-direction:column;align-items:center;line-height:1.05;" title="${t.navian.name}"><span style="font-size:${fontSize}px;">${t.navian.emoji}</span></div>`;
+    }
+    return renderShapeSvg(t.shape, t.color, size);
+  }
+  function startNextPattern(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { rounds: 5, mode: "ab", choiceCount: 3, midBlank: false },
+      { rounds: 5, mode: "abc", choiceCount: 3, midBlank: false },
+      { rounds: 6, mode: "aabb", choiceCount: 4, midBlank: false },
+      { rounds: 6, mode: "dual", choiceCount: 4, midBlank: false },
+      { rounds: 7, mode: "mix", choiceCount: 4, midBlank: true }
+    ];
+    const cfg = practice ? { rounds: 3, mode: "ab", choiceCount: 3, midBlank: false } : configs[Math.min(4, Math.max(0, level - 1))];
+    const guide = getNaviansForMiniGame("hirameki")[1] ?? getNaviansForMiniGame("hirameki")[0];
+    let round = 0;
+    let score = 0;
+    const maxScore = cfg.rounds * 15;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function generateQuestion() {
+      let activeMode = cfg.mode;
+      if (activeMode === "mix") {
+        const modes = ["abc", "aabb", "dual"];
+        activeMode = modes[round % modes.length];
+      }
+      let seq = [];
+      let candidatePool = [];
+      if (activeMode === "dual") {
+        const s = shuffle8(SHAPES3);
+        const c = shuffle8(COLORS3);
+        const sc = [s[0], s[1]];
+        const cc = [c[0], c[1], c[2]];
+        for (let i = 0; i < 6; i++) {
+          seq.push({ kind: "shape", shape: sc[i % 2], color: cc[i % 3] });
+        }
+        const blankIdx2 = cfg.midBlank && round % 2 === 1 ? 3 : seq.length - 1;
+        const answer2 = seq[blankIdx2];
+        candidatePool = [
+          { kind: "shape", shape: answer2.shape, color: c[1] },
+          { kind: "shape", shape: s[1], color: answer2.color },
+          { kind: "shape", shape: s[2], color: c[0] },
+          { kind: "shape", shape: s[3], color: c[3] },
+          { kind: "shape", shape: sc[0], color: cc[2] },
+          { kind: "shape", shape: sc[1], color: cc[0] }
+        ];
+        return buildChoicesResult(seq, blankIdx2, answer2, candidatePool);
+      }
+      const navPool = shuffle8(NAVIANS);
+      const A = { kind: "navian", navian: navPool[0] };
+      const B = { kind: "navian", navian: navPool[1] };
+      const C = { kind: "navian", navian: navPool[2] };
+      const D = { kind: "navian", navian: navPool[3] };
+      const E = { kind: "navian", navian: navPool[4] };
+      if (activeMode === "ab") {
+        seq = [A, B, A, B, A, B];
+      } else if (activeMode === "abc") {
+        seq = [A, B, C, A, B, C];
+      } else {
+        seq = round % 2 === 0 ? [A, A, B, B, A, A] : [A, A, B, A, A, B];
+      }
+      const blankIdx = cfg.midBlank && round % 2 === 1 ? 3 : seq.length - 1;
+      const answer = seq[blankIdx];
+      candidatePool = [A, B, C, D, E];
+      return buildChoicesResult(seq, blankIdx, answer, candidatePool);
+    }
+    function buildChoicesResult(seq, blankIdx, answer, candidates) {
+      const choices = [answer];
+      const used = /* @__PURE__ */ new Set([tokenKey(answer)]);
+      for (const cand of shuffle8(candidates)) {
+        if (choices.length >= cfg.choiceCount) break;
+        const k = tokenKey(cand);
+        if (!used.has(k)) {
+          used.add(k);
+          choices.push(cand);
+        }
+      }
+      return { seq, blankIdx, answer, choices: shuffle8(choices) };
+    }
+    function startRound() {
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
+      const q = generateQuestion();
+      let locked = false;
+      let wrongOnce = false;
+      const seqHtml = q.seq.map(
+        (tok, i) => i === q.blankIdx ? `<div class="pat-slot pat-blank" id="pat-blank">？</div>` : `<div class="pat-slot">${renderTokenHtml(tok, 44)}</div>`
+      ).join("");
+      const hasNavians = q.seq.some((t) => t.kind === "navian");
+      container.innerHTML = `
+      <div class="mg-prompt-banner">ならびのきまりを見つけて、「？」に入る${hasNavians ? "ナビアン" : "マーク"}をえらぼう！</div>
+      ${renderNavianCheerChip(guide, hasNavians ? "どのナビアンが次に並ぶか当ててみて！" : "色とかたちのきまりを見つけてね！", "pat-navian")}
+      <div class="pat-row">${seqHtml}</div>
+      <div class="pat-choices" id="pat-choices"></div>
+      <div class="mg-feedback" id="pat-fb">どれがぴったりかな？</div>
+    `;
+      const blankEl = container.querySelector("#pat-blank");
+      const choicesEl = container.querySelector("#pat-choices");
+      const fbEl = container.querySelector("#pat-fb");
+      q.choices.forEach((choice) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pat-choice-btn";
+        btn.innerHTML = renderTokenHtml(choice, 54);
+        btn.addEventListener("click", () => {
+          if (destroyed || locked) return;
+          if (tokenKey(choice) === tokenKey(q.answer)) {
+            locked = true;
+            score += wrongOnce ? 10 : 15;
+            audio.playCorrect();
+            blankEl.classList.remove("pat-blank");
+            blankEl.classList.add("pat-solved");
+            blankEl.innerHTML = renderTokenHtml(q.answer, 44);
+            spawnTapSparkle(btn, "ひらめき！✨", "ok");
+            spawnRoundBurst(container, guide.emoji);
+            fbEl.textContent = q.answer.kind === "navian" ? `${q.answer.navian.emoji} ${q.answer.navian.name}がぴったり！大せいかい！✨` : "ひらめいたね！大せいかい！✨";
+            fbEl.style.color = "#2a8551";
+            round++;
+            if (round >= cfg.rounds) {
+              schedule(() => cb.onComplete(score, maxScore), 760);
+            } else {
+              schedule(() => startRound(), 920);
+            }
+          } else {
+            wrongOnce = true;
+            audio.playWrong();
+            spawnTapSparkle(btn, "おしい♪", "miss");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            fbEl.textContent = "おしい！まえの並びをもういちど見てみよう♪";
+            fbEl.style.color = "#c24545";
+          }
+        });
+        choicesEl.appendChild(btn);
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/odd-one-out.ts
+  var SHAPES4 = ["circle", "star", "triangle", "square", "heart", "diamond"];
+  var COLORS4 = ["#f06363", "#4cb5f5", "#ffd447", "#4ec978", "#b07cf5", "#f58b42"];
+  function shuffle9(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function startOddOneOut(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { rounds: 5, count: 4, rules: ["color"] },
+      { rounds: 5, count: 4, rules: ["shape"] },
+      { rounds: 6, count: 4, rules: ["size", "count"] },
+      { rounds: 6, count: 6, rules: ["rot", "color", "shape"] },
+      { rounds: 7, count: 6, rules: ["color", "shape", "size", "count", "rot"] }
+    ];
+    const cfg = practice ? { rounds: 3, count: 4, rules: ["color", "shape"] } : configs[Math.min(4, Math.max(0, level - 1))];
+    const guide = getNaviansForMiniGame("hirameki")[0];
+    let round = 0;
+    let score = 0;
+    const maxScore = cfg.rounds * 15;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function makeQuestion() {
+      const rule = cfg.rules[round % cfg.rules.length];
+      const s = shuffle9(SHAPES4);
+      const c = shuffle9(COLORS4);
+      const navPool = shuffle9(NAVIANS);
+      const items = [];
+      let explain = "";
+      if (rule === "color") {
+        const commonColor = c[0];
+        const oddColor = c[1];
+        for (let i = 0; i < cfg.count; i++) {
+          items.push({
+            shape: s[i % s.length],
+            color: i === 0 ? oddColor : commonColor,
+            scale: 1,
+            rot: 0,
+            count: 1,
+            isOdd: i === 0
+          });
+        }
+        explain = "ほかは ぜんぶ おなじ「いろ」だったよ！";
+      } else if (rule === "shape") {
+        const commonNav = navPool[0];
+        const oddNav = navPool[1];
+        for (let i = 0; i < cfg.count; i++) {
+          items.push({
+            navianEmoji: i === 0 ? oddNav.emoji : commonNav.emoji,
+            color: c[i % c.length],
+            scale: 1,
+            rot: 0,
+            count: 1,
+            isOdd: i === 0
+          });
+        }
+        explain = `ひとりだけ「${oddNav.name}」がまざっていたよ！`;
+      } else if (rule === "size") {
+        const bigCommon = Math.random() < 0.5;
+        for (let i = 0; i < cfg.count; i++) {
+          const isOdd = i === 0;
+          items.push({
+            navianEmoji: navPool[i % 3].emoji,
+            color: c[i % 3],
+            scale: isOdd ? bigCommon ? 0.56 : 1.18 : bigCommon ? 1.14 : 0.6,
+            rot: 0,
+            count: 1,
+            isOdd
+          });
+        }
+        explain = bigCommon ? "ひとりだけ「ちいさい」サイズだったよ！" : "ひとりだけ「おおきい」サイズだったよ！";
+      } else if (rule === "count") {
+        const commonCount = Math.random() < 0.5 ? 2 : 3;
+        const oddCount = commonCount === 2 ? 3 : 1;
+        for (let i = 0; i < cfg.count; i++) {
+          items.push({
+            navianEmoji: navPool[i % 3].emoji,
+            color: c[i % 3],
+            scale: 1,
+            rot: 0,
+            count: i === 0 ? oddCount : commonCount,
+            isOdd: i === 0
+          });
+        }
+        explain = `ほかは ぜんぶ ${commonCount} ひき ずつだったよ！`;
+      } else {
+        const commonNav = navPool[0];
+        for (let i = 0; i < cfg.count; i++) {
+          items.push({
+            navianEmoji: commonNav.emoji,
+            color: c[i % c.length],
+            scale: 1,
+            rot: i === 0 ? 180 : 0,
+            count: 1,
+            isOdd: i === 0
+          });
+        }
+        explain = `ひとりだけ「さかさま」を向いていたよ！`;
+      }
+      return { items: shuffle9(items), explain };
+    }
+    function renderItemContent(it) {
+      if (it.navianEmoji) {
+        if (it.count > 1) {
+          const fs2 = it.count === 3 ? 28 : 34;
+          return `<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;line-height:1;">${Array.from(
+            { length: it.count },
+            () => `<span style="font-size:${fs2}px;">${it.navianEmoji}</span>`
+          ).join("")}</div>`;
+        }
+        const fs = Math.round(50 * it.scale);
+        return `<div style="transform:rotate(${it.rot}deg);font-size:${fs}px;line-height:1;">${it.navianEmoji}</div>`;
+      }
+      if (it.count > 1) {
+        const sz2 = it.count === 3 ? 30 : 36;
+        return `<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;">${Array.from(
+          { length: it.count },
+          () => renderShapeSvg(it.shape ?? "star", it.color, sz2)
+        ).join("")}</div>`;
+      }
+      const sz = Math.round(58 * it.scale);
+      return `<div style="transform:rotate(${it.rot}deg);display:flex;">${renderShapeSvg(it.shape ?? "star", it.color, sz)}</div>`;
+    }
+    function startRound() {
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
+      const q = makeQuestion();
+      let locked = false;
+      let wrongOnce = false;
+      const cols = cfg.count === 6 ? 3 : 2;
+      container.innerHTML = `
+      <div class="mg-prompt-banner">ひとつだけ「なかまはずれ」があるよ！どれかな？</div>
+      ${renderNavianCheerChip(guide, "色・なかま・大きさ・かず・向きをよく見てね！", "odd-navian")}
+      <div class="odd-grid" style="grid-template-columns: repeat(${cols}, 1fr);--cols:${cols};--rows:${Math.ceil(cfg.count / cols)};"></div>
+      <div class="mg-feedback" id="odd-fb">ちがう特徴のカードをえらぼう！</div>
+    `;
+      const gridEl = container.querySelector(".odd-grid");
+      const fbEl = container.querySelector("#odd-fb");
+      q.items.forEach((it) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "odd-card";
+        btn.innerHTML = renderItemContent(it);
+        btn.addEventListener("click", () => {
+          if (destroyed || locked) return;
+          if (it.isOdd) {
+            locked = true;
+            btn.classList.add("ok");
+            score += wrongOnce ? 10 : 15;
+            audio.playCorrect();
+            spawnTapSparkle(btn, "はっけん！✨", "ok");
+            spawnRoundBurst(container, guide.emoji);
+            fbEl.textContent = `せいかい！${q.explain} ✨`;
+            fbEl.style.color = "#2a8551";
+            round++;
+            if (round >= cfg.rounds) {
+              schedule(() => cb.onComplete(score, maxScore), 920);
+            } else {
+              schedule(() => startRound(), 1100);
+            }
+          } else {
+            wrongOnce = true;
+            audio.playWrong();
+            spawnTapSparkle(btn, "なかまだよ♪", "miss");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            fbEl.textContent = "これは なかま同士だよ！ほかと見くらべてみよう♪";
+            fbEl.style.color = "#c24545";
+          }
+        });
+        gridEl.appendChild(btn);
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/order-memory.ts
+  function startOrderMemory(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { cols: 2, count: 4, startLen: 3, rounds: 3, speed: 680 },
+      { cols: 3, count: 6, startLen: 3, rounds: 3, speed: 640 },
+      { cols: 3, count: 9, startLen: 4, rounds: 3, speed: 580 },
+      { cols: 3, count: 9, startLen: 5, rounds: 3, speed: 530 },
+      { cols: 4, count: 12, startLen: 5, rounds: 3, speed: 480 }
+    ];
+    const cfg = practice ? { cols: 2, count: 4, startLen: 2, rounds: 2, speed: 750 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const ruinNavians = getNaviansForMiniGame("oboeru");
+    const guide = ruinNavians[0];
+    const boardNavians = [...NAVIANS].sort(() => Math.random() - 0.5).slice(0, cfg.count);
+    let round = 0;
+    let sequence = [];
+    let inputIdx = 0;
+    let accepting = false;
+    let score = 0;
+    const maxScore = cfg.rounds * 20;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    container.innerHTML = `
+    <div class="mg-prompt-banner" id="om-banner">ナビアンたちが光る順番をおぼえよう！</div>
+    ${renderNavianCheerChip(guide, "どのナビアンが光るか、じーっと見ててね！", "om-navian")}
+    <div class="rune-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);--cols:${cfg.cols};--rows:${Math.ceil(cfg.count / cfg.cols)};"></div>
+    <div class="mg-feedback" id="om-fb"></div>
+  `;
+    const bannerEl = container.querySelector("#om-banner");
+    const gridEl = container.querySelector(".rune-grid");
+    const fbEl = container.querySelector("#om-fb");
+    const tiles = [];
+    for (let i = 0; i < cfg.count; i++) {
+      const n = boardNavians[i];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rune-tile";
+      btn.innerHTML = `<img class="tile-navian-img" src="${n.uiIcon}" alt="${n.name}"><span class="tile-navian-name">${n.name}</span>`;
+      btn.addEventListener("click", () => handleTap(i));
+      gridEl.appendChild(btn);
+      tiles.push(btn);
+    }
+    function flashTile(idx, duration, okStyle = false) {
+      const el = tiles[idx];
+      if (!el) return;
+      const cls = okStyle ? "ok" : "lit";
+      el.classList.add(cls);
+      audio.playShellNote(idx % 6);
+      schedule(() => el.classList.remove(cls), duration);
+    }
+    function playSequence() {
+      accepting = false;
+      inputIdx = 0;
+      bannerEl.textContent = `だい ${round + 1} もん：ナビアンが光る順番を見てね…`;
+      fbEl.textContent = "";
+      sequence.forEach((tileIdx, step) => {
+        schedule(() => {
+          flashTile(tileIdx, Math.round(cfg.speed * 0.65));
+        }, 450 + step * cfg.speed);
+      });
+      schedule(() => {
+        accepting = true;
+        bannerEl.textContent = `同じ順番で ${sequence.length} ひき タップしよう！`;
+        fbEl.textContent = "あせらず ゆっくり思い出してね♪";
+        fbEl.style.color = "#7a5c44";
+      }, 550 + sequence.length * cfg.speed);
+    }
+    function startRound() {
+      cb.onStatus(`ラウンド：${round + 1} / ${cfg.rounds}`);
+      const len = cfg.startLen + (round === 2 ? 1 : 0);
+      sequence = [];
+      for (let i = 0; i < len; i++) {
+        let next = Math.floor(Math.random() * cfg.count);
+        if (sequence.length > 0 && next === sequence[sequence.length - 1]) {
+          next = (next + 1) % cfg.count;
+        }
+        sequence.push(next);
+      }
+      playSequence();
+    }
+    function handleTap(idx) {
+      if (!accepting || destroyed) return;
+      const tapped = boardNavians[idx];
+      if (sequence[inputIdx] === idx) {
+        flashTile(idx, 260, true);
+        spawnTapSparkle(tiles[idx], `${tapped.emoji} ✨`, "ok");
+        inputIdx++;
+        if (inputIdx >= sequence.length) {
+          accepting = false;
+          score += 20;
+          audio.playCorrect();
+          spawnRoundBurst(container, guide.emoji);
+          fbEl.textContent = `${tapped.emoji} すごい！ぴったり正解！✨`;
+          fbEl.style.color = "#2a8551";
+          round++;
+          if (round >= cfg.rounds) {
+            schedule(() => cb.onComplete(score, maxScore), 700);
+          } else {
+            schedule(() => startRound(), 950);
+          }
+        } else {
+          fbEl.textContent = `${tapped.emoji} いいね！（${inputIdx} / ${sequence.length}）`;
+          fbEl.style.color = "#2a8551";
+        }
+      } else {
+        accepting = false;
+        audio.playWrong();
+        spawnTapSparkle(tiles[idx], "おしい！", "miss");
+        fbEl.textContent = "おしい！もういちど順番を見てみよう！";
+        fbEl.style.color = "#c24545";
+        score = Math.max(0, score - 2);
+        schedule(() => playSequence(), 950);
+      }
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/path-rotate.ts
+  var BASE_MASK = {
+    straight: 1 | 4,
+    // N-S
+    corner: 1 | 2,
+    // N-E
+    tee: 1 | 2 | 4
+    // N-E-S
+  };
+  function rotateMask(mask, rot) {
+    let m = mask;
+    for (let i = 0; i < rot % 4; i++) {
+      let next = 0;
+      if (m & 1) next |= 2;
+      if (m & 2) next |= 4;
+      if (m & 4) next |= 8;
+      if (m & 8) next |= 1;
+      m = next;
+    }
+    return m;
+  }
+  function generateSolvableBoard(size) {
+    let path = [];
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const visited = /* @__PURE__ */ new Set(["0,0"]);
+      const cur = [[0, 0]];
+      let r = 0;
+      let c = 0;
+      while (!(r === size - 1 && c === size - 1)) {
+        const dirs = [
+          [0, 1],
+          [1, 0],
+          [0, -1],
+          [-1, 0]
+        ];
+        const cands = dirs.map(([dr, dc]) => [r + dr, c + dc]).filter(([nr, nc]) => nr >= 0 && nr < size && nc >= 0 && nc < size && !visited.has(`${nr},${nc}`));
+        if (cands.length === 0) break;
+        const pick5 = cands[Math.floor(Math.random() * cands.length)];
+        visited.add(`${pick5[0]},${pick5[1]}`);
+        cur.push(pick5);
+        r = pick5[0];
+        c = pick5[1];
+      }
+      if (r === size - 1 && c === size - 1 && cur.length >= size * 2 - 1) {
+        path = cur;
+        break;
+      }
+    }
+    if (path.length === 0) {
+      for (let c = 0; c < size; c++) path.push([0, c]);
+      for (let r = 1; r < size; r++) path.push([r, size - 1]);
+    }
+    const grid = Array.from(
+      { length: size },
+      () => Array.from({ length: size }, () => ({
+        kind: Math.random() < 0.5 ? "corner" : "straight",
+        rot: Math.floor(Math.random() * 4)
+      }))
+    );
+    for (let i = 0; i < path.length; i++) {
+      const [r, c] = path[i];
+      let need = 0;
+      if (i > 0) {
+        const [pr, pc] = path[i - 1];
+        if (pr < r) need |= 1;
+        if (pc > c) need |= 2;
+        if (pr > r) need |= 4;
+        if (pc < c) need |= 8;
+      } else {
+        need |= 8;
+      }
+      if (i < path.length - 1) {
+        const [nr, nc] = path[i + 1];
+        if (nr < r) need |= 1;
+        if (nc > c) need |= 2;
+        if (nr > r) need |= 4;
+        if (nc < c) need |= 8;
+      } else {
+        need |= 2;
+      }
+      const isStraight = need === (1 | 4) || need === (2 | 8);
+      const kind = isStraight ? "straight" : "corner";
+      let solvedRot = 0;
+      for (let rot = 0; rot < 4; rot++) {
+        if (rotateMask(BASE_MASK[kind], rot) === need) {
+          solvedRot = rot;
+          break;
+        }
+      }
+      const scramble = i > 0 && i < path.length - 1 ? (solvedRot + 1 + Math.floor(Math.random() * 3)) % 4 : solvedRot;
+      grid[r][c] = {
+        kind,
+        rot: scramble,
+        isStart: i === 0,
+        isGoal: i === path.length - 1
+      };
+    }
+    return grid;
+  }
+  function getConnectedCells(grid) {
+    const size = grid.length;
+    const connected = /* @__PURE__ */ new Set();
+    const queue = [[0, 0]];
+    connected.add("0,0");
+    const dirs = [
+      { dr: -1, dc: 0, outBit: 1, inBit: 4 },
+      { dr: 0, dc: 1, outBit: 2, inBit: 8 },
+      { dr: 1, dc: 0, outBit: 4, inBit: 1 },
+      { dr: 0, dc: -1, outBit: 8, inBit: 2 }
+    ];
+    while (queue.length > 0) {
+      const [r, c] = queue.shift();
+      const mask = rotateMask(BASE_MASK[grid[r][c].kind], grid[r][c].rot);
+      for (const d of dirs) {
+        if (!(mask & d.outBit)) continue;
+        const nr = r + d.dr;
+        const nc = c + d.dc;
+        if (nr < 0 || nr >= size || nc < 0 || nc >= size) continue;
+        const key = `${nr},${nc}`;
+        if (connected.has(key)) continue;
+        const nMask = rotateMask(BASE_MASK[grid[nr][nc].kind], grid[nr][nc].rot);
+        if (nMask & d.inBit) {
+          connected.add(key);
+          queue.push([nr, nc]);
+        }
+      }
+    }
+    return connected;
+  }
+  function renderPipeSvg(cell, lit, startEmoji, goalEmoji) {
+    const mask = rotateMask(BASE_MASK[cell.kind], cell.rot);
+    const pathColor = lit ? "#f5b942" : "#d6b485";
+    const strokeColor = "#6b4926";
+    let arms = "";
+    if (mask & 1) arms += `<rect x="24" y="0" width="16" height="32" fill="${pathColor}" stroke="${strokeColor}" stroke-width="2.5"/>`;
+    if (mask & 2) arms += `<rect x="32" y="24" width="32" height="16" fill="${pathColor}" stroke="${strokeColor}" stroke-width="2.5"/>`;
+    if (mask & 4) arms += `<rect x="24" y="32" width="16" height="32" fill="${pathColor}" stroke="${strokeColor}" stroke-width="2.5"/>`;
+    if (mask & 8) arms += `<rect x="0" y="24" width="32" height="16" fill="${pathColor}" stroke="${strokeColor}" stroke-width="2.5"/>`;
+    const hub = `<circle cx="32" cy="32" r="10" fill="${pathColor}" stroke="${strokeColor}" stroke-width="2.5"/>`;
+    const badge = cell.isStart ? `<text x="32" y="39" text-anchor="middle" font-size="22">${startEmoji}</text>` : cell.isGoal ? `<text x="32" y="39" text-anchor="middle" font-size="22">${goalEmoji}</text>` : "";
+    return `<svg width="100%" height="100%" viewBox="0 0 64 64">${arms}${hub}${badge}</svg>`;
+  }
+  function startPathRotate(container, level, practice, cb) {
+    let destroyed = false;
+    const size = practice || level <= 2 ? 3 : level <= 4 ? 4 : 5;
+    const totalPuzzles = practice ? 1 : 2;
+    const islandNavians = getNaviansForMiniGame("ugokasu");
+    let puzzleIdx = 0;
+    let moves = 0;
+    let grid = generateSolvableBoard(size);
+    let solvedLock = false;
+    const getTraveler = () => islandNavians[puzzleIdx % islandNavians.length];
+    const getGoalFriend = () => islandNavians[(puzzleIdx + 1) % islandNavians.length];
+    container.innerHTML = `
+    <div class="mg-prompt-banner" id="pr-banner"></div>
+    <div id="pr-cheer"></div>
+    <div class="path-grid" style="grid-template-columns: repeat(${size}, auto);--size:${size};"></div>
+    <div class="mg-feedback" id="pr-fb">つながった道は黄色く光るよ！</div>
+  `;
+    const bannerEl = container.querySelector("#pr-banner");
+    const cheerWrap = container.querySelector("#pr-cheer");
+    const gridEl = container.querySelector(".path-grid");
+    const fbEl = container.querySelector("#pr-fb");
+    function renderBoard() {
+      const traveler = getTraveler();
+      const goalFriend = getGoalFriend();
+      bannerEl.textContent = `パネルをタップして回し、${traveler.emoji}${traveler.name}から${goalFriend.emoji}のところまで道をつなごう！`;
+      cheerWrap.innerHTML = renderNavianCheerChip(
+        traveler,
+        `${goalFriend.emoji}${goalFriend.name}のところへ行くよ♪`
+      );
+      cb.onStatus(`コース：${puzzleIdx + 1} / ${totalPuzzles} ｜ 回転：${moves}かい`);
+      const connected = getConnectedCells(grid);
+      gridEl.innerHTML = "";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const cell = grid[r][c];
+          const isLit = connected.has(`${r},${c}`);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `path-cell${isLit ? " lit" : ""}`;
+          btn.innerHTML = renderPipeSvg(cell, isLit, traveler.emoji, goalFriend.emoji);
+          btn.addEventListener("click", () => {
+            if (destroyed || solvedLock) return;
+            cell.rot = (cell.rot + 1) % 4;
+            moves++;
+            audio.playPop();
+            renderBoard();
+            const nowConnected = getConnectedCells(grid);
+            if (nowConnected.has(`${size - 1},${size - 1}`)) {
+              solvedLock = true;
+              audio.playCorrect();
+              spawnTapSparkle(gridEl, `${traveler.emoji}${goalFriend.emoji} ゴール！✨`, "ok");
+              spawnRoundBurst(container, goalFriend.emoji);
+              fbEl.textContent = `${traveler.emoji}${goalFriend.emoji} 道がつながったよー！やったね！✨`;
+              fbEl.style.color = "#2a8551";
+              puzzleIdx++;
+              window.setTimeout(() => {
+                if (destroyed) return;
+                if (puzzleIdx >= totalPuzzles) {
+                  const maxScore = totalPuzzles * 25;
+                  const score = Math.max(totalPuzzles * 15, maxScore - Math.max(0, moves - size * 4));
+                  cb.onComplete(score, maxScore);
+                } else {
+                  solvedLock = false;
+                  grid = generateSolvableBoard(size);
+                  fbEl.textContent = "つぎのコースにチャレンジ！";
+                  fbEl.style.color = "#7a5c44";
+                  renderBoard();
+                }
+              }, 850);
+            }
+          });
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+    renderBoard();
+    return {
+      destroy() {
+        destroyed = true;
+      }
+    };
+  }
+
+  // src/games/red-blue-stop.ts
+  function startRedBlueStop(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { trials: 10, showMs: 2100, stopRate: 0.28, reverseAt: -1 },
+      { trials: 12, showMs: 1850, stopRate: 0.34, reverseAt: -1 },
+      { trials: 12, showMs: 1600, stopRate: 0.34, reverseAt: -1 },
+      { trials: 14, showMs: 1650, stopRate: 0.3, reverseAt: 7 },
+      { trials: 16, showMs: 1450, stopRate: 0.32, reverseAt: 8 }
+    ];
+    const cfg = practice ? { trials: 6, showMs: 2400, stopRate: 0.3, reverseAt: -1 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const circusNavians = getNaviansForMiniGame("kirikae");
+    const pieron = circusNavians[0];
+    const tamakoro = circusNavians[1] ?? circusNavians[0];
+    let idx = 0;
+    let score = 0;
+    let streak = 0;
+    const maxScore = cfg.trials * 10;
+    let currentSignal = null;
+    let responded = false;
+    let reversed = false;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    container.innerHTML = `
+    <div class="mg-prompt-banner" id="rbs-rule">🎪 あか→赤いボタン ／ あお→青いボタン ／ ストップ→ガマン！</div>
+    ${renderNavianCheerChip(pieron, "ぼくたちの合図をよく見てタップしてね！", "rbs-navian")}
+    <div class="rbs-stage">
+      <div class="rbs-signal-box" id="rbs-signal">
+        <span style="font-size:28px;font-weight:800;color:#7a5c44;">はじまるよ…</span>
+      </div>
+      <div class="rbs-btn-row">
+        <button type="button" class="rbs-drum rbs-drum-red" id="rbs-btn-red">
+          <span style="font-size:32px;">🔴</span>
+          <span>あか！</span>
+        </button>
+        <button type="button" class="rbs-drum rbs-drum-blue" id="rbs-btn-blue">
+          <span style="font-size:32px;">🔵</span>
+          <span>あお！</span>
+        </button>
+      </div>
+    </div>
+    <div class="mg-feedback" id="rbs-fb">合図をよく見てね！</div>
+  `;
+    const ruleEl = container.querySelector("#rbs-rule");
+    const signalEl = container.querySelector("#rbs-signal");
+    const fbEl = container.querySelector("#rbs-fb");
+    const redBtn = container.querySelector("#rbs-btn-red");
+    const blueBtn = container.querySelector("#rbs-btn-blue");
+    const cheerEl = container.querySelector("#rbs-navian");
+    const cheerEmoji = cheerEl.querySelector(".mg-navian-emoji");
+    const cheerLine = cheerEl.querySelector(".mg-navian-line");
+    const setCheer = (n, line) => {
+      cheerEmoji.textContent = n.emoji;
+      cheerLine.innerHTML = `<strong>${n.name}：</strong>${line}`;
+      cheerEl.classList.remove("hop");
+      void cheerEl.offsetWidth;
+      cheerEl.classList.add("hop");
+    };
+    function expectedBtn(sig) {
+      if (sig === "stop") return null;
+      if (!reversed) return sig;
+      return sig === "red" ? "blue" : "red";
+    }
+    function handlePress(choice) {
+      if (destroyed || !currentSignal || responded) return;
+      responded = true;
+      const btnEl = choice === "red" ? redBtn : blueBtn;
+      const exp = expectedBtn(currentSignal);
+      if (exp === choice) {
+        score += 10;
+        streak++;
+        audio.playCorrect();
+        spawnTapSparkle(btnEl, streak >= 3 ? `🔥 ${streak}れんぞく！` : "+10 ✨", "ok");
+        fbEl.textContent = "ナイス反応！ぴったり！✨";
+        fbEl.style.color = "#2a8551";
+        setCheer(tamakoro, "すごいスピード！ばっちりだよ！✨");
+      } else if (exp === null) {
+        streak = 0;
+        audio.playWrong();
+        spawnTapSparkle(btnEl, "ストップ！", "miss");
+        fbEl.textContent = `おっと！${pieron.emoji}ストップの合図だったよ！つぎはガマン♪`;
+        fbEl.style.color = "#c24545";
+        setCheer(pieron, "ストップのときは おやすみだよ〜♪");
+      } else {
+        streak = 0;
+        audio.playWrong();
+        spawnTapSparkle(btnEl, "おしい！", "miss");
+        fbEl.textContent = reversed ? "あべこべタイムだよ！反対の色をおそう♪" : "ちがう色のボタンだったよ！";
+        fbEl.style.color = "#c24545";
+      }
+    }
+    redBtn.addEventListener("click", () => handlePress("red"));
+    blueBtn.addEventListener("click", () => handlePress("blue"));
+    function nextTrial() {
+      if (idx >= cfg.trials) {
+        cb.onComplete(score, maxScore);
+        return;
+      }
+      if (cfg.reverseAt > 0 && idx === cfg.reverseAt && !reversed) {
+        reversed = true;
+        currentSignal = null;
+        audio.playChirp();
+        ruleEl.innerHTML = "🔄 <strong>あべこべタイム！</strong> あか→青いボタン ／ あお→赤いボタン ／ ストップ→ガマン！";
+        ruleEl.style.background = "#ffe8f0";
+        ruleEl.style.borderColor = "#e05872";
+        signalEl.className = "rbs-signal-box rbs-sig-announce";
+        signalEl.innerHTML = `<div style="font-size:24px;font-weight:800;color:#c93556;">${tamakoro.emoji}🔄 あべこべタイム！</div><div style="font-size:14px;color:#5a4636;">あかと あおが 反対になるよ！</div>`;
+        fbEl.textContent = "きもちを切りかえよう！";
+        fbEl.style.color = "#c93556";
+        setCheer(tamakoro, "ここからは反対のボタンをおしてね！わくわく！");
+        schedule(() => nextTrial(), 1700);
+        return;
+      }
+      const streakText = streak >= 2 ? ` ｜ 🔥${streak}れんぞく` : "";
+      cb.onStatus(`だい ${idx + 1} かい / ${cfg.trials} ｜ スコア：${score}${streakText}`);
+      const r = Math.random();
+      const sig = r < cfg.stopRate ? "stop" : r < cfg.stopRate + (1 - cfg.stopRate) / 2 ? "red" : "blue";
+      currentSignal = sig;
+      responded = false;
+      if (sig === "red") {
+        signalEl.className = "rbs-signal-box rbs-sig-red";
+        signalEl.innerHTML = `<span style="font-size:44px;">${pieron.emoji}🔴</span><span style="font-size:26px;font-weight:800;color:#fff;">あか！</span>`;
+      } else if (sig === "blue") {
+        signalEl.className = "rbs-signal-box rbs-sig-blue";
+        signalEl.innerHTML = `<span style="font-size:44px;">${tamakoro.emoji}🔵</span><span style="font-size:26px;font-weight:800;color:#fff;">あお！</span>`;
+      } else {
+        signalEl.className = "rbs-signal-box rbs-sig-stop";
+        signalEl.innerHTML = `<span style="font-size:44px;">${pieron.emoji}✋</span><span style="font-size:24px;font-weight:800;color:#4a2e08;">ストップ！</span>`;
+      }
+      audio.playPop();
+      schedule(() => {
+        if (!responded) {
+          if (sig === "stop") {
+            score += 10;
+            streak++;
+            audio.playCorrect();
+            spawnTapSparkle(signalEl, "ナイスガマン！✨", "ok");
+            fbEl.textContent = `${pieron.emoji} じょうずに ガマンできたよ！✨`;
+            fbEl.style.color = "#2a8551";
+            setCheer(pieron, "おみごと！ぴたっと止まれたね！✨");
+          } else {
+            streak = 0;
+            fbEl.textContent = "つぎの合図にチャレンジしよう♪";
+            fbEl.style.color = "#a8621c";
+          }
+        }
+        currentSignal = null;
+        signalEl.className = "rbs-signal-box";
+        signalEl.innerHTML = `<span style="font-size:24px;color:#a88a68;">…</span>`;
+        idx++;
+        schedule(() => nextTrial(), 360);
+      }, cfg.showMs);
+    }
+    schedule(() => nextTrial(), 650);
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
   // src/games/rhythm-pon.ts
   function startRhythmPon(container, level, practice, cb) {
     let destroyed = false;
@@ -7782,6 +17876,953 @@
         schedule(() => audio.playWrong(), 150);
         schedule(() => playMelody(), 1e3);
       }
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/rune-pairs.ts
+  function shuffle10(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  var PASTEL_TINTS = ["#e8f8ed", "#fff3d6", "#e6f4ff", "#fce8f2", "#efeaff", "#fff0e0", "#e3f9f5", "#f5f0ff"];
+  function startRunePairs(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { cols: 3, pairs: 3, similar: false },
+      { cols: 4, pairs: 4, similar: false },
+      { cols: 4, pairs: 6, similar: false },
+      { cols: 4, pairs: 8, similar: false },
+      { cols: 4, pairs: 8, similar: true }
+    ];
+    const cfg = practice ? { cols: 3, pairs: 3, similar: false } : configs[Math.min(4, Math.max(0, level - 1))];
+    const toCard = (n, tint) => ({
+      id: n.id,
+      emoji: n.emoji,
+      uiIcon: n.uiIcon,
+      name: n.name,
+      tint
+    });
+    const chosen = cfg.similar ? NAVIANS.slice(0, cfg.pairs).map((n) => toCard(n, "#f9eed6")) : shuffle10(NAVIANS).slice(0, cfg.pairs).map((n, i) => toCard(n, PASTEL_TINTS[i % PASTEL_TINTS.length]));
+    const deck = shuffle10([...chosen, ...chosen]);
+    const guide = getNaviansForMiniGame("oboeru")[0];
+    let matchedPairs = 0;
+    let tries = 0;
+    let firstIdx = null;
+    let busy = false;
+    const matched = new Array(deck.length).fill(false);
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    const updateStatus = () => {
+      cb.onStatus(`ペア：${matchedPairs} / ${cfg.pairs} ｜ めくった回数：${tries}`);
+    };
+    updateStatus();
+    container.innerHTML = `
+    <div class="mg-prompt-banner">石板を2枚めくって おなじナビアンのペアをそろえよう！</div>
+    ${renderNavianCheerChip(guide, "おなじナビアンがどこにいるか おぼえてね！", "rp-navian")}
+    <div class="rune-grid rp-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);--cols:${cfg.cols};--rows:${Math.ceil(cfg.pairs * 2 / cfg.cols)};"></div>
+    <div class="mg-feedback" id="rp-fb">どの石板からめくる？</div>
+  `;
+    const gridEl = container.querySelector(".rp-grid");
+    const fbEl = container.querySelector("#rp-fb");
+    const tiles = [];
+    function showBack(btn) {
+      btn.classList.remove("lit", "ok");
+      btn.style.background = "";
+      btn.innerHTML = `<span style="font-size:26px;color:#8c6a32;">✦</span>`;
+    }
+    function showFront(btn, card, isOk = false) {
+      btn.classList.toggle("lit", !isOk);
+      btn.classList.toggle("ok", isOk);
+      btn.style.background = isOk ? "" : card.tint;
+      const emojiSize = cfg.pairs >= 8 ? 32 : 38;
+      btn.innerHTML = `<img class="tile-navian-img" src="${card.uiIcon}" alt="${card.name}"><span class="tile-navian-name">${card.name}</span>`;
+    }
+    deck.forEach((card, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "rune-tile";
+      showBack(btn);
+      btn.addEventListener("click", () => {
+        if (destroyed || busy || matched[idx] || idx === firstIdx) return;
+        showFront(btn, card, false);
+        audio.playPop();
+        if (firstIdx === null) {
+          firstIdx = idx;
+          fbEl.textContent = `${card.emoji} ${card.name}が出たよ！もう1枚めくってみよう！`;
+          fbEl.style.color = "#7a5c44";
+          return;
+        }
+        tries++;
+        const prevIdx = firstIdx;
+        firstIdx = null;
+        updateStatus();
+        if (deck[prevIdx].id === card.id) {
+          matched[prevIdx] = true;
+          matched[idx] = true;
+          showFront(tiles[prevIdx], deck[prevIdx], true);
+          showFront(btn, card, true);
+          matchedPairs++;
+          audio.playCorrect();
+          spawnTapSparkle(btn, `${card.emoji} ペア！✨`, "ok");
+          updateStatus();
+          fbEl.textContent = matchedPairs >= cfg.pairs ? `${card.emoji} ぜんぶのペアがそろったよ！✨` : `${card.emoji} ${card.name}ペアせいりつ！すごいね♪`;
+          fbEl.style.color = "#2a8551";
+          if (matchedPairs >= cfg.pairs) {
+            spawnRoundBurst(container, card.emoji);
+            const maxScore = cfg.pairs * 15;
+            const extraTries = Math.max(0, tries - cfg.pairs);
+            const score = Math.max(cfg.pairs * 7, maxScore - extraTries * 3);
+            schedule(() => cb.onComplete(score, maxScore), 720);
+          }
+        } else {
+          busy = true;
+          fbEl.textContent = "おしい！ナビアンの場所をおぼえておこう♪";
+          fbEl.style.color = "#a8621c";
+          schedule(() => {
+            showBack(tiles[prevIdx]);
+            showBack(btn);
+            busy = false;
+          }, 780);
+        }
+      });
+      gridEl.appendChild(btn);
+      tiles.push(btn);
+    });
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/sort-puzzle.ts
+  var COLORS5 = [
+    { key: "red", hex: "#f06363" },
+    { key: "blue", hex: "#4ba9e8" },
+    { key: "yellow", hex: "#f5bd42" }
+  ];
+  var SHAPES5 = ["circle", "star", "triangle"];
+  function buildRule(kind) {
+    if (kind === "color2") {
+      return {
+        title: "「いろ」で なかま分けしよう！",
+        bins: [
+          { id: "red", label: "あか", icon: "🔴", navianEmoji: "🐱", match: (i) => i.colorKey === "red" },
+          { id: "blue", label: "あお", icon: "🔵", navianEmoji: "🌟", match: (i) => i.colorKey === "blue" }
+        ]
+      };
+    }
+    if (kind === "shape3") {
+      return {
+        title: "「かたち」で なかま分けしよう！",
+        bins: [
+          { id: "circle", label: "まる", icon: "⚪", navianEmoji: "🐱", match: (i) => i.shape === "circle" },
+          { id: "star", label: "ほし", icon: "⭐", navianEmoji: "🌟", match: (i) => i.shape === "star" },
+          { id: "triangle", label: "さんかく", icon: "🔺", navianEmoji: "🐸", match: (i) => i.shape === "triangle" }
+        ]
+      };
+    }
+    if (kind === "size2") {
+      return {
+        title: "「おおきさ」で なかま分けしよう！",
+        bins: [
+          { id: "big", label: "おおきい", icon: "⬆️", navianEmoji: "🐲", match: (i) => i.size === "big" },
+          { id: "small", label: "ちいさい", icon: "⬇️", navianEmoji: "🐰", match: (i) => i.size === "small" }
+        ]
+      };
+    }
+    return {
+      title: "「あかい ほし」だけ みぎの箱へ！",
+      bins: [
+        { id: "other", label: "そのほか", icon: "📦", navianEmoji: "🐱", match: (i) => !(i.colorKey === "red" && i.shape === "star") },
+        { id: "red-star", label: "あかい ほし", icon: "🌟", navianEmoji: "🌟", match: (i) => i.colorKey === "red" && i.shape === "star" }
+      ]
+    };
+  }
+  function startSortPuzzle(container, level, practice, cb) {
+    let destroyed = false;
+    const totalQuestions = practice ? 5 : level >= 4 ? 10 : 8;
+    let currentIdx = 0;
+    let correctCount = 0;
+    let locked = false;
+    const workshopNavians = getNaviansForMiniGame("hirameki");
+    const host = workshopNavians[level % workshopNavians.length];
+    const getRuleForIdx = (idx) => {
+      if (practice || level === 1) return buildRule("color2");
+      if (level === 2) return buildRule("shape3");
+      if (level === 3) return buildRule("size2");
+      if (level === 4) return buildRule("combo");
+      return idx < Math.floor(totalQuestions / 2) ? buildRule("color2") : buildRule("shape3");
+    };
+    function makeItem(rule) {
+      const allowedColors = rule.bins.some((b) => b.id === "red") && rule.bins.length === 2 ? COLORS5.slice(0, 2) : COLORS5;
+      const c = allowedColors[Math.floor(Math.random() * allowedColors.length)];
+      const s = SHAPES5[Math.floor(Math.random() * SHAPES5.length)];
+      const size = Math.random() < 0.5 ? "big" : "small";
+      if (rule.bins.some((b) => b.id === "red-star") && Math.random() < 0.4) {
+        return { colorKey: "red", colorHex: "#f06363", shape: "star", size: "big" };
+      }
+      return { colorKey: c.key, colorHex: c.hex, shape: s, size };
+    }
+    let currentRule = getRuleForIdx(0);
+    let currentItem = makeItem(currentRule);
+    container.innerHTML = `
+    <div class="mg-prompt-banner" id="sp-rule"></div>
+    ${renderNavianCheerChip(host, "どの箱に入るかな？いっしょに分けよう！", "sp-navian")}
+    <div class="sort-stage">
+      <div class="sort-item-card" id="sp-item" style="position:relative;"></div>
+      <div class="sort-bins" id="sp-bins"></div>
+    </div>
+    <div class="mg-feedback" id="sp-fb">ぴったりの箱をタップしよう！</div>
+  `;
+    const ruleEl = container.querySelector("#sp-rule");
+    const itemEl = container.querySelector("#sp-item");
+    const binsEl = container.querySelector("#sp-bins");
+    const fbEl = container.querySelector("#sp-fb");
+    const cheerEl = container.querySelector("#sp-navian");
+    const cheerLine = cheerEl.querySelector(".mg-navian-line");
+    const setCheer = (line) => {
+      cheerLine.innerHTML = `<strong>${host.name}：</strong>${line}`;
+      cheerEl.classList.remove("hop");
+      void cheerEl.offsetWidth;
+      cheerEl.classList.add("hop");
+    };
+    function renderQuestion() {
+      cb.onStatus(`もんだい：${currentIdx + 1} / ${totalQuestions}`);
+      const nextRule = getRuleForIdx(currentIdx);
+      const ruleChanged = nextRule.title !== currentRule.title;
+      currentRule = nextRule;
+      currentItem = makeItem(currentRule);
+      ruleEl.innerHTML = ruleChanged ? `<span style="color:#c24545;">🔔 ルールチェンジ！</span> ${currentRule.title}` : currentRule.title;
+      if (ruleChanged) {
+        setCheer("ルールが切りかわったよ！よく見てね！");
+      }
+      const svgSize = currentRule.bins.some((b) => b.id === "big") ? currentItem.size === "big" ? 104 : 48 : 84;
+      itemEl.innerHTML = `
+      ${renderShapeSvg(currentItem.shape, currentItem.colorHex, svgSize)}
+      <span style="position:absolute;top:6px;right:8px;font-size:20px;" aria-hidden="true">${host.emoji}</span>
+    `;
+      binsEl.innerHTML = "";
+      currentRule.bins.forEach((bin) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sort-bin";
+        btn.innerHTML = `<span style="font-size:26px;">${bin.navianEmoji}${bin.icon}</span><span>${bin.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (locked || destroyed) return;
+          locked = true;
+          if (bin.match(currentItem)) {
+            correctCount++;
+            audio.playCorrect();
+            spawnTapSparkle(btn, `${bin.navianEmoji} ぴったり！✨`, "ok");
+            fbEl.textContent = `${bin.navianEmoji} ぴったり！大せいかい！✨`;
+            fbEl.style.color = "#2a8551";
+            setCheer("ひらめいたね！ナイスなかま分け！✨");
+          } else {
+            audio.playWrong();
+            spawnTapSparkle(btn, "おしい！", "miss");
+            fbEl.textContent = "おしい！つぎのアイテムを見てみよう♪";
+            fbEl.style.color = "#c24545";
+            setCheer("おしい！きまりをもういちど見てみよう♪");
+          }
+          currentIdx++;
+          if (currentIdx >= totalQuestions) {
+            spawnRoundBurst(container, host.emoji);
+          }
+          window.setTimeout(() => {
+            if (destroyed) return;
+            locked = false;
+            if (currentIdx >= totalQuestions) {
+              cb.onComplete(correctCount * 10, totalQuestions * 10);
+            } else {
+              renderQuestion();
+            }
+          }, 420);
+        });
+        binsEl.appendChild(btn);
+      });
+    }
+    renderQuestion();
+    return {
+      destroy() {
+        destroyed = true;
+      }
+    };
+  }
+
+  // src/games/spin-silhouette.ts
+  var SHAPES_LV1 = [
+    [[0, 0], [1, 0], [1, 1]],
+    // L-3
+    [[0, 1], [1, 0], [1, 1]]
+    // J-3
+  ];
+  var SHAPES_LV2 = [
+    [[0, 0], [1, 0], [2, 0], [2, 1]],
+    // L-4
+    [[0, 1], [1, 1], [2, 1], [2, 0]],
+    // J-4
+    [[0, 0], [0, 1], [1, 1], [1, 2]],
+    // S-4
+    [[0, 0], [1, 0], [1, 1], [2, 0]]
+    // T-4
+  ];
+  var SHAPES_LV3 = [
+    [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1]],
+    // P-5
+    [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2]],
+    // W-5
+    [[0, 1], [1, 0], [1, 1], [1, 2], [2, 0]],
+    // F-5
+    [[0, 0], [0, 1], [1, 1], [2, 1], [2, 2]],
+    // Z-5
+    [[0, 0], [1, 0], [2, 0], [3, 0], [2, 1]]
+    // Y-5
+  ];
+  var SHAPES_LV5 = [
+    [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2]],
+    // U+1
+    [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 1]],
+    // stepped 6
+    [[0, 1], [1, 0], [1, 1], [2, 1], [3, 1], [3, 2]],
+    // tall 6
+    [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2], [0, 2]]
+    // hook 6
+  ];
+  var PIECE_COLORS = ["#4cb5f5", "#f58b42", "#4ec978", "#b07cf5", "#ff7aa8"];
+  function normalize(cells) {
+    const minR = Math.min(...cells.map((c) => c[0]));
+    const minC = Math.min(...cells.map((c) => c[1]));
+    return cells.map(([r, c]) => [r - minR, c - minC]).sort((a, b) => a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]);
+  }
+  function rotateCW(cells) {
+    const maxR = Math.max(...cells.map((c) => c[0]));
+    return normalize(cells.map(([r, c]) => [c, maxR - r]));
+  }
+  function flipH(cells) {
+    const maxC = Math.max(...cells.map((c) => c[1]));
+    return normalize(cells.map(([r, c]) => [r, maxC - c]));
+  }
+  function shapeKey(cells) {
+    return normalize(cells).map(([r, c]) => `${r},${c}`).join(";");
+  }
+  function renderPolySvg(cells, fill, stroke, isSilhouette = false) {
+    const norm = normalize(cells);
+    const maxR = Math.max(...norm.map((c) => c[0]));
+    const maxC = Math.max(...norm.map((c) => c[1]));
+    const rows = maxR + 1;
+    const cols = maxC + 1;
+    const cell = 30;
+    const pad = 12;
+    const gridDim = 4;
+    const svgW = gridDim * cell + pad * 2;
+    const svgH = gridDim * cell + pad * 2;
+    const offX = pad + (gridDim - cols) * cell / 2;
+    const offY = pad + (gridDim - rows) * cell / 2;
+    const rects = norm.map(([r, c]) => {
+      const x = offX + c * cell;
+      const y = offY + r * cell;
+      return `<rect x="${x + 2}" y="${y + 2}" width="${cell - 4}" height="${cell - 4}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="3"/>${isSilhouette ? "" : `<rect x="${x + 7}" y="${y + 7}" width="8" height="5" rx="2.5" fill="rgba(255,255,255,0.4)"/>`}`;
+    }).join("");
+    return `<svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}">${rects}</svg>`;
+  }
+  function startSpinSilhouette(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { rounds: 4, pool: SHAPES_LV1, allowFlip: false },
+      { rounds: 4, pool: SHAPES_LV2, allowFlip: false },
+      { rounds: 5, pool: SHAPES_LV3, allowFlip: false },
+      { rounds: 5, pool: [...SHAPES_LV2, ...SHAPES_LV3], allowFlip: true },
+      { rounds: 6, pool: SHAPES_LV5, allowFlip: true }
+    ];
+    const cfg = practice ? { rounds: 2, pool: SHAPES_LV1, allowFlip: false } : configs[Math.min(4, Math.max(0, level - 1))];
+    const islandNavians = getNaviansForMiniGame("ugokasu");
+    let round = 0;
+    let score = 0;
+    const maxScore = cfg.rounds * 20;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function startRound() {
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
+      const pilot = islandNavians[round % islandNavians.length];
+      const base = normalize(cfg.pool[Math.floor(Math.random() * cfg.pool.length)]);
+      let target = base;
+      const tRots = Math.floor(Math.random() * 4);
+      for (let i = 0; i < tRots; i++) target = rotateCW(target);
+      if (cfg.allowFlip && Math.random() < 0.55) {
+        target = flipH(target);
+      }
+      let current = base;
+      for (let attempt = 0; attempt < 8; attempt++) {
+        let cand = base;
+        const r = 1 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < r; i++) cand = rotateCW(cand);
+        if (cfg.allowFlip && Math.random() < 0.5) cand = flipH(cand);
+        if (shapeKey(cand) !== shapeKey(target)) {
+          current = cand;
+          break;
+        }
+      }
+      if (shapeKey(current) === shapeKey(target)) {
+        current = rotateCW(target);
+      }
+      const color = PIECE_COLORS[round % PIECE_COLORS.length];
+      let locked = false;
+      let mistakes = 0;
+      container.innerHTML = `
+      <div class="mg-prompt-banner">ピースを動かして、おてほんのシルエットと同じ向きにしよう！</div>
+      ${renderNavianCheerChip(pilot, "くるっと回して、ぼくのブロックをはめてみよう！", "spin-navian")}
+      <div class="spin-arena">
+        <div class="spin-box">
+          <div class="spin-box-label">🎯 おてほんシルエット</div>
+          <div class="spin-svg-wrap" id="spin-target">${renderPolySvg(target, "#6b8ba4", "#39556b", true)}</div>
+        </div>
+        <div class="spin-arrow">⬅️</div>
+        <div class="spin-box spin-box-player">
+          <div class="spin-box-label">${pilot.emoji} ${pilot.name}のピース</div>
+          <div class="spin-svg-wrap" id="spin-player"></div>
+        </div>
+      </div>
+      <div class="spin-controls">
+        <button type="button" class="btn btn-sky" id="btn-rot-l">↺ 左へ回す</button>
+        <button type="button" class="btn btn-sky" id="btn-rot-r">↻ 右へ回す</button>
+        ${cfg.allowFlip ? `<button type="button" class="btn btn-violet" id="btn-flip">⇄ ひっくり返す</button>` : ""}
+        <button type="button" class="btn btn-emerald" id="btn-fit">✨ はめる！</button>
+      </div>
+      <div class="mg-feedback" id="spin-fb">向きを合わせたら「はめる！」を押してね♪</div>
+    `;
+      const playerEl = container.querySelector("#spin-player");
+      const targetEl = container.querySelector("#spin-target");
+      const fbEl = container.querySelector("#spin-fb");
+      const cheerEl = container.querySelector("#spin-navian");
+      const cheerLine = cheerEl.querySelector(".mg-navian-line");
+      const bouncePilot = (line) => {
+        cheerLine.innerHTML = `<strong>${pilot.name}：</strong>${line}`;
+        cheerEl.classList.remove("hop");
+        void cheerEl.offsetWidth;
+        cheerEl.classList.add("hop");
+      };
+      const drawPlayer = () => {
+        playerEl.innerHTML = renderPolySvg(current, color, "#4a321f", false);
+      };
+      drawPlayer();
+      container.querySelector("#btn-rot-r")?.addEventListener("click", () => {
+        if (destroyed || locked) return;
+        current = rotateCW(current);
+        audio.playPop();
+        drawPlayer();
+        bouncePilot("みぎに くるっ！いい感じだよ♪");
+      });
+      container.querySelector("#btn-rot-l")?.addEventListener("click", () => {
+        if (destroyed || locked) return;
+        current = rotateCW(rotateCW(rotateCW(current)));
+        audio.playPop();
+        drawPlayer();
+        bouncePilot("ひだりに くるっ！もうすぐかな？");
+      });
+      container.querySelector("#btn-flip")?.addEventListener("click", () => {
+        if (destroyed || locked) return;
+        current = flipH(current);
+        audio.playPop();
+        drawPlayer();
+        bouncePilot("パタッと ひっくり返ったよ！");
+      });
+      container.querySelector("#btn-fit")?.addEventListener("click", () => {
+        if (destroyed || locked) return;
+        if (shapeKey(current) === shapeKey(target)) {
+          locked = true;
+          score += Math.max(10, 20 - mistakes * 3);
+          audio.playCorrect();
+          targetEl.innerHTML = renderPolySvg(target, color, "#2a8551", false);
+          spawnTapSparkle(targetEl, `${pilot.emoji} ぴったり！✨`, "ok");
+          spawnRoundBurst(container, pilot.emoji);
+          fbEl.textContent = `${pilot.emoji} ぴったりはまったよー！すごい！✨`;
+          fbEl.style.color = "#2a8551";
+          bouncePilot("やったー！ぴったりフィットだ！✨");
+          round++;
+          if (round >= cfg.rounds) {
+            schedule(() => cb.onComplete(score, maxScore), 760);
+          } else {
+            schedule(() => startRound(), 950);
+          }
+        } else {
+          mistakes++;
+          audio.playWrong();
+          spawnTapSparkle(playerEl, "おしい♪", "miss");
+          fbEl.textContent = cfg.allowFlip ? "まだ少し向きがちがうよ！回したりひっくり返してみよう♪" : "まだ少し向きがちがうよ！もうすこし回してみよう♪";
+          fbEl.style.color = "#c24545";
+          bouncePilot("あとすこし！もういちど回転させてみてね♪");
+        }
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/spot-difference.ts
+  var SHAPES6 = ["acorn", "star", "gem", "mushroom", "leaf", "flower", "heart", "diamond"];
+  var COLORS6 = ["#f06363", "#4cb5f5", "#4ec978", "#ffd447", "#ff87b2", "#9c78f2", "#f58b42"];
+  function pickOther(arr, current) {
+    const candidates = arr.filter((x) => x !== current);
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+  function startSpotDifference(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { cols: 3, rows: 2, diffs: 2, rounds: 2, subtleRot: false },
+      { cols: 3, rows: 3, diffs: 2, rounds: 2, subtleRot: false },
+      { cols: 3, rows: 3, diffs: 3, rounds: 3, subtleRot: false },
+      { cols: 4, rows: 3, diffs: 3, rounds: 3, subtleRot: true },
+      { cols: 4, rows: 3, diffs: 4, rounds: 3, subtleRot: true }
+    ];
+    const cfg = practice ? { cols: 3, rows: 2, diffs: 2, rounds: 1, subtleRot: false } : configs[Math.min(4, Math.max(0, level - 1))];
+    const forestNavians = getNaviansForMiniGame("mitsukeru");
+    const guideNavian = forestNavians[1] ?? forestNavians[0];
+    let round = 0;
+    let score = 0;
+    let roundMistakes = 0;
+    const maxScore = cfg.rounds * 20;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function renderCellContent(it, svgSize) {
+      if (it.kind === "navian") {
+        const imgSize = cfg.cols >= 4 ? 40 : 46;
+        return `<img src="${it.navianIcon}" alt="${it.navianName}" title="${it.navianName}" style="width:${imgSize}px;height:${imgSize}px;object-fit:contain;transform:rotate(${it.rot}deg);">`;
+      }
+      return `<div style="transform:rotate(${it.rot}deg);display:flex;">${renderShapeSvg(it.shape, it.color, svgSize)}</div>`;
+    }
+    function startRound() {
+      const total = cfg.cols * cfg.rows;
+      const navianSlotCount = Math.max(2, Math.floor(total * 0.35));
+      const slotOrder = Array.from({ length: total }, (_, i) => i).sort(() => Math.random() - 0.5);
+      const navianSlots = new Set(slotOrder.slice(0, navianSlotCount));
+      const leftItems = [];
+      for (let i = 0; i < total; i++) {
+        const n = NAVIANS[Math.floor(Math.random() * NAVIANS.length)];
+        leftItems.push({
+          kind: navianSlots.has(i) ? "navian" : "shape",
+          shape: SHAPES6[Math.floor(Math.random() * SHAPES6.length)],
+          color: COLORS6[Math.floor(Math.random() * COLORS6.length)],
+          navianId: n.id,
+          navianEmoji: n.emoji,
+          navianName: n.name,
+          navianIcon: n.uiIcon,
+          rot: 0
+        });
+      }
+      const rightItems = leftItems.map((it) => ({ ...it }));
+      const indices = Array.from({ length: total }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const navianIndices = indices.filter((idx) => leftItems[idx].kind === "navian");
+      const chosenDiffs = [];
+      if (navianIndices.length > 0) chosenDiffs.push(navianIndices[0]);
+      for (const idx of indices) {
+        if (chosenDiffs.length >= cfg.diffs) break;
+        if (!chosenDiffs.includes(idx)) chosenDiffs.push(idx);
+      }
+      const diffSet = new Set(chosenDiffs);
+      diffSet.forEach((idx) => {
+        const it = rightItems[idx];
+        if (it.kind === "navian") {
+          if (cfg.subtleRot && Math.random() < 0.45) {
+            it.rot = 180;
+          } else {
+            const others = NAVIANS.filter((n) => n.id !== it.navianId);
+            const foundDef = others[Math.floor(Math.random() * others.length)];
+            it.navianId = foundDef.id;
+            it.navianEmoji = foundDef.emoji;
+            it.navianName = foundDef.name;
+            it.navianIcon = foundDef.uiIcon;
+          }
+          return;
+        }
+        const mode = cfg.subtleRot ? Math.floor(Math.random() * 3) : Math.floor(Math.random() * 2);
+        if (mode === 0) {
+          it.color = pickOther(COLORS6, it.color);
+        } else if (mode === 1) {
+          it.shape = pickOther(SHAPES6, it.shape);
+        } else {
+          if (it.shape === "leaf" || it.shape === "mushroom" || it.shape === "heart" || it.shape === "acorn") {
+            it.rot = 180;
+          } else {
+            it.color = pickOther(COLORS6, it.color);
+          }
+        }
+      });
+      let foundCount = 0;
+      roundMistakes = 0;
+      let locked = false;
+      const updateStatus = () => {
+        cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds} ｜ ちがい：${foundCount} / ${cfg.diffs}`);
+      };
+      updateStatus();
+      container.innerHTML = `
+      <div class="mg-prompt-banner">
+        <span>左と右を見くらべて、ちがう場所を ${cfg.diffs} つタップしよう！</span>
+      </div>
+      ${renderNavianCheerChip(guideNavian, "ナビアンの絵や色・向きがちがうところをさがしてね！", "sd-navian")}
+      <div class="sd-pair-wrap" style="--cols:${cfg.cols};--rows:${cfg.rows};">
+        <div class="sd-panel">
+          <div class="sd-label">🌲 おてほん</div>
+          <div class="sd-grid" id="sd-left" style="grid-template-columns: repeat(${cfg.cols}, 1fr);"></div>
+        </div>
+        <div class="sd-panel sd-panel-right">
+          <div class="sd-label">🔍 ちがうのはどこ？</div>
+          <div class="sd-grid" id="sd-right" style="grid-template-columns: repeat(${cfg.cols}, 1fr);"></div>
+        </div>
+      </div>
+      <div class="mg-feedback" id="sd-fb">右のパネルのちがうところをタップしてね！</div>
+    `;
+      const leftEl = container.querySelector("#sd-left");
+      const rightEl = container.querySelector("#sd-right");
+      const fbEl = container.querySelector("#sd-fb");
+      const svgSize = cfg.cols >= 4 ? 38 : 44;
+      leftItems.forEach((it, idx) => {
+        const cell = document.createElement("div");
+        cell.className = "sd-cell sd-cell-ref";
+        cell.dataset.idx = String(idx);
+        cell.innerHTML = renderCellContent(it, svgSize);
+        leftEl.appendChild(cell);
+      });
+      rightItems.forEach((it, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sd-cell sd-cell-btn";
+        btn.innerHTML = renderCellContent(it, svgSize);
+        btn.addEventListener("click", () => {
+          if (destroyed || locked || btn.classList.contains("found")) return;
+          if (diffSet.has(idx)) {
+            btn.classList.add("found");
+            const refCell = leftEl.querySelector(`[data-idx="${idx}"]`);
+            refCell?.classList.add("found");
+            foundCount++;
+            audio.playCorrect();
+            spawnTapSparkle(btn, "はっけん！✨", "ok");
+            updateStatus();
+            if (foundCount >= cfg.diffs) {
+              locked = true;
+              score += Math.max(10, 20 - roundMistakes * 2);
+              spawnRoundBurst(container, guideNavian.emoji);
+              fbEl.textContent = `${guideNavian.emoji} ぜんぶ ちがいを見つけたよ！すごい観察力！✨`;
+              fbEl.style.color = "#2a8551";
+              round++;
+              if (round >= cfg.rounds) {
+                schedule(() => cb.onComplete(score, maxScore), 750);
+              } else {
+                schedule(() => startRound(), 950);
+              }
+            } else {
+              fbEl.textContent = `せいかい！あと ${cfg.diffs - foundCount} つ！`;
+              fbEl.style.color = "#2a8551";
+            }
+          } else {
+            roundMistakes++;
+            audio.playWrong();
+            spawnTapSparkle(btn, "おなじ♪", "miss");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            fbEl.textContent = "そこは おなじだよ！ほかの場所を見てみよう♪";
+            fbEl.style.color = "#c24545";
+          }
+        });
+        rightEl.appendChild(btn);
+      });
+    }
+    startRound();
+    return {
+      destroy() {
+        destroyed = true;
+        timers.forEach((id) => clearTimeout(id));
+      }
+    };
+  }
+
+  // src/games/treasure-hunter.ts
+  var POOL = [
+    { id: "gold-acorn", label: "きんのどんぐり", shape: "acorn", color: "#f5bd42" },
+    { id: "red-mushroom", label: "あかいキノコ", shape: "mushroom", color: "#f06363" },
+    { id: "blue-gem", label: "あおい宝石", shape: "gem", color: "#4cb5f5" },
+    { id: "green-leaf", label: "みどりの葉っぱ", shape: "leaf", color: "#4ec978" },
+    { id: "pink-flower", label: "ピンクの花", shape: "flower", color: "#ff87b2" },
+    { id: "yellow-star", label: "きいろい星", shape: "star", color: "#ffd447" },
+    { id: "gold-key", label: "たからのカギ", shape: "key", color: "#f0a63a" },
+    { id: "purple-gem", label: "むらさき宝石", shape: "gem", color: "#9c78f2" },
+    { id: "orange-mushroom", label: "オレンジキノコ", shape: "mushroom", color: "#f58b42" },
+    { id: "red-heart", label: "あかいハート", shape: "heart", color: "#f05b76" }
+  ];
+  function shuffle11(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function startTreasureHunter(container, level, practice, cb) {
+    let destroyed = false;
+    let timerId = null;
+    const configs = [
+      { cols: 4, total: 12, targetTypes: 1, perTarget: 3, bonusSec: 0 },
+      { cols: 4, total: 16, targetTypes: 1, perTarget: 4, bonusSec: 0 },
+      { cols: 5, total: 20, targetTypes: 1, perTarget: 4, bonusSec: 0 },
+      { cols: 5, total: 20, targetTypes: 2, perTarget: 3, bonusSec: 0 },
+      { cols: 5, total: 25, targetTypes: 2, perTarget: 4, bonusSec: 30 }
+    ];
+    const cfg = practice ? { cols: 4, total: 8, targetTypes: 1, perTarget: 3, bonusSec: 0 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const forestNavians = getNaviansForMiniGame("mitsukeru");
+    const helper = forestNavians[level % forestNavians.length];
+    const shuffledPool = shuffle11(POOL);
+    const targets = shuffledPool.slice(0, cfg.targetTypes);
+    const targetIds = new Set(targets.map((t) => t.id));
+    const distractors = shuffledPool.slice(cfg.targetTypes);
+    const items = [];
+    for (const t of targets) {
+      for (let i = 0; i < cfg.perTarget; i++) items.push(t);
+    }
+    while (items.length < cfg.total) {
+      items.push(distractors[Math.floor(Math.random() * distractors.length)]);
+    }
+    const boardItems = shuffle11(items);
+    const totalToFind = cfg.targetTypes * cfg.perTarget;
+    let foundCount = 0;
+    let mistakes = 0;
+    let bonusLeft = cfg.bonusSec;
+    const updateStatus = () => {
+      const bonusStr = cfg.bonusSec > 0 ? ` ｜ ⭐ボーナス ${bonusLeft}びょう` : "";
+      cb.onStatus(`みつけた：${foundCount} / ${totalToFind}${bonusStr}`);
+    };
+    updateStatus();
+    if (cfg.bonusSec > 0) {
+      timerId = window.setInterval(() => {
+        if (destroyed) return;
+        if (bonusLeft > 0) {
+          bonusLeft--;
+          updateStatus();
+        }
+      }, 1e3);
+    }
+    const targetHtml = targets.map(
+      (t) => `<span style="display:inline-flex;align-items:center;gap:6px;background:#fff4cc;padding:4px 10px;border-radius:12px;border:2px solid #e6b84c;">${renderShapeSvg(t.shape, t.color, 34)}<span>${t.label}</span></span>`
+    ).join("");
+    container.innerHTML = `
+    <div class="mg-prompt-banner">
+      <span>さがそう！</span>
+      ${targetHtml}
+    </div>
+    ${renderNavianCheerChip(helper, "いっしょに 森のお宝をさがそうね！", "th-navian")}
+    <div class="th-board" style="grid-template-columns: repeat(${cfg.cols}, 1fr);--cols:${cfg.cols};--rows:${Math.ceil(cfg.total / cfg.cols)};"></div>
+    <div class="mg-feedback" id="th-feedback">タップして見つけてね！</div>
+  `;
+    const boardEl = container.querySelector(".th-board");
+    const fbEl = container.querySelector("#th-feedback");
+    const cheerEl = container.querySelector("#th-navian");
+    const cheerLine = cheerEl.querySelector(".mg-navian-line");
+    const bounceHelper = (line) => {
+      cheerLine.innerHTML = `<strong>${helper.name}：</strong>${line}`;
+      cheerEl.classList.remove("hop");
+      void cheerEl.offsetWidth;
+      cheerEl.classList.add("hop");
+    };
+    boardItems.forEach((spec) => {
+      const btn = document.createElement("button");
+      btn.className = "th-item";
+      btn.type = "button";
+      btn.setAttribute("aria-label", spec.label);
+      btn.innerHTML = renderShapeSvg(spec.shape, spec.color, 52);
+      btn.addEventListener("click", () => {
+        if (destroyed || btn.classList.contains("found")) return;
+        if (targetIds.has(spec.id)) {
+          btn.classList.add("found");
+          foundCount++;
+          audio.playCorrect();
+          spawnTapSparkle(btn, `${helper.emoji} みつけた！✨`, "ok");
+          fbEl.textContent = foundCount < totalToFind ? `みつけた！あと ${totalToFind - foundCount} こ！` : "ぜんぶ みつけたよー！✨";
+          fbEl.style.color = "#2a8551";
+          bounceHelper(
+            foundCount < totalToFind ? `すごいすごい！あと ${totalToFind - foundCount} こ見つけよう！✨` : "やったー！お宝コンプリートだね！🎉"
+          );
+          updateStatus();
+          if (foundCount >= totalToFind) {
+            if (timerId !== null) clearInterval(timerId);
+            spawnRoundBurst(container, helper.emoji);
+            const maxScore = totalToFind * 10 + (cfg.bonusSec > 0 ? 20 : 0);
+            const bonusPts = cfg.bonusSec > 0 && bonusLeft > 0 ? 20 : 0;
+            const score = Math.max(totalToFind * 5, totalToFind * 10 - mistakes * 2 + bonusPts);
+            window.setTimeout(() => {
+              if (!destroyed) cb.onComplete(score, maxScore);
+            }, 600);
+          }
+        } else {
+          mistakes++;
+          audio.playWrong();
+          spawnTapSparkle(btn, "ちがうよ♪", "miss");
+          btn.classList.remove("wrong");
+          void btn.offsetWidth;
+          btn.classList.add("wrong");
+          fbEl.textContent = "ちがうお宝だったよ！よく見てさがそう♪";
+          fbEl.style.color = "#c24545";
+          bounceHelper("おっ、それはちがうみたい！うえの形と見くらべてみて♪");
+        }
+      });
+      boardEl.appendChild(btn);
+    });
+    return {
+      destroy() {
+        destroyed = true;
+        if (timerId !== null) clearInterval(timerId);
+      }
+    };
+  }
+
+  // src/games/treasure-location.ts
+  function startTreasureLocation(container, level, practice, cb) {
+    let destroyed = false;
+    const timers = [];
+    const configs = [
+      { cols: 3, rows: 2, targets: 2, showMs: 2400, rounds: 3 },
+      { cols: 3, rows: 3, targets: 3, showMs: 2400, rounds: 3 },
+      { cols: 3, rows: 3, targets: 4, showMs: 2300, rounds: 3 },
+      { cols: 4, rows: 3, targets: 4, showMs: 2100, rounds: 4 },
+      { cols: 4, rows: 4, targets: 5, showMs: 2100, rounds: 4 }
+    ];
+    const cfg = practice ? { cols: 3, rows: 2, targets: 2, showMs: 2800, rounds: 2 } : configs[Math.min(4, Math.max(0, level - 1))];
+    const ruinNavians = getNaviansForMiniGame("oboeru");
+    const guide = ruinNavians[1] ?? ruinNavians[0];
+    let round = 0;
+    let score = 0;
+    const maxScore = cfg.rounds * 20;
+    const schedule = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        if (!destroyed) fn();
+      }, ms);
+      timers.push(id);
+    };
+    function startRound() {
+      const total = cfg.cols * cfg.rows;
+      const indices = Array.from({ length: total }, (_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      const treasureSet = new Set(indices.slice(0, cfg.targets));
+      const shuffledNavians = [...NAVIANS].sort(() => Math.random() - 0.5);
+      const hiddenNavians = /* @__PURE__ */ new Map();
+      indices.slice(0, cfg.targets).forEach((idx, i) => {
+        hiddenNavians.set(idx, shuffledNavians[i % shuffledNavians.length]);
+      });
+      let phase = "peek";
+      let found = 0;
+      let mistakes = 0;
+      cb.onStatus(`だい ${round + 1} もん / ${cfg.rounds}`);
+      container.innerHTML = `
+      <div class="mg-prompt-banner" id="tl-banner">かくれたナビアンのばしょを しっかりおぼえてね！</div>
+      ${renderNavianCheerChip(guide, "宝箱にかくれたナビアンたちを 見つけてあげてね！", "tl-navian")}
+      <div class="rune-grid tl-grid" style="grid-template-columns: repeat(${cfg.cols}, 1fr);--cols:${cfg.cols};--rows:${cfg.rows};"></div>
+      <div class="mg-feedback" id="tl-fb">じーっと見ておぼえよう…✨</div>
+    `;
+      const bannerEl = container.querySelector("#tl-banner");
+      const gridEl = container.querySelector(".tl-grid");
+      const fbEl = container.querySelector("#tl-fb");
+      const tiles = [];
+      for (let i = 0; i < total; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rune-tile tl-chest";
+        const hiding = hiddenNavians.get(i);
+        if (hiding) {
+          btn.classList.add("lit");
+          btn.innerHTML = `<img class="tile-navian-img" src="${hiding.uiIcon}" alt="${hiding.name}"><span class="tile-navian-name">${hiding.name}</span>`;
+        } else {
+          btn.innerHTML = `<span style="font-size:26px;opacity:0.45;">📦</span>`;
+        }
+        btn.addEventListener("click", () => {
+          if (destroyed || phase !== "guess" || btn.classList.contains("ok")) return;
+          const foundNavian = hiddenNavians.get(i);
+          if (treasureSet.has(i) && foundNavian) {
+            btn.classList.add("ok");
+            btn.innerHTML = `<img class="tile-navian-img" src="${foundNavian.uiIcon}" alt="${foundNavian.name}"><span class="tile-navian-name">${foundNavian.name}</span>`;
+            found++;
+            audio.playCorrect();
+            spawnTapSparkle(btn, `${foundNavian.emoji} はっけん！✨`, "ok");
+            if (found >= cfg.targets) {
+              phase = "done";
+              score += Math.max(10, 20 - mistakes * 3);
+              spawnRoundBurst(container, guide.emoji);
+              fbEl.textContent = `${foundNavian.emoji} ぜんぶのナビアンを見つけ出したよ！✨`;
+              fbEl.style.color = "#2a8551";
+              round++;
+              if (round >= cfg.rounds) {
+                schedule(() => cb.onComplete(score, maxScore), 780);
+              } else {
+                schedule(() => startRound(), 980);
+              }
+            } else {
+              fbEl.textContent = `${foundNavian.emoji} ${foundNavian.name}はっけん！あと ${cfg.targets - found} ひき！`;
+              fbEl.style.color = "#2a8551";
+            }
+          } else {
+            mistakes++;
+            audio.playWrong();
+            spawnTapSparkle(btn, "からっぽ💨", "miss");
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+            btn.innerHTML = `<span style="font-size:24px;opacity:0.55;">💨</span>`;
+            fbEl.textContent = "ここはからっぽだったよ！ほかの宝箱を思い出そう♪";
+            fbEl.style.color = "#c24545";
+          }
+        });
+        gridEl.appendChild(btn);
+        tiles.push(btn);
+      }
+      audio.playChirp();
+      schedule(() => {
+        phase = "guess";
+        tiles.forEach((btn) => {
+          btn.classList.remove("lit");
+          btn.innerHTML = `<span style="font-size:28px;">🧰</span>`;
+        });
+        bannerEl.textContent = `ナビアンがかくれていた ${cfg.targets} つの宝箱をタップしよう！`;
+        fbEl.textContent = "どこにかくれていたかな？";
+        fbEl.style.color = "#7a5c44";
+        audio.playPop();
+      }, cfg.showMs);
     }
     startRound();
     return {
@@ -8455,7 +19496,22 @@
     "navian-shuffle-carnival": startNavianShuffleCarnival,
     "rhythm-shells": startRhythmShells,
     "rhythm-pon": startRhythmPon,
-    "sound-high-low": startSoundHighLow
+    "sound-high-low": startSoundHighLow,
+    "hide-and-seek": startHideAndSeek,
+    "spot-difference": startSpotDifference,
+    "treasure-hunter": startTreasureHunter,
+    "order-memory": startOrderMemory,
+    "rune-pairs": startRunePairs,
+    "treasure-location": startTreasureLocation,
+    "next-pattern": startNextPattern,
+    "odd-one-out": startOddOneOut,
+    "sort-puzzle": startSortPuzzle,
+    "island-mirror": startIslandMirror,
+    "path-rotate": startPathRotate,
+    "spin-silhouette": startSpinSilhouette,
+    "circus-rule-target": startCircusRuleTarget,
+    "color-shape-switch": startColorShapeSwitch,
+    "red-blue-stop": startRedBlueStop
   };
   var UIController = class {
     root;
@@ -8479,6 +19535,8 @@
       detailGameId: null
     };
     guideMsgIdx = 0;
+    bossChallengeId = null;
+    encycStageFilter = "all";
     toastTimer = null;
     onStateChange;
     constructor(root, saveManager, parkScene, onStateChange) {
@@ -8514,6 +19572,7 @@
     }
     openScreen(screen) {
       this.cleanupMiniGame();
+      this.bossChallengeId = null;
       this.screen = screen;
       if (screen === "minigame-encyclopedia") {
         this.mgEncycState.detailGameId = null;
@@ -8578,8 +19637,32 @@
     }
     openGameSelect(gameId) {
       this.cleanupMiniGame();
+      this.bossChallengeId = null;
       this.selectedGameId = gameId;
       this.selectedLevel = 1;
+      this.practiceMode = false;
+      this.showAdultNote = false;
+      this.screen = "game-select";
+      this.syncFestivalAudio();
+      this.render();
+      this.onStateChange();
+    }
+    /** The designated challenge for a boss: a game from its land, Lv.3-5 by rotation. */
+    bossChallengeFor(boss) {
+      const bosses = getBossesByLand(boss.landId);
+      const idx = Math.max(0, bosses.findIndex((b) => b.id === boss.id));
+      const games = getGamesByLand(boss.landId);
+      const game = games[idx % games.length];
+      return { gameId: game.id, level: 3 + idx % 3 };
+    }
+    openBossSelect(bossId) {
+      const boss = getNavianById(bossId);
+      if (!boss) return;
+      this.cleanupMiniGame();
+      const ch = this.bossChallengeFor(boss);
+      this.bossChallengeId = bossId;
+      this.selectedGameId = ch.gameId;
+      this.selectedLevel = ch.level;
       this.practiceMode = false;
       this.showAdultNote = false;
       this.screen = "game-select";
@@ -8702,10 +19785,10 @@
           <h1 class="title-logo">ナビアンゲームパーク</h1>
           <p class="title-sub">6つのランドを自由にめぐって、ナビアンと遊ぼう！</p>
           <div class="title-cast">
-            <img src="assets/ui/navian_0.png" alt="モリモフ">
-            <img src="assets/ui/navichar_0.png" alt="ハル">
-            <img src="assets/ui/navichar_1.png" alt="ミオ">
-            <img src="assets/ui/navian_6.png" alt="フワリン">
+            <img src="${getNavianById("purun-little-magic-slime")?.uiIcon ?? ""}" alt="ぷるんスライム">
+            <img src="assets/ui/guide_riku.webp" alt="リク">
+            <img src="assets/ui/guide_nami.webp" alt="ナミ">
+            <img src="${getNavianById("happa-squirrel-leafy")?.uiIcon ?? ""}" alt="はっぱリス">
           </div>
           <button type="button" class="btn btn-emerald btn-lg" id="btn-enter-park" data-start="true" aria-label="パークへ入る Start">
             🎡 パークへ入る！
@@ -8908,7 +19991,8 @@
     renderLandDetail(save) {
       const land = getLand(this.selectedLand ?? "plaza");
       const games = getGamesByLand(land.id);
-      const localNavians = getNaviansByLand(land.id);
+      const localNavians = getNaviansByLand(land.id).filter((n) => n.stage !== "boss");
+      const landBosses = getBossesByLand(land.id);
       const landBuildings = BUILDINGS.filter((b) => b.landId === land.id);
       const matCount = land.materialId ? save.materials[land.materialId] ?? 0 : 0;
       const gamesHtml = games.length > 0 ? games.map((g) => {
@@ -8960,6 +20044,19 @@
           </div>
         `;
       }).join("");
+      const bossesHtml = landBosses.map((n) => {
+        const disc = save.navians[n.id]?.discovered;
+        return `
+          <div class="mini-navian-chip boss-chip">
+            <img src="${n.uiIcon}" alt="${disc ? n.name : "？？？"}" class="${disc ? "" : "silhouette"}">
+            <div>
+              <div>${disc ? `👑 ${n.name}` : "👑 ？？？"}</div>
+              <div style="font-size:11px;color:#7a5c44;">${disc ? `♥ ${save.navians[n.id].hearts} ｜ なかまになったよ！` : "ボスちょうせんで勝つと なかまに！"}</div>
+            </div>
+            <button type="button" class="btn ${disc ? "btn-sky" : "btn-coral"} btn-sm" data-boss-challenge="${n.id}">${disc ? "いっしょに遊ぶ" : "ちょうせんする！"}</button>
+          </div>
+        `;
+      }).join("");
       const bldStatus = landBuildings.map((b) => {
         const lv = save.buildings[b.id] ?? 0;
         return `${b.name}${lv > 0 ? ` (Lv.${lv})` : " (未建設)"}`;
@@ -8987,6 +20084,13 @@
               <div class="land-navians-row">${naviansHtml}</div>
               <div style="font-size:12px;color:#6b5542;margin-top:8px;">🏠 施設：${bldStatus}</div>
             </div>
+            ${landBosses.length > 0 ? `
+            <div class="land-navians-box land-boss-box">
+              <div style="font-size:13px;font-weight:800;color:#8a5a12;">👑 このランドのボス（なかま ${landBosses.filter((b) => save.navians[b.id]?.discovered).length} / ${landBosses.length}）</div>
+              <div style="font-size:12px;color:#6b5542;margin:2px 0 6px;">ボスの指定ゲームで勝負！スコア6割以上で勝ち。勝つとボスがなかまになるよ。負けてもペナルティなし♪</div>
+              <div class="land-navians-row">${bossesHtml}</div>
+            </div>` : ""}
+            </div>
           </div>
         </div>
       </div>
@@ -9007,6 +20111,13 @@
         audio.playPop();
         this.openScreen("build");
       });
+      this.root.querySelectorAll("[data-boss-challenge]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          audio.playPop();
+          const bid = btn.getAttribute("data-boss-challenge");
+          this.openBossSelect(bid);
+        });
+      });
       this.root.querySelectorAll("[data-open-game]").forEach((btn) => {
         btn.addEventListener("click", () => {
           audio.playPop();
@@ -9015,7 +20126,80 @@
         });
       });
     }
+    renderBossSelect(save) {
+      const boss = this.bossChallengeId ? getNavianById(this.bossChallengeId) : null;
+      const game = getGameById(this.selectedGameId ?? "");
+      if (!boss || !game) {
+        this.bossChallengeId = null;
+        this.openScreen("park");
+        return;
+      }
+      const land = getLand(boss.landId);
+      const disc = save.navians[boss.id]?.discovered;
+      const guide = getNavicharById(save.selectedNavicharId);
+      this.root.innerHTML = `
+      <div class="play-screen" data-land="${boss.landId}">
+        <div class="play-topbar">
+          <div class="play-title-wrap">
+            <span class="play-land-tag" style="background:${land.color};">${land.name}</span>
+            <span class="play-title">👑 ボスちょうせん</span>
+            <span class="pill play-meta-pill">${game.name} Lv.${this.selectedLevel}</span>
+          </div>
+          <div class="play-status">👑 ${boss.name}との勝負！</div>
+          <div class="play-header-actions">
+            <button type="button" class="btn btn-cream btn-sm" id="btn-bs-back">← ${land.name}</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-bs-park">🗺️ パークへもどる</button>
+          </div>
+        </div>
+        <div class="play-stage play-stage-select">
+          <div class="panel gs-full-card">
+            <div class="boss-intro">
+              <img src="${boss.uiIcon}" alt="${boss.name}" class="boss-intro-img">
+              <div class="boss-intro-text">
+                <div style="font-size:20px;font-weight:800;">👑 ${boss.name}（${boss.title}）</div>
+                <div style="font-size:13.5px;color:#5a4636;margin-top:4px;">${boss.description}</div>
+                <div style="font-size:13.5px;color:#5a4636;margin-top:6px;">${disc ? "もう なかまだよ！いっしょに遊ぶともっと仲良くなれるよ♪" : "勝負は「" + game.name + "」Lv." + this.selectedLevel + "！スコア6割以上で勝ち。勝つと " + boss.name + " が なかまになるよ。"}</div>
+                <div style="font-size:12.5px;color:#2a8551;font-weight:700;margin-top:4px;">負けてもペナルティなし。何度でも挑戦できるよ♪</div>
+              </div>
+            </div>
+            <div class="gs-guide-box">
+              <img src="${guide.uiIcon}" alt="${guide.name}" class="gs-guide-avatar">
+              <div class="gs-guide-text">
+                <div class="gs-guide-title">${guide.name}からのあそび方ガイド（${game.name}）</div>
+                <div>${game.howToPlay}</div>
+              </div>
+            </div>
+            <div class="gs-footer">
+              <div class="gs-reward-info">
+                <div>勝つと：👑 ボスがなかまに！＋ ボーナス ⭐40P</div>
+                <div class="gs-best-line">がんばれば大丈夫。ゆっくり落ち着いてね。</div>
+              </div>
+              <button type="button" class="btn btn-coral btn-lg gs-start-btn" id="btn-start-boss" data-start="true">👑 勝負スタート！</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+      this.root.querySelector("#btn-bs-back")?.addEventListener("click", () => {
+        audio.playPop();
+        this.bossChallengeId = null;
+        this.openLand(boss.landId);
+      });
+      this.root.querySelector("#btn-bs-park")?.addEventListener("click", () => {
+        audio.playPop();
+        this.openScreen("park");
+      });
+      this.root.querySelector("#btn-start-boss")?.addEventListener("click", () => {
+        audio.unlock();
+        audio.playPop();
+        this.startMiniGame(game.id, this.selectedLevel, false);
+      });
+    }
     renderGameSelect(save) {
+      if (this.bossChallengeId) {
+        this.renderBossSelect(save);
+        return;
+      }
       const game = getGameById(this.selectedGameId ?? "");
       if (!game) {
         this.openScreen("park");
@@ -9122,8 +20306,10 @@
       }
       const land = getLand(game.landId);
       const save = this.saveManager.getData();
-      const landNavians = getNaviansByLand(game.landId);
+      const landNavians = getEncounterNaviansByLand(game.landId);
       const companion = landNavians[0] ?? NAVIANS[0];
+      const bossId = this.bossChallengeId;
+      const bossDef = bossId ? getNavianById(bossId) : null;
       this.root.innerHTML = `
       <div class="play-screen" data-land="${game.landId}">
         <div class="play-topbar">
@@ -9133,6 +20319,7 @@
             <span class="pill play-meta-pill">
               ${this.practiceMode ? "🌱 れんしゅう" : `Lv.${this.selectedLevel}`}
             </span>
+            ${bossDef ? `<span class="pill play-meta-pill" style="background:#ffe1ec;">👑 ボスちょうせん：${bossDef.name}</span>` : ""}
           </div>
           <div class="play-status" id="mg-status">じゅんび中…</div>
           <div class="play-header-actions">
@@ -9264,7 +20451,7 @@
             this.lastMaxCombo = audio.getMaxCombo();
             this.cleanupMiniGame();
             audio.playFanfare();
-            this.lastResult = this.saveManager.recordGameResult(
+            this.lastResult = bossId ? this.saveManager.recordBossResult(bossId, game.id, this.selectedLevel, score, maxScore) : this.saveManager.recordGameResult(
               game.id,
               this.selectedLevel,
               this.practiceMode,
@@ -9322,6 +20509,7 @@
       const guide = getNavicharById(save.selectedNavicharId);
       const encMsg = guide.encouragements[Math.floor(Math.random() * guide.encouragements.length)];
       const navian = res.encounteredNavianId ? getNavianById(res.encounteredNavianId) : null;
+      const isBossResult = Boolean(res.bossId);
       const starCount = res.accuracy >= 0.85 ? 3 : res.accuracy >= 0.55 ? 2 : 1;
       const starsHtml = Array.from(
         { length: starCount },
@@ -9335,7 +20523,7 @@
             <span class="play-title">🎮 ${game.name}</span>
             <span class="pill play-meta-pill">${res.practice ? "🌱 れんしゅう" : `Lv.${res.level}`}</span>
           </div>
-          <div class="play-status">🎊 クリアおめでとう！ 🎉</div>
+          <div class="play-status">${isBossResult ? res.bossCleared ? "👑 ボスちょうせん 勝ち！ 🎉" : "👑 ボスちょうせん あと少し！" : "🎊 クリアおめでとう！ 🎉"}</div>
           <div class="play-header-actions">
             <button type="button" class="btn btn-gold btn-sm" id="btn-res-top-park">🗺️ パークへもどる</button>
           </div>
@@ -9369,10 +20557,10 @@
                     </div>
                     <div>
                       <div style="font-size:12px;font-weight:800;color:#2a8551;">
-                        ${res.isNewNavian ? "✨ あたらしいナビアンに出会ったよ！（図鑑に登録！）" : "🐾 ナビアンがいっしょにお祝いしてるよ！（タップでよろこぶ♪）"}
+                        ${isBossResult ? res.bossCleared ? res.isNewNavian ? "👑 ボスが なかまになったよ！（図鑑に登録！）" : "👑 ボスと また遊んだよ！もっと仲良くなったね♪" : "👑 あと少し！また挑戦してね（ペナルティなしだよ）" : res.isNewNavian ? "✨ あたらしいナビアンに出会ったよ！（図鑑に登録！）" : "🐾 ナビアンがいっしょにお祝いしてるよ！（タップでよろこぶ♪）"}
                       </div>
                       <div style="font-size:18px;font-weight:800;">${navian.emoji} ${navian.name}（${navian.title}）</div>
-                      <div style="font-size:13px;color:#2a7549;font-weight:700;margin-top:2px;">「やったー！いっしょに遊べて とっても楽しかったよ！♪」</div>
+                      <div style="font-size:13px;color:#2a7549;font-weight:700;margin-top:2px;">${isBossResult && !res.bossCleared ? "「つぎは勝てる気がする！また勝負しよう！♪」" : "「やったー！いっしょに遊べて とっても楽しかったよ！♪」"}</div>
                       <div style="font-size:12.5px;color:#5a4636;margin-top:2px;">${navian.description}</div>
                     </div>
                   </div>
@@ -9388,8 +20576,8 @@
             </div>
 
             <div class="result-actions-row">
-              <button type="button" class="btn btn-emerald" id="btn-res-retry">🔁 もういちど</button>
-              <button type="button" class="btn btn-sky" id="btn-res-diff">🎚️ 難易度をかえる</button>
+              <button type="button" class="btn btn-emerald" id="btn-res-retry">${isBossResult ? "🔁 もういちど勝負" : "🔁 もういちど"}</button>
+              <button type="button" class="btn btn-sky" id="btn-res-diff">${isBossResult ? "🏝️ ランドへもどる" : "🎚️ 難易度をかえる"}</button>
               <button type="button" class="btn btn-gold" id="btn-res-park">🗺️ パークへもどる</button>
             </div>
           </div>
@@ -9453,11 +20641,22 @@
       }
       this.root.querySelector("#btn-res-retry")?.addEventListener("click", () => {
         audio.playPop();
-        this.startMiniGame(res.gameId, res.level, res.practice);
+        if (res.bossId) {
+          this.openBossSelect(res.bossId);
+        } else {
+          this.startMiniGame(res.gameId, res.level, res.practice);
+        }
       });
       this.root.querySelector("#btn-res-diff")?.addEventListener("click", () => {
         audio.playPop();
-        this.openGameSelect(res.gameId);
+        if (res.bossId) {
+          const b = getNavianById(res.bossId);
+          this.bossChallengeId = null;
+          if (b) this.openLand(b.landId);
+          else this.openScreen("park");
+        } else {
+          this.openGameSelect(res.gameId);
+        }
       });
       this.root.querySelector("#btn-res-park")?.addEventListener("click", () => {
         audio.playPop();
@@ -9533,33 +20732,49 @@
     renderEncyclopediaModal(save) {
       let bodyHtml = "";
       if (this.encyclopediaTab === "navians") {
+        const stageLabel = {
+          base: "ふつう",
+          evolved: "しんか",
+          lastevo: "さいしゅうしんか",
+          boss: "👑ボス"
+        };
+        const filterChips = [
+          { key: "all", label: "すべて" },
+          { key: "base", label: "ふつう" },
+          { key: "evolved", label: "しんか" },
+          { key: "lastevo", label: "さいしゅうしんか" },
+          { key: "boss", label: "👑ボス" }
+        ];
+        const shown = NAVIANS.filter((n) => this.encycStageFilter === "all" || n.stage === this.encycStageFilter);
         bodyHtml = `
-        <div style="font-size:13px;color:#7a5c44;margin-bottom:10px;">
-          発見したナビアン：<strong>${this.saveManager.getDiscoveredCount()} / ${NAVIANS.length}</strong>（パークにいるナビアンをタップすると仲良くなれるよ！特徴データも確認できるよ♪）
+        <div style="font-size:13px;color:#7a5c44;margin-bottom:8px;">
+          発見したナビアン：<strong>${this.saveManager.getDiscoveredCount()} / ${NAVIANS.length}</strong>（ゲームで出会ったり、パークでタップしたりすると仲良くなれるよ！ボスはランドの「ボスちょうせん」で なかまになるよ♪）
+        </div>
+        <div class="tabs-bar" style="margin-bottom:10px;">
+          ${filterChips.map((c) => `<button type="button" class="tab-btn${this.encycStageFilter === c.key ? " active" : ""}" data-stage-filter="${c.key}">${c.label}</button>`).join("")}
         </div>
         <div class="card-grid">
-          ${NAVIANS.map((n) => {
+          ${shown.map((n) => {
           const st = save.navians[n.id];
           const disc = st?.discovered;
           const land = getLand(n.landId);
-          const badges = formatTraitBadges(n.traits);
+          const baseName = n.chainId !== n.id ? getNavianById(n.chainId)?.name : void 0;
+          const chainLine = n.stage === "evolved" && baseName ? `${baseName}の しんかした すがた` : n.stage === "lastevo" && baseName ? `${baseName}の さいしゅうしんか` : n.stage === "boss" ? "ボスちょうせんで なかまになるよ" : "パークのなかま";
           return `
               <div class="item-card">
                 <div class="item-card-top">
-                  ${renderNavianSvg(n.traits, { size: 64, silhouette: !disc, anim: disc ? "idle" : "none" })}
+                  <img src="${n.uiIcon}" alt="${disc ? n.name : "？？？"}" loading="lazy" class="encyc-navian-img${disc ? "" : " silhouette"}">
                   <div>
-                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name}</div>
+                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name} ｜ ${stageLabel[n.stage]}</div>
                     <div style="font-size:16px;font-weight:800;">${disc ? `${n.emoji} ${n.name}` : "？？？"}</div>
-                    <div style="font-size:12px;color:#b8660b;">${disc ? `♥ なかよし ${st.hearts} ｜ とくい：${n.traits.specialty}` : "このランドで遊んで探そう！"}</div>
+                    <div style="font-size:12px;color:#b8660b;">${disc ? `♥ なかよし ${st.hearts} ｜ ${chainLine}` : chainLine}</div>
                   </div>
                 </div>
                 <div style="font-size:12.5px;color:#5c4736;line-height:1.4;">
                   ${disc ? n.description : "まだ出会っていないふしぎなナビアンだよ。"}
                 </div>
                 ${disc ? `
-                      <div class="encyc-traits-row">
-                        ${badges.map((b) => `<span class="encyc-trait-tag">${b}</span>`).join("")}
-                      </div>
+                      <div style="font-size:12px;color:#7a5c44;">📍 お気に入り：${n.favoriteSpot}</div>
                       <button type="button" class="btn btn-cream btn-sm" data-cry="${n.traits.soundType}" style="margin-top:6px;">
                         🔊 なきごえ：${SOUND_TYPE_LABELS[n.traits.soundType]}
                       </button>
@@ -9639,6 +20854,13 @@
       this.root.querySelector("#btn-encyc-to-mg")?.addEventListener("click", () => {
         audio.playPop();
         this.openScreen("minigame-encyclopedia");
+      });
+      this.root.querySelectorAll("[data-stage-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          audio.playPop();
+          this.encycStageFilter = btn.getAttribute("data-stage-filter");
+          this.render();
+        });
       });
       this.root.querySelectorAll("[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {

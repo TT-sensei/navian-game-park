@@ -57,18 +57,11 @@ const FOUNTAIN_X = 1024;
 const FOUNTAIN_Y = 488;
 
 const FESTIVAL_NAVIAN_LINES: Record<string, string[]> = {
-  morimofu: ['ビヨーン♪ ランタンあったかいね！', 'みんなといっしょで ぽかぽか〜！'],
-  kinopiko: ['ポコポコ♪ ほしのおまつりだー！', 'キラキラで かくれんぼわすれちゃう！'],
-  runebee: ['ホー♪ おなかの宝石も光ってるよ✨', 'すてきな星あかりの夜だね！'],
-  sunatchi: ['ピピッ♪ 花火みたいにキラキラ〜！', 'わーい！みんなと輪になって踊ろう！'],
-  hagurun: ['ポコポコ♪ すごい音楽がひらめいた！', '噴水がピカピカで わくわくするね！'],
-  pikarin: ['チリン♪ ほしぞらと おそろいだよ✨', 'きらきら噴水 だいすき〜！'],
-  fuwarin: ['ピピッ♪ ふわっと星までとべそう！', 'ランタンといっしょに ぴょんぴょん♪'],
-  kazemaru: ['トントン♪ たいこみたいに元気いっぱい！', 'おまつりだー！みんなでかけっこしよう！'],
-  pieron: ['トントン♪ 今夜はとくべつなショーだよ！', 'みんなが笑顔で いちばんうれしい！'],
-  tamakoro: ['ビヨーン♪ ぽよんと星までジャンプ！', 'キラキラ花火 もういっかい見たいな！'],
-  sherina: ['ポワワン♪ すてきなメロディだね〜！', '噴水のお水が 宝石みたいに光ってるよ！'],
-  merodin: ['ポロロン♪ 星あかりのハープを奏でよう✨', '今夜の音楽 とってもロマンチックだね♪'],
+  'purun-little-magic-slime': ['ポワワン♪ ランタンあったかいね！', 'みんなといっしょで ぽかぽか〜！'],
+  'happa-squirrel-leafy': ['ピピッ♪ ほしのおまつりだー！', 'キラキラで うれしくなっちゃう！'],
+  'kinoko-apple-mushroom': ['ポコポコ♪ ほしのおまつりだー！', 'キラキラで かくれんぼわすれちゃう！'],
+  'yukimaru-snow-puff': ['ポワワン♪ ゆきみたいにキラキラ〜！', 'わーい！みんなと輪になって踊ろう！'],
+  'hinoko-ember-newt': ['ピピッ♪ 花火みたいにキラキラ〜！', 'ほのおも ゆらゆら踊ってるよ！'],
 };
 
 const DAY_NAVIAN_LINES: string[] = [
@@ -81,6 +74,7 @@ export class ParkScene extends Phaser.Scene {
   private cb!: ParkSceneCallbacks;
   private buildingVisuals = new Map<string, BuildingVisual>();
   private navians: WanderingNavian[] = [];
+  private navianTextureLoading = new Set<string>();
   private timeOverlay!: Phaser.GameObjects.Rectangle;
   private fireflies: Array<{
     img: Phaser.GameObjects.Image;
@@ -134,10 +128,6 @@ export class ParkScene extends Phaser.Scene {
 
   public preload(): void {
     this.load.image('park-map', 'assets/backgrounds/park_map.png');
-    this.load.spritesheet('navians', 'assets/sprites/navians_sheet_4x4.png', {
-      frameWidth: 512,
-      frameHeight: 512,
-    });
     this.load.spritesheet('buildings', 'assets/sprites/buildings_sheet_4x4.png', {
       frameWidth: 512,
       frameHeight: 512,
@@ -690,60 +680,117 @@ export class ParkScene extends Phaser.Scene {
   }
 
   private syncNavians(save: SaveData): void {
-    const existingIds = new Set(this.navians.map((n) => n.id));
-    // Show all discovered Navians + 5 friendly resident Navians so the park & festival feel lively right away
-    const activeIds = new Set<string>(['morimofu', 'pikarin', 'fuwarin', 'sherina', 'pieron']);
-    for (const n of NAVIANS) {
-      if (save.navians[n.id]?.discovered) activeIds.add(n.id);
+    // Show 5 friendly resident Navians + discovered friends (capped so the park stays calm)
+    const RESIDENTS = [
+      'purun-little-magic-slime',
+      'happa-squirrel-leafy',
+      'kinoko-apple-mushroom',
+      'yukimaru-snow-puff',
+      'hinoko-ember-newt',
+    ];
+    const activeIds = new Set<string>(RESIDENTS);
+    const discovered = NAVIANS.filter((n) => save.navians[n.id]?.discovered && !activeIds.has(n.id));
+    discovered.sort((a, b) => (save.navians[b.id]?.hearts ?? 0) - (save.navians[a.id]?.hearts ?? 0));
+    for (const n of discovered) {
+      if (activeIds.size >= 16) break;
+      activeIds.add(n.id);
     }
 
     for (const def of NAVIANS) {
-      if (!activeIds.has(def.id) || existingIds.has(def.id)) continue;
-      const land = LANDS.find((l) => l.id === def.landId) ?? LANDS[0];
-      const nearPlaza = def.id === 'morimofu' || def.id === 'pikarin';
-      const homeX = nearPlaza ? 945 + (Math.random() - 0.5) * 180 : land.mapX + (Math.random() - 0.5) * 140;
-      const homeY = nearPlaza ? 520 + (Math.random() - 0.5) * 80 : land.mapY + (Math.random() - 0.5) * 80;
-
-      const glow = this.add
-        .image(homeX, homeY - 12, 'soft-glow')
-        .setScale(0.75)
-        .setTint(0xfff0a8)
-        .setBlendMode(Phaser.BlendModes.ADD)
-        .setDepth(7.5)
-        .setAlpha(0);
-
-      const baseScale = 0.185;
-      const sprite = this.add
-        .sprite(homeX, homeY, 'navians', def.sheetFrame)
-        .setOrigin(0.5, 0.85)
-        .setScale(baseScale)
-        .setDepth(9)
-        .setInteractive({ useHandCursor: true });
-
-      const wn: WanderingNavian = {
-        id: def.id,
-        sprite,
-        glow,
-        homeX,
-        homeY,
-        targetX: homeX,
-        targetY: homeY,
-        waitTimer: 0.5 + Math.random() * 2.5,
-        bobPhase: Math.random() * Math.PI * 2,
-        baseScale,
-        gatherIndex: this.navians.length,
-        celebratingUntil: 0,
-      };
-
-      sprite.on('pointerup', (ptr: Phaser.Input.Pointer) => {
-        if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
-        this.triggerNavianReaction(wn);
-      });
-
-      this.navians.push(wn);
+      if (!activeIds.has(def.id)) continue;
+      if (this.navians.some((n) => n.id === def.id)) continue;
+      this.ensureNavianTexture(def, () => this.spawnNavianSprite(def));
     }
 
     // Keep gatherIndex contiguous
+    this.navians.forEach((n, idx) => {
+      n.gatherIndex = idx;
+    });
+  }
+
+  private ensureNavianTexture(def: NavianDef, onReady: () => void): void {
+    const key = `navian-img-${def.id}`;
+    if (this.textures.exists(key)) {
+      onReady();
+      return;
+    }
+    if (this.navianTextureLoading.has(key)) {
+      const timer = this.time.addEvent({
+        delay: 150,
+        loop: true,
+        callback: () => {
+          if (!this.isCreated || this.textures.exists(key)) {
+            timer.remove();
+            if (this.isCreated && this.textures.exists(key)) onReady();
+          }
+        },
+      });
+      return;
+    }
+    this.navianTextureLoading.add(key);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (!this.isCreated) return;
+      if (!this.textures.exists(key)) {
+        this.textures.addImage(key, img);
+      }
+      onReady();
+    };
+    img.onerror = () => {
+      this.navianTextureLoading.delete(key);
+    };
+    img.src = def.uiIcon;
+  }
+
+  private spawnNavianSprite(def: NavianDef): void {
+    if (!this.isCreated) return;
+    if (this.navians.some((n) => n.id === def.id)) return;
+    const key = `navian-img-${def.id}`;
+    if (!this.textures.exists(key)) return;
+    const land = LANDS.find((l) => l.id === def.landId) ?? LANDS[0];
+    const nearPlaza = def.id === 'purun-little-magic-slime' || def.id === 'happa-squirrel-leafy';
+    const homeX = nearPlaza ? 945 + (Math.random() - 0.5) * 180 : land.mapX + (Math.random() - 0.5) * 140;
+    const homeY = nearPlaza ? 520 + (Math.random() - 0.5) * 80 : land.mapY + (Math.random() - 0.5) * 80;
+
+    const glow = this.add
+      .image(homeX, homeY - 12, 'soft-glow')
+      .setScale(0.75)
+      .setTint(0xfff0a8)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(7.5)
+      .setAlpha(0);
+
+    const srcHeight = this.textures.get(key).getSourceImage().height || 512;
+    const baseScale = 100 / srcHeight;
+    const sprite = this.add
+      .image(homeX, homeY, key)
+      .setOrigin(0.5, 0.85)
+      .setScale(baseScale)
+      .setDepth(9)
+      .setInteractive({ useHandCursor: true });
+
+    const wn: WanderingNavian = {
+      id: def.id,
+      sprite: sprite as unknown as Phaser.GameObjects.Sprite,
+      glow,
+      homeX,
+      homeY,
+      targetX: homeX,
+      targetY: homeY,
+      waitTimer: 0.5 + Math.random() * 2.5,
+      bobPhase: Math.random() * Math.PI * 2,
+      baseScale,
+      gatherIndex: this.navians.length,
+      celebratingUntil: 0,
+    };
+
+    sprite.on('pointerup', (ptr: Phaser.Input.Pointer) => {
+      if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+      this.triggerNavianReaction(wn);
+    });
+
+    this.navians.push(wn);
     this.navians.forEach((n, idx) => {
       n.gatherIndex = idx;
     });

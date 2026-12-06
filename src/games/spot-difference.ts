@@ -8,8 +8,10 @@ interface CellItem {
   kind: 'shape' | 'navian';
   shape: ShapeKind;
   color: string;
+  navianId: string;
   navianEmoji: string;
   navianName: string;
+  navianIcon: string;
   rot: number;
 }
 
@@ -58,8 +60,8 @@ export function startSpotDifference(
 
   function renderCellContent(it: CellItem, svgSize: number): string {
     if (it.kind === 'navian') {
-      const emojiSize = cfg.cols >= 4 ? 30 : 36;
-      return `<div style="transform:rotate(${it.rot}deg);font-size:${emojiSize}px;line-height:1;" title="${it.navianName}">${it.navianEmoji}</div>`;
+      const imgSize = cfg.cols >= 4 ? 40 : 46;
+      return `<img src="${it.navianIcon}" alt="${it.navianName}" title="${it.navianName}" style="width:${imgSize}px;height:${imgSize}px;object-fit:contain;transform:rotate(${it.rot}deg);">`;
     }
     return `<div style="transform:rotate(${it.rot}deg);display:flex;">${renderShapeSvg(it.shape, it.color, svgSize)}</div>`;
   }
@@ -77,8 +79,10 @@ export function startSpotDifference(
         kind: navianSlots.has(i) ? 'navian' : 'shape',
         shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        navianId: n.id,
         navianEmoji: n.emoji,
         navianName: n.name,
+        navianIcon: n.uiIcon,
         rot: 0,
       });
     }
@@ -105,10 +109,12 @@ export function startSpotDifference(
         if (cfg.subtleRot && Math.random() < 0.45) {
           it.rot = 180;
         } else {
-          const other = pickOther(NAVIANS.map((n) => n.emoji), it.navianEmoji);
-          const foundDef = NAVIANS.find((n) => n.emoji === other);
-          it.navianEmoji = other;
-          it.navianName = foundDef?.name ?? it.navianName;
+          const others = NAVIANS.filter((n) => n.id !== it.navianId);
+          const foundDef = others[Math.floor(Math.random() * others.length)];
+          it.navianId = foundDef.id;
+          it.navianEmoji = foundDef.emoji;
+          it.navianName = foundDef.name;
+          it.navianIcon = foundDef.uiIcon;
         }
         return;
       }
@@ -139,7 +145,7 @@ export function startSpotDifference(
       <div class="mg-prompt-banner">
         <span>左と右を見くらべて、ちがう場所を ${cfg.diffs} つタップしよう！</span>
       </div>
-      ${renderNavianCheerChip(guideNavian, 'ナビアンの絵文字や色・向きがちがうところをさがしてね！', 'sd-navian')}
+      ${renderNavianCheerChip(guideNavian, 'ナビアンの絵や色・向きがちがうところをさがしてね！', 'sd-navian')}
       <div class="sd-pair-wrap" style="--cols:${cfg.cols};--rows:${cfg.rows};">
         <div class="sd-panel">
           <div class="sd-label">🌲 おてほん</div>

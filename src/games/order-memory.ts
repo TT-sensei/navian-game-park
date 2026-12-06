@@ -57,7 +57,7 @@ export function startOrderMemory(
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'rune-tile';
-    btn.innerHTML = `<span style="font-size:34px;line-height:1.1;">${n.emoji}</span><span class="tile-navian-name">${n.name}</span>`;
+    btn.innerHTML = `<img class="tile-navian-img" src="${n.uiIcon}" alt="${n.name}"><span class="tile-navian-name">${n.name}</span>`;
     btn.addEventListener('click', () => handleTap(i));
     gridEl.appendChild(btn);
     tiles.push(btn);

@@ -7,6 +7,7 @@ interface PairCardDef {
   id: string;
   emoji: string;
   name: string;
+  uiIcon: string;
   tint: string;
 }
 
@@ -44,6 +45,7 @@ export function startRunePairs(
   const toCard = (n: NavianDef, tint: string): PairCardDef => ({
     id: n.id,
     emoji: n.emoji,
+    uiIcon: n.uiIcon,
     name: n.name,
     tint,
   });
@@ -98,7 +100,7 @@ export function startRunePairs(
     btn.classList.toggle('ok', isOk);
     btn.style.background = isOk ? '' : card.tint;
     const emojiSize = cfg.pairs >= 8 ? 32 : 38;
-    btn.innerHTML = `<span style="font-size:${emojiSize}px;line-height:1.1;">${card.emoji}</span><span class="tile-navian-name">${card.name}</span>`;
+    btn.innerHTML = `<img class="tile-navian-img" src="${card.uiIcon}" alt="${card.name}"><span class="tile-navian-name">${card.name}</span>`;
   }
 
   deck.forEach((card, idx) => {

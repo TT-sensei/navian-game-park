@@ -4,7 +4,7 @@ import { BUILDINGS } from '../data/buildings';
 import { getNavicharById, NAVICHARS } from '../data/characters';
 import { GAMES, getGameById, getGamesByLand } from '../data/games';
 import { getLand, LANDS } from '../data/lands';
-import { formatTraitBadges, getNavianById, getNaviansByLand, NAVIANS, SOUND_TYPE_LABELS } from '../data/monsters';
+import { getBossesByLand, getEncounterNaviansByLand, getNavianById, getNaviansByLand, NAVIANS, SOUND_TYPE_LABELS } from '../data/monsters';
 import { startHikariNavian } from '../games/hikari-navian';
 import { startKakureNavian } from '../games/kakure-navian';
 import { attachStageJuice, MiniGameFactory, MiniGameInstance, spawnTapSparkle } from '../games/minigame-runner';
@@ -24,12 +24,27 @@ import { startNavianRuleChange } from '../games/navian-rule-change';
 import { startNavianShuffleCarnival } from '../games/navian-shuffle-carnival';
 import { startNavianStop } from '../games/navian-stop';
 import { renderNavianSvg } from '../games/navian-svg';
+import { startCircusRuleTarget } from '../games/circus-rule-target';
+import { startColorShapeSwitch } from '../games/color-shape-switch';
+import { startHideAndSeek } from '../games/hide-and-seek';
+import { startIslandMirror } from '../games/island-mirror';
+import { startNextPattern } from '../games/next-pattern';
+import { startOddOneOut } from '../games/odd-one-out';
+import { startOrderMemory } from '../games/order-memory';
+import { startPathRotate } from '../games/path-rotate';
+import { startRedBlueStop } from '../games/red-blue-stop';
 import { startRhythmPon } from '../games/rhythm-pon';
 import { startRhythmShells } from '../games/rhythm-shells';
+import { startRunePairs } from '../games/rune-pairs';
+import { startSortPuzzle } from '../games/sort-puzzle';
+import { startSpinSilhouette } from '../games/spin-silhouette';
+import { startSpotDifference } from '../games/spot-difference';
+import { startTreasureHunter } from '../games/treasure-hunter';
+import { startTreasureLocation } from '../games/treasure-location';
 import { startSoundHighLow } from '../games/sound-high-low';
 import { ParkScene } from '../scenes/ParkScene';
 import { SaveManager } from '../systems/save-manager';
-import { GameResult, LandId, ParkTime, ScreenId } from '../types';
+import { GameResult, LandId, NavianDef, NavianStage, ParkTime, ScreenId } from '../types';
 import { MiniGameEncyclopediaState, renderMiniGameEncyclopediaModal } from './minigame-encyclopedia';
 
 const GAME_FACTORIES: Record<string, MiniGameFactory> = {
@@ -53,6 +68,21 @@ const GAME_FACTORIES: Record<string, MiniGameFactory> = {
   'rhythm-shells': startRhythmShells,
   'rhythm-pon': startRhythmPon,
   'sound-high-low': startSoundHighLow,
+  'hide-and-seek': startHideAndSeek,
+  'spot-difference': startSpotDifference,
+  'treasure-hunter': startTreasureHunter,
+  'order-memory': startOrderMemory,
+  'rune-pairs': startRunePairs,
+  'treasure-location': startTreasureLocation,
+  'next-pattern': startNextPattern,
+  'odd-one-out': startOddOneOut,
+  'sort-puzzle': startSortPuzzle,
+  'island-mirror': startIslandMirror,
+  'path-rotate': startPathRotate,
+  'spin-silhouette': startSpinSilhouette,
+  'circus-rule-target': startCircusRuleTarget,
+  'color-shape-switch': startColorShapeSwitch,
+  'red-blue-stop': startRedBlueStop,
 };
 
 export class UIController {
@@ -77,6 +107,8 @@ export class UIController {
     detailGameId: null,
   };
   private guideMsgIdx = 0;
+  private bossChallengeId: string | null = null;
+  private encycStageFilter: 'all' | NavianStage = 'all';
   private toastTimer: number | null = null;
   private onStateChange: () => void;
 
@@ -123,6 +155,7 @@ export class UIController {
 
   public openScreen(screen: ScreenId): void {
     this.cleanupMiniGame();
+    this.bossChallengeId = null;
     this.screen = screen;
     if (screen === 'minigame-encyclopedia') {
       this.mgEncycState.detailGameId = null;
@@ -194,8 +227,34 @@ export class UIController {
 
   public openGameSelect(gameId: string): void {
     this.cleanupMiniGame();
+    this.bossChallengeId = null;
     this.selectedGameId = gameId;
     this.selectedLevel = 1;
+    this.practiceMode = false;
+    this.showAdultNote = false;
+    this.screen = 'game-select';
+    this.syncFestivalAudio();
+    this.render();
+    this.onStateChange();
+  }
+
+  /** The designated challenge for a boss: a game from its land, Lv.3-5 by rotation. */
+  private bossChallengeFor(boss: NavianDef): { gameId: string; level: number } {
+    const bosses = getBossesByLand(boss.landId);
+    const idx = Math.max(0, bosses.findIndex((b) => b.id === boss.id));
+    const games = getGamesByLand(boss.landId);
+    const game = games[idx % games.length];
+    return { gameId: game.id, level: 3 + (idx % 3) };
+  }
+
+  public openBossSelect(bossId: string): void {
+    const boss = getNavianById(bossId);
+    if (!boss) return;
+    this.cleanupMiniGame();
+    const ch = this.bossChallengeFor(boss);
+    this.bossChallengeId = bossId;
+    this.selectedGameId = ch.gameId;
+    this.selectedLevel = ch.level;
     this.practiceMode = false;
     this.showAdultNote = false;
     this.screen = 'game-select';
@@ -330,10 +389,10 @@ export class UIController {
           <h1 class="title-logo">ナビアンゲームパーク</h1>
           <p class="title-sub">6つのランドを自由にめぐって、ナビアンと遊ぼう！</p>
           <div class="title-cast">
-            <img src="assets/ui/navian_0.png" alt="モリモフ">
-            <img src="assets/ui/navichar_0.png" alt="ハル">
-            <img src="assets/ui/navichar_1.png" alt="ミオ">
-            <img src="assets/ui/navian_6.png" alt="フワリン">
+            <img src="${getNavianById('purun-little-magic-slime')?.uiIcon ?? ''}" alt="ぷるんスライム">
+            <img src="assets/ui/guide_riku.webp" alt="リク">
+            <img src="assets/ui/guide_nami.webp" alt="ナミ">
+            <img src="${getNavianById('happa-squirrel-leafy')?.uiIcon ?? ''}" alt="はっぱリス">
           </div>
           <button type="button" class="btn btn-emerald btn-lg" id="btn-enter-park" data-start="true" aria-label="パークへ入る Start">
             🎡 パークへ入る！
@@ -576,7 +635,8 @@ export class UIController {
   private renderLandDetail(save: ReturnType<SaveManager['getData']>): void {
     const land = getLand(this.selectedLand ?? 'plaza');
     const games = getGamesByLand(land.id);
-    const localNavians = getNaviansByLand(land.id);
+    const localNavians = getNaviansByLand(land.id).filter((n) => n.stage !== 'boss');
+    const landBosses = getBossesByLand(land.id);
     const landBuildings = BUILDINGS.filter((b) => b.landId === land.id);
     const matCount = land.materialId ? save.materials[land.materialId] ?? 0 : 0;
 
@@ -638,6 +698,22 @@ export class UIController {
       })
       .join('');
 
+    const bossesHtml = landBosses
+      .map((n) => {
+        const disc = save.navians[n.id]?.discovered;
+        return `
+          <div class="mini-navian-chip boss-chip">
+            <img src="${n.uiIcon}" alt="${disc ? n.name : '？？？'}" class="${disc ? '' : 'silhouette'}">
+            <div>
+              <div>${disc ? `👑 ${n.name}` : '👑 ？？？'}</div>
+              <div style="font-size:11px;color:#7a5c44;">${disc ? `♥ ${save.navians[n.id].hearts} ｜ なかまになったよ！` : 'ボスちょうせんで勝つと なかまに！'}</div>
+            </div>
+            <button type="button" class="btn ${disc ? 'btn-sky' : 'btn-coral'} btn-sm" data-boss-challenge="${n.id}">${disc ? 'いっしょに遊ぶ' : 'ちょうせんする！'}</button>
+          </div>
+        `;
+      })
+      .join('');
+
     const bldStatus = landBuildings
       .map((b) => {
         const lv = save.buildings[b.id] ?? 0;
@@ -668,6 +744,17 @@ export class UIController {
               <div class="land-navians-row">${naviansHtml}</div>
               <div style="font-size:12px;color:#6b5542;margin-top:8px;">🏠 施設：${bldStatus}</div>
             </div>
+            ${
+              landBosses.length > 0
+                ? `
+            <div class="land-navians-box land-boss-box">
+              <div style="font-size:13px;font-weight:800;color:#8a5a12;">👑 このランドのボス（なかま ${landBosses.filter((b) => save.navians[b.id]?.discovered).length} / ${landBosses.length}）</div>
+              <div style="font-size:12px;color:#6b5542;margin:2px 0 6px;">ボスの指定ゲームで勝負！スコア6割以上で勝ち。勝つとボスがなかまになるよ。負けてもペナルティなし♪</div>
+              <div class="land-navians-row">${bossesHtml}</div>
+            </div>`
+                : ''
+            }
+            </div>
           </div>
         </div>
       </div>
@@ -689,6 +776,13 @@ export class UIController {
       audio.playPop();
       this.openScreen('build');
     });
+    this.root.querySelectorAll('[data-boss-challenge]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audio.playPop();
+        const bid = btn.getAttribute('data-boss-challenge')!;
+        this.openBossSelect(bid);
+      });
+    });
     this.root.querySelectorAll('[data-open-game]').forEach((btn) => {
       btn.addEventListener('click', () => {
         audio.playPop();
@@ -698,7 +792,83 @@ export class UIController {
     });
   }
 
+  private renderBossSelect(save: ReturnType<SaveManager['getData']>): void {
+    const boss = this.bossChallengeId ? getNavianById(this.bossChallengeId) : null;
+    const game = getGameById(this.selectedGameId ?? '');
+    if (!boss || !game) {
+      this.bossChallengeId = null;
+      this.openScreen('park');
+      return;
+    }
+    const land = getLand(boss.landId);
+    const disc = save.navians[boss.id]?.discovered;
+    const guide = getNavicharById(save.selectedNavicharId);
+
+    this.root.innerHTML = `
+      <div class="play-screen" data-land="${boss.landId}">
+        <div class="play-topbar">
+          <div class="play-title-wrap">
+            <span class="play-land-tag" style="background:${land.color};">${land.name}</span>
+            <span class="play-title">👑 ボスちょうせん</span>
+            <span class="pill play-meta-pill">${game.name} Lv.${this.selectedLevel}</span>
+          </div>
+          <div class="play-status">👑 ${boss.name}との勝負！</div>
+          <div class="play-header-actions">
+            <button type="button" class="btn btn-cream btn-sm" id="btn-bs-back">← ${land.name}</button>
+            <button type="button" class="btn btn-gold btn-sm" id="btn-bs-park">🗺️ パークへもどる</button>
+          </div>
+        </div>
+        <div class="play-stage play-stage-select">
+          <div class="panel gs-full-card">
+            <div class="boss-intro">
+              <img src="${boss.uiIcon}" alt="${boss.name}" class="boss-intro-img">
+              <div class="boss-intro-text">
+                <div style="font-size:20px;font-weight:800;">👑 ${boss.name}（${boss.title}）</div>
+                <div style="font-size:13.5px;color:#5a4636;margin-top:4px;">${boss.description}</div>
+                <div style="font-size:13.5px;color:#5a4636;margin-top:6px;">${disc ? 'もう なかまだよ！いっしょに遊ぶともっと仲良くなれるよ♪' : '勝負は「' + game.name + '」Lv.' + this.selectedLevel + '！スコア6割以上で勝ち。勝つと ' + boss.name + ' が なかまになるよ。'}</div>
+                <div style="font-size:12.5px;color:#2a8551;font-weight:700;margin-top:4px;">負けてもペナルティなし。何度でも挑戦できるよ♪</div>
+              </div>
+            </div>
+            <div class="gs-guide-box">
+              <img src="${guide.uiIcon}" alt="${guide.name}" class="gs-guide-avatar">
+              <div class="gs-guide-text">
+                <div class="gs-guide-title">${guide.name}からのあそび方ガイド（${game.name}）</div>
+                <div>${game.howToPlay}</div>
+              </div>
+            </div>
+            <div class="gs-footer">
+              <div class="gs-reward-info">
+                <div>勝つと：👑 ボスがなかまに！＋ ボーナス ⭐40P</div>
+                <div class="gs-best-line">がんばれば大丈夫。ゆっくり落ち着いてね。</div>
+              </div>
+              <button type="button" class="btn btn-coral btn-lg gs-start-btn" id="btn-start-boss" data-start="true">👑 勝負スタート！</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    this.root.querySelector('#btn-bs-back')?.addEventListener('click', () => {
+      audio.playPop();
+      this.bossChallengeId = null;
+      this.openLand(boss.landId);
+    });
+    this.root.querySelector('#btn-bs-park')?.addEventListener('click', () => {
+      audio.playPop();
+      this.openScreen('park');
+    });
+    this.root.querySelector('#btn-start-boss')?.addEventListener('click', () => {
+      audio.unlock();
+      audio.playPop();
+      this.startMiniGame(game.id, this.selectedLevel, false);
+    });
+  }
+
   private renderGameSelect(save: ReturnType<SaveManager['getData']>): void {
+    if (this.bossChallengeId) {
+      this.renderBossSelect(save);
+      return;
+    }
     const game = getGameById(this.selectedGameId ?? '');
     if (!game) {
       this.openScreen('park');
@@ -816,8 +986,10 @@ export class UIController {
     }
     const land = getLand(game.landId);
     const save = this.saveManager.getData();
-    const landNavians = getNaviansByLand(game.landId);
+    const landNavians = getEncounterNaviansByLand(game.landId);
     const companion = landNavians[0] ?? NAVIANS[0];
+    const bossId = this.bossChallengeId;
+    const bossDef = bossId ? getNavianById(bossId) : null;
 
     this.root.innerHTML = `
       <div class="play-screen" data-land="${game.landId}">
@@ -828,6 +1000,7 @@ export class UIController {
             <span class="pill play-meta-pill">
               ${this.practiceMode ? '🌱 れんしゅう' : `Lv.${this.selectedLevel}`}
             </span>
+            ${bossDef ? `<span class="pill play-meta-pill" style="background:#ffe1ec;">👑 ボスちょうせん：${bossDef.name}</span>` : ''}
           </div>
           <div class="play-status" id="mg-status">じゅんび中…</div>
           <div class="play-header-actions">
@@ -980,13 +1153,15 @@ export class UIController {
           this.lastMaxCombo = audio.getMaxCombo();
           this.cleanupMiniGame();
           audio.playFanfare();
-          this.lastResult = this.saveManager.recordGameResult(
-            game.id,
-            this.selectedLevel,
-            this.practiceMode,
-            score,
-            maxScore
-          );
+          this.lastResult = bossId
+            ? this.saveManager.recordBossResult(bossId, game.id, this.selectedLevel, score, maxScore)
+            : this.saveManager.recordGameResult(
+                game.id,
+                this.selectedLevel,
+                this.practiceMode,
+                score,
+                maxScore
+              );
           this.screen = 'result';
           this.render();
           this.onStateChange();
@@ -1043,6 +1218,7 @@ export class UIController {
     const guide = getNavicharById(save.selectedNavicharId);
     const encMsg = guide.encouragements[Math.floor(Math.random() * guide.encouragements.length)];
     const navian = res.encounteredNavianId ? getNavianById(res.encounteredNavianId) : null;
+    const isBossResult = Boolean(res.bossId);
     const starCount = res.accuracy >= 0.85 ? 3 : res.accuracy >= 0.55 ? 2 : 1;
     const starsHtml = Array.from({ length: starCount }, (_, idx) =>
       `<span class="result-star" style="animation-delay:${(idx * 0.14).toFixed(2)}s;">⭐</span>`
@@ -1056,7 +1232,7 @@ export class UIController {
             <span class="play-title">🎮 ${game.name}</span>
             <span class="pill play-meta-pill">${res.practice ? '🌱 れんしゅう' : `Lv.${res.level}`}</span>
           </div>
-          <div class="play-status">🎊 クリアおめでとう！ 🎉</div>
+          <div class="play-status">${isBossResult ? (res.bossCleared ? '👑 ボスちょうせん 勝ち！ 🎉' : '👑 ボスちょうせん あと少し！') : '🎊 クリアおめでとう！ 🎉'}</div>
           <div class="play-header-actions">
             <button type="button" class="btn btn-gold btn-sm" id="btn-res-top-park">🗺️ パークへもどる</button>
           </div>
@@ -1092,10 +1268,10 @@ export class UIController {
                     </div>
                     <div>
                       <div style="font-size:12px;font-weight:800;color:#2a8551;">
-                        ${res.isNewNavian ? '✨ あたらしいナビアンに出会ったよ！（図鑑に登録！）' : '🐾 ナビアンがいっしょにお祝いしてるよ！（タップでよろこぶ♪）'}
+                        ${isBossResult ? (res.bossCleared ? (res.isNewNavian ? '👑 ボスが なかまになったよ！（図鑑に登録！）' : '👑 ボスと また遊んだよ！もっと仲良くなったね♪') : '👑 あと少し！また挑戦してね（ペナルティなしだよ）') : res.isNewNavian ? '✨ あたらしいナビアンに出会ったよ！（図鑑に登録！）' : '🐾 ナビアンがいっしょにお祝いしてるよ！（タップでよろこぶ♪）'}
                       </div>
                       <div style="font-size:18px;font-weight:800;">${navian.emoji} ${navian.name}（${navian.title}）</div>
-                      <div style="font-size:13px;color:#2a7549;font-weight:700;margin-top:2px;">「やったー！いっしょに遊べて とっても楽しかったよ！♪」</div>
+                      <div style="font-size:13px;color:#2a7549;font-weight:700;margin-top:2px;">${isBossResult && !res.bossCleared ? '「つぎは勝てる気がする！また勝負しよう！♪」' : '「やったー！いっしょに遊べて とっても楽しかったよ！♪」'}</div>
                       <div style="font-size:12.5px;color:#5a4636;margin-top:2px;">${navian.description}</div>
                     </div>
                   </div>
@@ -1117,8 +1293,8 @@ export class UIController {
             </div>
 
             <div class="result-actions-row">
-              <button type="button" class="btn btn-emerald" id="btn-res-retry">🔁 もういちど</button>
-              <button type="button" class="btn btn-sky" id="btn-res-diff">🎚️ 難易度をかえる</button>
+              <button type="button" class="btn btn-emerald" id="btn-res-retry">${isBossResult ? '🔁 もういちど勝負' : '🔁 もういちど'}</button>
+              <button type="button" class="btn btn-sky" id="btn-res-diff">${isBossResult ? '🏝️ ランドへもどる' : '🎚️ 難易度をかえる'}</button>
               <button type="button" class="btn btn-gold" id="btn-res-park">🗺️ パークへもどる</button>
             </div>
           </div>
@@ -1194,11 +1370,22 @@ export class UIController {
 
     this.root.querySelector('#btn-res-retry')?.addEventListener('click', () => {
       audio.playPop();
-      this.startMiniGame(res.gameId, res.level, res.practice);
+      if (res.bossId) {
+        this.openBossSelect(res.bossId);
+      } else {
+        this.startMiniGame(res.gameId, res.level, res.practice);
+      }
     });
     this.root.querySelector('#btn-res-diff')?.addEventListener('click', () => {
       audio.playPop();
-      this.openGameSelect(res.gameId);
+      if (res.bossId) {
+        const b = getNavianById(res.bossId);
+        this.bossChallengeId = null;
+        if (b) this.openLand(b.landId);
+        else this.openScreen('park');
+      } else {
+        this.openGameSelect(res.gameId);
+      }
     });
     this.root.querySelector('#btn-res-park')?.addEventListener('click', () => {
       audio.playPop();
@@ -1284,24 +1471,42 @@ export class UIController {
     let bodyHtml = '';
 
     if (this.encyclopediaTab === 'navians') {
+      const stageLabel: Record<NavianStage, string> = {
+        base: 'ふつう',
+        evolved: 'しんか',
+        lastevo: 'さいしゅうしんか',
+        boss: '👑ボス',
+      };
+      const filterChips: Array<{ key: 'all' | NavianStage; label: string }> = [
+        { key: 'all', label: 'すべて' },
+        { key: 'base', label: 'ふつう' },
+        { key: 'evolved', label: 'しんか' },
+        { key: 'lastevo', label: 'さいしゅうしんか' },
+        { key: 'boss', label: '👑ボス' },
+      ];
+      const shown = NAVIANS.filter((n) => this.encycStageFilter === 'all' || n.stage === this.encycStageFilter);
       bodyHtml = `
-        <div style="font-size:13px;color:#7a5c44;margin-bottom:10px;">
-          発見したナビアン：<strong>${this.saveManager.getDiscoveredCount()} / ${NAVIANS.length}</strong>（パークにいるナビアンをタップすると仲良くなれるよ！特徴データも確認できるよ♪）
+        <div style="font-size:13px;color:#7a5c44;margin-bottom:8px;">
+          発見したナビアン：<strong>${this.saveManager.getDiscoveredCount()} / ${NAVIANS.length}</strong>（ゲームで出会ったり、パークでタップしたりすると仲良くなれるよ！ボスはランドの「ボスちょうせん」で なかまになるよ♪）
+        </div>
+        <div class="tabs-bar" style="margin-bottom:10px;">
+          ${filterChips.map((c) => `<button type="button" class="tab-btn${this.encycStageFilter === c.key ? ' active' : ''}" data-stage-filter="${c.key}">${c.label}</button>`).join('')}
         </div>
         <div class="card-grid">
-          ${NAVIANS.map((n) => {
+          ${shown.map((n) => {
             const st = save.navians[n.id];
             const disc = st?.discovered;
             const land = getLand(n.landId);
-            const badges = formatTraitBadges(n.traits);
+            const baseName = n.chainId !== n.id ? getNavianById(n.chainId)?.name : undefined;
+            const chainLine = n.stage === 'evolved' && baseName ? `${baseName}の しんかした すがた` : n.stage === 'lastevo' && baseName ? `${baseName}の さいしゅうしんか` : n.stage === 'boss' ? 'ボスちょうせんで なかまになるよ' : 'パークのなかま';
             return `
               <div class="item-card">
                 <div class="item-card-top">
-                  ${renderNavianSvg(n.traits, { size: 64, silhouette: !disc, anim: disc ? 'idle' : 'none' })}
+                  <img src="${n.uiIcon}" alt="${disc ? n.name : '？？？'}" loading="lazy" class="encyc-navian-img${disc ? '' : ' silhouette'}">
                   <div>
-                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name}</div>
+                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name} ｜ ${stageLabel[n.stage]}</div>
                     <div style="font-size:16px;font-weight:800;">${disc ? `${n.emoji} ${n.name}` : '？？？'}</div>
-                    <div style="font-size:12px;color:#b8660b;">${disc ? `♥ なかよし ${st.hearts} ｜ とくい：${n.traits.specialty}` : 'このランドで遊んで探そう！'}</div>
+                    <div style="font-size:12px;color:#b8660b;">${disc ? `♥ なかよし ${st.hearts} ｜ ${chainLine}` : chainLine}</div>
                   </div>
                 </div>
                 <div style="font-size:12.5px;color:#5c4736;line-height:1.4;">
@@ -1310,9 +1515,7 @@ export class UIController {
                 ${
                   disc
                     ? `
-                      <div class="encyc-traits-row">
-                        ${badges.map((b) => `<span class="encyc-trait-tag">${b}</span>`).join('')}
-                      </div>
+                      <div style="font-size:12px;color:#7a5c44;">📍 お気に入り：${n.favoriteSpot}</div>
                       <button type="button" class="btn btn-cream btn-sm" data-cry="${n.traits.soundType}" style="margin-top:6px;">
                         🔊 なきごえ：${SOUND_TYPE_LABELS[n.traits.soundType]}
                       </button>
@@ -1397,6 +1600,14 @@ export class UIController {
     this.root.querySelector('#btn-encyc-to-mg')?.addEventListener('click', () => {
       audio.playPop();
       this.openScreen('minigame-encyclopedia');
+    });
+
+    this.root.querySelectorAll('[data-stage-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audio.playPop();
+        this.encycStageFilter = btn.getAttribute('data-stage-filter') as 'all' | NavianStage;
+        this.render();
+      });
     });
 
     this.root.querySelectorAll('[data-tab]').forEach((btn) => {
