@@ -32,11 +32,17 @@ export function renderNavianSvg(traits: NavianTraits, opts: RenderNavianOptions 
     if (candidate.soundType === traits.soundType) value += 1;
     return value;
   };
-  const navian = [...NAVIANS].sort((a, b) => {
-    const diff = score(b.traits) - score(a.traits);
-    if (diff !== 0) return diff;
-    return (a.stage === 'base' ? 0 : 1) - (b.stage === 'base' ? 0 : 1);
-  })[0] ?? NAVIANS[0];
+  let navian = NAVIANS[0];
+  let bestScore = -1;
+  for (const candidate of NAVIANS) {
+    const candidateScore = score(candidate.traits);
+    const preferredStage = candidate.stage === 'base' ? 1 : 0;
+    const currentPreferredStage = navian.stage === 'base' ? 1 : 0;
+    if (candidateScore > bestScore || (candidateScore === bestScore && preferredStage > currentPreferredStage)) {
+      navian = candidate;
+      bestScore = candidateScore;
+    }
+  }
 
   const transforms: string[] = [];
   if (opts.flipX) transforms.push('scaleX(-1)');
