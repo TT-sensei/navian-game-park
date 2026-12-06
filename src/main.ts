@@ -43,6 +43,12 @@ async function boot(): Promise<void> {
       resume() {
         parkScene.scene.resume();
       },
+      cameraState() {
+        return parkScene.getCameraState();
+      },
+      walkerPositions() {
+        return parkScene.getWalkerScreenPositions();
+      },
       openLand(landId) {
         uiController.openLand(landId);
       },

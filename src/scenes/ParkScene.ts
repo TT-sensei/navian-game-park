@@ -205,6 +205,10 @@ export class ParkScene extends Phaser.Scene {
 
       sprite.on('pointerup', (ptr: Phaser.Input.Pointer) => {
         if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+        // A tap that lands on a walking Navian belongs to the Navian —
+        // never let it fall through to the building underneath (that used
+        // to pan the camera to the building's land, e.g. the plaza).
+        if (this.pointerHitsNavian(ptr)) return;
         if (def.id === 'sparkling-fountain') {
           if (this.festivalMode) {
             this.launchFirework(FOUNTAIN_X + (Math.random() - 0.5) * 180, FOUNTAIN_Y - 110 - Math.random() * 65);
@@ -577,6 +581,9 @@ export class ParkScene extends Phaser.Scene {
     hitZone.on('pointerup', (ptr: Phaser.Input.Pointer) => {
       if (this.festivalMode) return;
       if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+      // Same guard as buildings: a tap on a walking Navian must not
+      // trigger the land signpost behind/above it (camera would pan).
+      if (this.pointerHitsNavian(ptr)) return;
       audio.playPop();
       this.cb?.onSelectLand(landId);
     });
@@ -606,9 +613,26 @@ export class ParkScene extends Phaser.Scene {
     if (this.festivalMode) {
       this.cameras.main.setZoom(this.computeFestivalZoom());
       this.cameras.main.centerOn(FOUNTAIN_X, FOUNTAIN_Y - 6);
-    } else if (this.currentFocusLand === null) {
-      this.cameras.main.setZoom(this.overviewZoom);
-      this.cameras.main.centerOn(WORLD_W / 2, WORLD_H / 2);
+    } else if (this.currentFocusLand) {
+      // A land is deliberately focused: keep the camera on it.
+      const land = LANDS.find((l) => l.id === this.currentFocusLand);
+      if (land) this.cameras.main.centerOn(land.mapX, land.mapY + 35);
+    } else {
+      // Overview: respect where the player has panned/zoomed. A resize
+      // (tablet browser chrome showing/hiding around a tap, rotation,
+      // split view…) must not yank the view back to the plaza — that was
+      // the "tap a Navian and the camera jumps to the center" bug.
+      // Only clamp the current midpoint so the view stays in the world.
+      const cam = this.cameras.main;
+      const halfW = cam.width / cam.zoom / 2;
+      const halfH = cam.height / cam.zoom / 2;
+      let mx = cam.midPoint.x;
+      let my = cam.midPoint.y;
+      mx = halfW * 2 >= WORLD_W ? WORLD_W / 2 : Math.min(Math.max(mx, halfW), WORLD_W - halfW);
+      my = halfH * 2 >= WORLD_H ? WORLD_H / 2 : Math.min(Math.max(my, halfH), WORLD_H - halfH);
+      if (mx !== cam.midPoint.x || my !== cam.midPoint.y) {
+        cam.centerOn(mx, my);
+      }
     }
   }
 
@@ -793,6 +817,7 @@ export class ParkScene extends Phaser.Scene {
       .setScale(baseScale)
       .setDepth(9)
       .setInteractive({ useHandCursor: true });
+    sprite.setData('navianWalker', true);
 
     const wn: WanderingNavian = {
       id: def.id,
@@ -809,8 +834,11 @@ export class ParkScene extends Phaser.Scene {
       celebratingUntil: 0,
     };
 
-    sprite.on('pointerup', (ptr: Phaser.Input.Pointer) => {
+    sprite.on('pointerup', (ptr: Phaser.Input.Pointer, _lx: number, _ly: number, event: Phaser.Types.Input.EventData) => {
       if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+      // The tap is for this Navian only: stop it reaching buildings or
+      // signposts underneath, whose handlers pan the camera.
+      event?.stopPropagation();
       this.triggerNavianReaction(wn);
     });
 
@@ -820,11 +848,49 @@ export class ParkScene extends Phaser.Scene {
     });
   }
 
+  /** Read-only camera state (used by the window.game automation handle). */
+  public getCameraState(): { midX: number; midY: number; zoom: number; focusLand: LandId | null; festivalMode: boolean } {
+    const cam = this.cameras.main;
+    return {
+      midX: Math.round(cam.midPoint.x),
+      midY: Math.round(cam.midPoint.y),
+      zoom: Math.round(cam.zoom * 1000) / 1000,
+      focusLand: this.currentFocusLand,
+      festivalMode: this.festivalMode,
+    };
+  }
+
+  /** Screen positions of the walking Navians (automation handle). */
+  public getWalkerScreenPositions(): Array<{ id: string; sx: number; sy: number }> {
+    const cam = this.cameras.main;
+    const rect = this.game.canvas.getBoundingClientRect();
+    return this.navians
+      .filter((n) => n.sprite.visible)
+      .map((n) => ({
+        id: n.id,
+        sx: Math.round(rect.left + (n.sprite.x - cam.worldView.x) * cam.zoom),
+        sy: Math.round(rect.top + (n.sprite.y - cam.worldView.y) * cam.zoom),
+      }));
+  }
+
   public celebrateNavianById(navianId: string): void {
     const target = this.navians.find((n) => n.id === navianId);
     if (target) {
       this.triggerNavianReaction(target);
     }
+  }
+
+  /**
+   * True when the pointer is over a walking Navian sprite. Building and
+   * signpost tap handlers use this so a tap meant for a Navian never
+   * falls through to them (their handlers select a land and pan the
+   * camera — the "tap a Navian and the view jumps back" bug).
+   */
+  private pointerHitsNavian(ptr: Phaser.Input.Pointer): boolean {
+    const hits = this.input.hitTestPointer(ptr) as unknown as Array<{
+      getData?: (key: string) => unknown;
+    }>;
+    return hits.some((h) => h.getData?.('navianWalker') === true);
   }
 
   private triggerNavianReaction(wn: WanderingNavian): void {

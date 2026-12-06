@@ -1,5 +1,5 @@
 import { audio} from '../audio';
-import { createRandomTraits} from '../data/monsters';
+import { NAVIANS } from '../data/monsters';
 import { NavianDef, NavianTraits} from '../types';
 import {
 getNaviansForMiniGame,
@@ -11,12 +11,12 @@ setCheerChip,
 spawnRoundBurst,
 spawnTapSparkle,
 } from './minigame-runner';
-import { renderNavianSvg} from './navian-svg';
 
 // ⑭ ルールチェンジ (v2): rule-change core (rules / switch timing / switch banner sound)
 // + navian-bunrui (AND rules, balanced generation, explainMismatch-style feedback)
 // + sort-puzzle (item box-sorting skin) + circus-rule-target (balloon skin, max-number rule).
-// One rule engine, three presentation skins: 'navian' (SVG sorting, track 2),
+// One rule engine, three presentation skins: 'navian' (real catalog
+// individuals sorted by their own traits),
 // 'item' (box sorting), 'balloon' (tap the matching balloon).
 // The rule presenter / switch announcer is always a named catalog Navian (cheer chip),
 // and item boxes / balloons also carry a catalog Navian face.
@@ -76,95 +76,11 @@ return `<img class="mg-navian-img" src="${navian.uiIcon}" alt="${navian.name}" s
 }
 
 // ---------------------------------------------------------------------------
-// Navian (SVG) trials — bunrui-style explainMismatch feedback per feature
+// Navian trials — real catalog individuals, sorted by their own traits.
+// The subject is always an existing catalog Navian (uiIcon + name), picked
+// from pools filtered by the rule: every presented individual fits one of
+// the bins, both bins actually occur, and AND rules keep near-miss cases.
 // ---------------------------------------------------------------------------
-
-function navianWrongHint(rule: RuleId, t: NavianTraits): string {
-switch (rule) {
-case 'color':
-return `この子は「${t.mainColor}」いろだよ！いまは色だけ見よう。羽や角は見なくてOK♪`;
-case 'wings':
-return t.wings
-? 'せなかを見て！この子は「羽あり」だよ！次はどこを見る？'
-: 'せなかをよく見て。この子は「羽なし」だよ！色は見なくてOK♪';
-case 'horns':
-return `あたまの上を見て！この子は「${t.horns > 0? '角あり': '角なし'}」だよ！次はどこを見る？`;
-case 'shape':
-return `からだの形は「${t.bodyShape}」だよ！色は見なくてOK♪`;
-case 'andBlueWings': {
-if (t.mainColor!== 'あお' && t.wings) return `羽はあるけど「${t.mainColor}」いろだよ！青じゃないね！`;
-if (t.mainColor === 'あお' &&!t.wings) return '青いけど「羽がない」よ！2つとも合うかな？';
-if (t.mainColor === 'あお' && t.wings) return '青くて羽もあるよ！「青くて羽あり」の箱だよ！';
-return '色も羽もちがうよ！色と羽、どっちも見てみよう♪';
-}
-case 'andHornsTail': {
-if (t.horns!== 2 && t.tail === 'しま模様') return `しましっぽだけど、角が「${t.horns}本」だよ！`;
-if (t.horns === 2 && t.tail!== 'しま模様') return `角は2本だけど、しっぽが「${t.tail}」だよ！`;
-if (t.horns === 2 && t.tail === 'しま模様') return '角が2本で、しましっぽもあるよ！「角2本＆しましっぽ」の箱だよ！';
-return `角は${t.horns}本、しっぽは「${t.tail}」だよ！2つとも見てみよう♪`;
-}
-case 'wingsReverse':
-return t.wings
-? '羽はあるよ！でも ぎゃく場所だから「羽あり」は右の箱だよ！'
-: '羽はないよ！ぎゃく場所だから「羽なし」は左の箱だよ！';
-default:
-return 'うえのルールをもういちど見てみよう♪';
-}
-}
-
-function makeNavianTraits(rule: RuleId): NavianTraits {
-const coin = () => Math.random() < 0.5;
-switch (rule) {
-case 'color':
-return createRandomTraits({
-mainColor: coin()? 'あか': 'あお',
-wings: coin(),
-horns: coin()? 0: 2,
-hornColor: 'あか',
-bodyShape: coin()? '丸型': 'とがり',
-});
-case 'wings':
-case 'wingsReverse':
-return createRandomTraits({
-mainColor: coin()? 'あか': 'あお',
-wings: coin(),
-horns: coin()? 0: 2,
-hornColor: 'きいろ',
-bodyShape: coin()? '丸型': 'とがり',
-});
-case 'horns':
-return createRandomTraits({
-mainColor: coin()? 'あか': 'あお',
-wings: coin(),
-horns: coin()? 0: 2,
-hornColor: 'あか',
-bodyShape: coin()? '丸型': 'とがり',
-});
-case 'shape':
-return createRandomTraits({
-mainColor: coin()? 'あか': 'あお',
-wings: coin(),
-horns: coin()? 0: 2,
-hornColor: 'しろ',
-bodyShape: coin()? '丸型': 'とがり',
-});
-case 'andBlueWings': {
-// bunrui makeBalanced distribution: both / color-only / wings-only
-const r = Math.random();
-if (r < 0.45) return createRandomTraits({ mainColor: 'あお', wings: true});
-if (r < 0.7) return createRandomTraits({ mainColor: 'あお', wings: false});
-return createRandomTraits({ mainColor: coin()? 'みどり': 'あか', wings: true});
-}
-case 'andHornsTail': {
-const r = Math.random();
-if (r < 0.45) return createRandomTraits({ horns: 2, hornColor: 'あか', tail: 'しま模様'});
-if (r < 0.72) return createRandomTraits({ horns: 2, hornColor: 'あか', tail: 'まるい'});
-return createRandomTraits({ horns: 1, hornColor: 'あか', tail: 'しま模様'});
-}
-default:
-return createRandomTraits({});
-}
-}
 
 interface NavianBin {
 label: string;
@@ -236,16 +152,100 @@ return { banner: '', bins: []};
 }
 }
 
+// Recently presented individuals, so the same face does not repeat right away.
+let recentNavianIds: string[] = [];
+
+function pickFromPool(pool: NavianDef[]): NavianDef {
+const fresh = pool.filter((n) => !recentNavianIds.includes(n.id));
+const srcPool = fresh.length > 0 ? fresh : pool;
+const picked = srcPool[Math.floor(Math.random() * srcPool.length)];
+recentNavianIds = [...recentNavianIds, picked.id].slice(-4);
+return picked;
+}
+
+function pickWeightedPool(categories: { pool: NavianDef[]; weight: number }[]): NavianDef {
+const live = categories.filter((c) => c.pool.length > 0 && c.weight > 0);
+const totalW = live.reduce((s, c) => s + c.weight, 0);
+let r = Math.random() * totalW;
+for (const c of live) {
+r -= c.weight;
+if (r <= 0) return pickFromPool(c.pool);
+}
+return pickFromPool(live[live.length - 1].pool);
+}
+
+function pickNavianForRule(rule: RuleId): NavianDef {
+const { bins } = navianBins(rule);
+if (rule === 'andBlueWings') {
+return pickWeightedPool([
+{ pool: NAVIANS.filter((n) => bins[0].matches(n.traits)), weight: 40 },
+{ pool: NAVIANS.filter((n) => n.traits.mainColor === 'あお' && !n.traits.wings), weight: 20 },
+{ pool: NAVIANS.filter((n) => n.traits.mainColor !== 'あお' && n.traits.wings), weight: 20 },
+{ pool: NAVIANS.filter((n) => n.traits.mainColor !== 'あお' && !n.traits.wings), weight: 20 },
+]);
+}
+if (rule === 'andHornsTail') {
+return pickWeightedPool([
+{ pool: NAVIANS.filter((n) => bins[0].matches(n.traits)), weight: 40 },
+{ pool: NAVIANS.filter((n) => n.traits.horns === 2 && n.traits.tail !== 'しま模様'), weight: 20 },
+{ pool: NAVIANS.filter((n) => n.traits.horns !== 2 && n.traits.tail === 'しま模様'), weight: 20 },
+{ pool: NAVIANS.filter((n) => n.traits.horns !== 2 && n.traits.tail !== 'しま模様'), weight: 20 },
+]);
+}
+// Binary rules: only individuals that fit one of the two bins are eligible
+// (color rule: あか/あお only; shape rule: 丸型/とがり only, ふっくら excluded).
+return pickWeightedPool(
+bins.map((b) => ({ pool: NAVIANS.filter((n) => b.matches(n.traits)), weight: 1 }))
+);
+}
+
+function navianWrongHint(rule: RuleId, navian: NavianDef): string {
+const t = navian.traits;
+const nm = `「${navian.name}」`;
+switch (rule) {
+case 'color':
+return `${nm}は「${t.mainColor}」いろだよ！いまは色だけ見よう。羽や角は見なくてOK♪`;
+case 'wings':
+return t.wings
+? `${nm}のせなかを見て！この子は「羽あり」だよ！次はどこを見る？`
+: `${nm}のせなかをよく見て。この子は「羽なし」だよ！色は見なくてOK♪`;
+case 'horns':
+return `${nm}のあたまの上を見て！この子は「${t.horns > 0 ? '角あり' : '角なし'}」だよ！次はどこを見る？`;
+case 'shape':
+return `${nm}のからだの形は「${t.bodyShape}」だよ！色は見なくてOK♪`;
+case 'andBlueWings': {
+if (t.mainColor !== 'あお' && t.wings) return `${nm}は羽はあるけど「${t.mainColor}」いろだよ！青じゃないね！`;
+if (t.mainColor === 'あお' && !t.wings) return `${nm}は青いけど「羽がない」よ！2つとも合うかな？`;
+if (t.mainColor === 'あお' && t.wings) return `${nm}は青くて羽もあるよ！「青くて羽あり」の箱だよ！`;
+return `${nm}は色も羽もちがうよ！色と羽、どっちも見てみよう♪`;
+}
+case 'andHornsTail': {
+if (t.horns !== 2 && t.tail === 'しま模様') return `${nm}はしましっぽだけど、角が「${t.horns}本」だよ！`;
+if (t.horns === 2 && t.tail !== 'しま模様') return `${nm}は角は2本だけど、しっぽが「${t.tail}」だよ！`;
+if (t.horns === 2 && t.tail === 'しま模様') return `${nm}は角が2本で、しましっぽもあるよ！「角2本＆しましっぽ」の箱だよ！`;
+return `${nm}は角は${t.horns}本、しっぽは「${t.tail}」だよ！2つとも見てみよう♪`;
+}
+case 'wingsReverse':
+return t.wings
+? `${nm}は羽があるよ！でも ぎゃく場所だから「羽あり」は右の箱だよ！`
+: `${nm}は羽はないよ！ぎゃく場所だから「羽なし」は左の箱だよ！`;
+default:
+return 'うえのルールをもういちど見てみよう♪';
+}
+}
+
 function makeNavianTrial(rule: RuleId): TrialDef {
-const t = makeNavianTraits(rule);
-const { banner, bins} = navianBins(rule);
+const navian = pickNavianForRule(rule);
+const t = navian.traits;
+const { banner, bins } = navianBins(rule);
 const correctBin = bins.find((b) => b.matches(t))!;
+const hint = navianWrongHint(rule, navian);
 return {
 rule,
 skin: 'navian',
 banner,
 isReverse: rule === 'wingsReverse',
-stageHtml: `<div class="br-stage-card card-pop-in">${renderNavianSvg(t, { size: 120, anim: 'idle'})}</div>`,
+stageHtml: `<div class="br-stage-card card-pop-in rc-navian-card"><img class="rc-navian-img" src="${navian.uiIcon}" alt="${navian.name}"><span class="rc-navian-name">${navian.emoji} ${navian.name}</span></div>`,
 layout: 'navianBins',
 choices: bins.map((b) => ({
 labelText: b.label,
@@ -253,15 +253,14 @@ html: `<div class="br-pod-title" style="color:${b.color};">${b.label}</div><div 
 cls: 'br-pod-btn',
 style: `border-color:${b.color};`,
 correct: b === correctBin,
-wrongHint: navianWrongHint(rule, t),
+wrongHint: hint,
 sparkLabel: '✨ せいかい！',
 })),
-correctFb: `ナイスきりかえ！「${correctBin.label}」でばっちり！✨`,
+correctFb: `ナイスきりかえ！「${navian.name}」は${correctBin.label}でばっちり！✨`,
 cryTraits: t,
 };
 }
 
-// ---------------------------------------------------------------------------
 // Item (sort-puzzle) skin — same color / shape rules, box-sorting presentation
 // ---------------------------------------------------------------------------
 
@@ -494,6 +493,7 @@ const host = circus[0];
 const buddy = circus[1]?? circus[0];
 const faces = circus.slice(0, 4);
 
+recentNavianIds = [];
 let idx = 0;
 let score = 0;
 let streak = 0;

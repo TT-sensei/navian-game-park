@@ -9344,6 +9344,7 @@
         const sprite = this.add.sprite(def.mapX, def.mapY, "buildings", def.sheetFrame).setOrigin(0.5, 0.72).setScale(def.scale).setDepth(5).setVisible(false).setInteractive({ useHandCursor: true });
         sprite.on("pointerup", (ptr) => {
           if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+          if (this.pointerHitsNavian(ptr)) return;
           if (def.id === "sparkling-fountain") {
             if (this.festivalMode) {
               this.launchFirework(FOUNTAIN_X + (Math.random() - 0.5) * 180, FOUNTAIN_Y - 110 - Math.random() * 65);
@@ -9619,6 +9620,7 @@
       hitZone.on("pointerup", (ptr) => {
         if (this.festivalMode) return;
         if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+        if (this.pointerHitsNavian(ptr)) return;
         audio.playPop();
         this.cb?.onSelectLand(landId);
       });
@@ -9643,9 +9645,20 @@
       if (this.festivalMode) {
         this.cameras.main.setZoom(this.computeFestivalZoom());
         this.cameras.main.centerOn(FOUNTAIN_X, FOUNTAIN_Y - 6);
-      } else if (this.currentFocusLand === null) {
-        this.cameras.main.setZoom(this.overviewZoom);
-        this.cameras.main.centerOn(WORLD_W / 2, WORLD_H / 2);
+      } else if (this.currentFocusLand) {
+        const land = LANDS.find((l) => l.id === this.currentFocusLand);
+        if (land) this.cameras.main.centerOn(land.mapX, land.mapY + 35);
+      } else {
+        const cam = this.cameras.main;
+        const halfW = cam.width / cam.zoom / 2;
+        const halfH = cam.height / cam.zoom / 2;
+        let mx = cam.midPoint.x;
+        let my = cam.midPoint.y;
+        mx = halfW * 2 >= WORLD_W ? WORLD_W / 2 : Math.min(Math.max(mx, halfW), WORLD_W - halfW);
+        my = halfH * 2 >= WORLD_H ? WORLD_H / 2 : Math.min(Math.max(my, halfH), WORLD_H - halfH);
+        if (mx !== cam.midPoint.x || my !== cam.midPoint.y) {
+          cam.centerOn(mx, my);
+        }
       }
     }
     setFestivalMode(active) {
@@ -9784,6 +9797,7 @@
       const srcHeight = this.textures.get(key).getSourceImage().height || 512;
       const baseScale = 100 / srcHeight;
       const sprite = this.add.image(homeX, homeY, key).setOrigin(0.5, 0.85).setScale(baseScale).setDepth(9).setInteractive({ useHandCursor: true });
+      sprite.setData("navianWalker", true);
       const wn = {
         id: def.id,
         sprite,
@@ -9798,8 +9812,9 @@
         gatherIndex: this.navians.length,
         celebratingUntil: 0
       };
-      sprite.on("pointerup", (ptr) => {
+      sprite.on("pointerup", (ptr, _lx, _ly, event) => {
         if (this.dragMoved || !this.pointerStartedOnCanvas || ptr.event?.target !== this.game.canvas) return;
+        event?.stopPropagation();
         this.triggerNavianReaction(wn);
       });
       this.navians.push(wn);
@@ -9807,11 +9822,42 @@
         n.gatherIndex = idx;
       });
     }
+    /** Read-only camera state (used by the window.game automation handle). */
+    getCameraState() {
+      const cam = this.cameras.main;
+      return {
+        midX: Math.round(cam.midPoint.x),
+        midY: Math.round(cam.midPoint.y),
+        zoom: Math.round(cam.zoom * 1e3) / 1e3,
+        focusLand: this.currentFocusLand,
+        festivalMode: this.festivalMode
+      };
+    }
+    /** Screen positions of the walking Navians (automation handle). */
+    getWalkerScreenPositions() {
+      const cam = this.cameras.main;
+      const rect = this.game.canvas.getBoundingClientRect();
+      return this.navians.filter((n) => n.sprite.visible).map((n) => ({
+        id: n.id,
+        sx: Math.round(rect.left + (n.sprite.x - cam.worldView.x) * cam.zoom),
+        sy: Math.round(rect.top + (n.sprite.y - cam.worldView.y) * cam.zoom)
+      }));
+    }
     celebrateNavianById(navianId) {
       const target = this.navians.find((n) => n.id === navianId);
       if (target) {
         this.triggerNavianReaction(target);
       }
+    }
+    /**
+     * True when the pointer is over a walking Navian sprite. Building and
+     * signpost tap handlers use this so a tap meant for a Navian never
+     * falls through to them (their handlers select a land and pan the
+     * camera — the "tap a Navian and the view jumps back" bug).
+     */
+    pointerHitsNavian(ptr) {
+      const hits = this.input.hitTestPointer(ptr);
+      return hits.some((h) => h.getData?.("navianWalker") === true);
     }
     triggerNavianReaction(wn) {
       const def = getNavianById(wn.id);
@@ -15818,86 +15864,6 @@
   function faceImg(navian, size = 30) {
     return `<img class="mg-navian-img" src="${navian.uiIcon}" alt="${navian.name}" style="width:${size}px;height:${size}px;">`;
   }
-  function navianWrongHint(rule, t) {
-    switch (rule) {
-      case "color":
-        return `\u3053\u306E\u5B50\u306F\u300C${t.mainColor}\u300D\u3044\u308D\u3060\u3088\uFF01\u3044\u307E\u306F\u8272\u3060\u3051\u898B\u3088\u3046\u3002\u7FBD\u3084\u89D2\u306F\u898B\u306A\u304F\u3066OK\u266A`;
-      case "wings":
-        return t.wings ? "\u305B\u306A\u304B\u3092\u898B\u3066\uFF01\u3053\u306E\u5B50\u306F\u300C\u7FBD\u3042\u308A\u300D\u3060\u3088\uFF01\u6B21\u306F\u3069\u3053\u3092\u898B\u308B\uFF1F" : "\u305B\u306A\u304B\u3092\u3088\u304F\u898B\u3066\u3002\u3053\u306E\u5B50\u306F\u300C\u7FBD\u306A\u3057\u300D\u3060\u3088\uFF01\u8272\u306F\u898B\u306A\u304F\u3066OK\u266A";
-      case "horns":
-        return `\u3042\u305F\u307E\u306E\u4E0A\u3092\u898B\u3066\uFF01\u3053\u306E\u5B50\u306F\u300C${t.horns > 0 ? "\u89D2\u3042\u308A" : "\u89D2\u306A\u3057"}\u300D\u3060\u3088\uFF01\u6B21\u306F\u3069\u3053\u3092\u898B\u308B\uFF1F`;
-      case "shape":
-        return `\u304B\u3089\u3060\u306E\u5F62\u306F\u300C${t.bodyShape}\u300D\u3060\u3088\uFF01\u8272\u306F\u898B\u306A\u304F\u3066OK\u266A`;
-      case "andBlueWings": {
-        if (t.mainColor !== "\u3042\u304A" && t.wings) return `\u7FBD\u306F\u3042\u308B\u3051\u3069\u300C${t.mainColor}\u300D\u3044\u308D\u3060\u3088\uFF01\u9752\u3058\u3083\u306A\u3044\u306D\uFF01`;
-        if (t.mainColor === "\u3042\u304A" && !t.wings) return "\u9752\u3044\u3051\u3069\u300C\u7FBD\u304C\u306A\u3044\u300D\u3088\uFF012\u3064\u3068\u3082\u5408\u3046\u304B\u306A\uFF1F";
-        if (t.mainColor === "\u3042\u304A" && t.wings) return "\u9752\u304F\u3066\u7FBD\u3082\u3042\u308B\u3088\uFF01\u300C\u9752\u304F\u3066\u7FBD\u3042\u308A\u300D\u306E\u7BB1\u3060\u3088\uFF01";
-        return "\u8272\u3082\u7FBD\u3082\u3061\u304C\u3046\u3088\uFF01\u8272\u3068\u7FBD\u3001\u3069\u3063\u3061\u3082\u898B\u3066\u307F\u3088\u3046\u266A";
-      }
-      case "andHornsTail": {
-        if (t.horns !== 2 && t.tail === "\u3057\u307E\u6A21\u69D8") return `\u3057\u307E\u3057\u3063\u307D\u3060\u3051\u3069\u3001\u89D2\u304C\u300C${t.horns}\u672C\u300D\u3060\u3088\uFF01`;
-        if (t.horns === 2 && t.tail !== "\u3057\u307E\u6A21\u69D8") return `\u89D2\u306F2\u672C\u3060\u3051\u3069\u3001\u3057\u3063\u307D\u304C\u300C${t.tail}\u300D\u3060\u3088\uFF01`;
-        if (t.horns === 2 && t.tail === "\u3057\u307E\u6A21\u69D8") return "\u89D2\u304C2\u672C\u3067\u3001\u3057\u307E\u3057\u3063\u307D\u3082\u3042\u308B\u3088\uFF01\u300C\u89D22\u672C\uFF06\u3057\u307E\u3057\u3063\u307D\u300D\u306E\u7BB1\u3060\u3088\uFF01";
-        return `\u89D2\u306F${t.horns}\u672C\u3001\u3057\u3063\u307D\u306F\u300C${t.tail}\u300D\u3060\u3088\uFF012\u3064\u3068\u3082\u898B\u3066\u307F\u3088\u3046\u266A`;
-      }
-      case "wingsReverse":
-        return t.wings ? "\u7FBD\u306F\u3042\u308B\u3088\uFF01\u3067\u3082 \u304E\u3083\u304F\u5834\u6240\u3060\u304B\u3089\u300C\u7FBD\u3042\u308A\u300D\u306F\u53F3\u306E\u7BB1\u3060\u3088\uFF01" : "\u7FBD\u306F\u306A\u3044\u3088\uFF01\u304E\u3083\u304F\u5834\u6240\u3060\u304B\u3089\u300C\u7FBD\u306A\u3057\u300D\u306F\u5DE6\u306E\u7BB1\u3060\u3088\uFF01";
-      default:
-        return "\u3046\u3048\u306E\u30EB\u30FC\u30EB\u3092\u3082\u3046\u3044\u3061\u3069\u898B\u3066\u307F\u3088\u3046\u266A";
-    }
-  }
-  function makeNavianTraits(rule) {
-    const coin = () => Math.random() < 0.5;
-    switch (rule) {
-      case "color":
-        return createRandomTraits({
-          mainColor: coin() ? "\u3042\u304B" : "\u3042\u304A",
-          wings: coin(),
-          horns: coin() ? 0 : 2,
-          hornColor: "\u3042\u304B",
-          bodyShape: coin() ? "\u4E38\u578B" : "\u3068\u304C\u308A"
-        });
-      case "wings":
-      case "wingsReverse":
-        return createRandomTraits({
-          mainColor: coin() ? "\u3042\u304B" : "\u3042\u304A",
-          wings: coin(),
-          horns: coin() ? 0 : 2,
-          hornColor: "\u304D\u3044\u308D",
-          bodyShape: coin() ? "\u4E38\u578B" : "\u3068\u304C\u308A"
-        });
-      case "horns":
-        return createRandomTraits({
-          mainColor: coin() ? "\u3042\u304B" : "\u3042\u304A",
-          wings: coin(),
-          horns: coin() ? 0 : 2,
-          hornColor: "\u3042\u304B",
-          bodyShape: coin() ? "\u4E38\u578B" : "\u3068\u304C\u308A"
-        });
-      case "shape":
-        return createRandomTraits({
-          mainColor: coin() ? "\u3042\u304B" : "\u3042\u304A",
-          wings: coin(),
-          horns: coin() ? 0 : 2,
-          hornColor: "\u3057\u308D",
-          bodyShape: coin() ? "\u4E38\u578B" : "\u3068\u304C\u308A"
-        });
-      case "andBlueWings": {
-        const r = Math.random();
-        if (r < 0.45) return createRandomTraits({ mainColor: "\u3042\u304A", wings: true });
-        if (r < 0.7) return createRandomTraits({ mainColor: "\u3042\u304A", wings: false });
-        return createRandomTraits({ mainColor: coin() ? "\u307F\u3069\u308A" : "\u3042\u304B", wings: true });
-      }
-      case "andHornsTail": {
-        const r = Math.random();
-        if (r < 0.45) return createRandomTraits({ horns: 2, hornColor: "\u3042\u304B", tail: "\u3057\u307E\u6A21\u69D8" });
-        if (r < 0.72) return createRandomTraits({ horns: 2, hornColor: "\u3042\u304B", tail: "\u307E\u308B\u3044" });
-        return createRandomTraits({ horns: 1, hornColor: "\u3042\u304B", tail: "\u3057\u307E\u6A21\u69D8" });
-      }
-      default:
-        return createRandomTraits({});
-    }
-  }
   function navianBins(rule) {
     switch (rule) {
       case "color":
@@ -15960,16 +15926,88 @@
         return { banner: "", bins: [] };
     }
   }
+  var recentNavianIds = [];
+  function pickFromPool(pool) {
+    const fresh = pool.filter((n) => !recentNavianIds.includes(n.id));
+    const srcPool = fresh.length > 0 ? fresh : pool;
+    const picked = srcPool[Math.floor(Math.random() * srcPool.length)];
+    recentNavianIds = [...recentNavianIds, picked.id].slice(-4);
+    return picked;
+  }
+  function pickWeightedPool(categories) {
+    const live = categories.filter((c) => c.pool.length > 0 && c.weight > 0);
+    const totalW = live.reduce((s, c) => s + c.weight, 0);
+    let r = Math.random() * totalW;
+    for (const c of live) {
+      r -= c.weight;
+      if (r <= 0) return pickFromPool(c.pool);
+    }
+    return pickFromPool(live[live.length - 1].pool);
+  }
+  function pickNavianForRule(rule) {
+    const { bins } = navianBins(rule);
+    if (rule === "andBlueWings") {
+      return pickWeightedPool([
+        { pool: NAVIANS.filter((n) => bins[0].matches(n.traits)), weight: 40 },
+        { pool: NAVIANS.filter((n) => n.traits.mainColor === "\u3042\u304A" && !n.traits.wings), weight: 20 },
+        { pool: NAVIANS.filter((n) => n.traits.mainColor !== "\u3042\u304A" && n.traits.wings), weight: 20 },
+        { pool: NAVIANS.filter((n) => n.traits.mainColor !== "\u3042\u304A" && !n.traits.wings), weight: 20 }
+      ]);
+    }
+    if (rule === "andHornsTail") {
+      return pickWeightedPool([
+        { pool: NAVIANS.filter((n) => bins[0].matches(n.traits)), weight: 40 },
+        { pool: NAVIANS.filter((n) => n.traits.horns === 2 && n.traits.tail !== "\u3057\u307E\u6A21\u69D8"), weight: 20 },
+        { pool: NAVIANS.filter((n) => n.traits.horns !== 2 && n.traits.tail === "\u3057\u307E\u6A21\u69D8"), weight: 20 },
+        { pool: NAVIANS.filter((n) => n.traits.horns !== 2 && n.traits.tail !== "\u3057\u307E\u6A21\u69D8"), weight: 20 }
+      ]);
+    }
+    return pickWeightedPool(
+      bins.map((b) => ({ pool: NAVIANS.filter((n) => b.matches(n.traits)), weight: 1 }))
+    );
+  }
+  function navianWrongHint(rule, navian) {
+    const t = navian.traits;
+    const nm = `\u300C${navian.name}\u300D`;
+    switch (rule) {
+      case "color":
+        return `${nm}\u306F\u300C${t.mainColor}\u300D\u3044\u308D\u3060\u3088\uFF01\u3044\u307E\u306F\u8272\u3060\u3051\u898B\u3088\u3046\u3002\u7FBD\u3084\u89D2\u306F\u898B\u306A\u304F\u3066OK\u266A`;
+      case "wings":
+        return t.wings ? `${nm}\u306E\u305B\u306A\u304B\u3092\u898B\u3066\uFF01\u3053\u306E\u5B50\u306F\u300C\u7FBD\u3042\u308A\u300D\u3060\u3088\uFF01\u6B21\u306F\u3069\u3053\u3092\u898B\u308B\uFF1F` : `${nm}\u306E\u305B\u306A\u304B\u3092\u3088\u304F\u898B\u3066\u3002\u3053\u306E\u5B50\u306F\u300C\u7FBD\u306A\u3057\u300D\u3060\u3088\uFF01\u8272\u306F\u898B\u306A\u304F\u3066OK\u266A`;
+      case "horns":
+        return `${nm}\u306E\u3042\u305F\u307E\u306E\u4E0A\u3092\u898B\u3066\uFF01\u3053\u306E\u5B50\u306F\u300C${t.horns > 0 ? "\u89D2\u3042\u308A" : "\u89D2\u306A\u3057"}\u300D\u3060\u3088\uFF01\u6B21\u306F\u3069\u3053\u3092\u898B\u308B\uFF1F`;
+      case "shape":
+        return `${nm}\u306E\u304B\u3089\u3060\u306E\u5F62\u306F\u300C${t.bodyShape}\u300D\u3060\u3088\uFF01\u8272\u306F\u898B\u306A\u304F\u3066OK\u266A`;
+      case "andBlueWings": {
+        if (t.mainColor !== "\u3042\u304A" && t.wings) return `${nm}\u306F\u7FBD\u306F\u3042\u308B\u3051\u3069\u300C${t.mainColor}\u300D\u3044\u308D\u3060\u3088\uFF01\u9752\u3058\u3083\u306A\u3044\u306D\uFF01`;
+        if (t.mainColor === "\u3042\u304A" && !t.wings) return `${nm}\u306F\u9752\u3044\u3051\u3069\u300C\u7FBD\u304C\u306A\u3044\u300D\u3088\uFF012\u3064\u3068\u3082\u5408\u3046\u304B\u306A\uFF1F`;
+        if (t.mainColor === "\u3042\u304A" && t.wings) return `${nm}\u306F\u9752\u304F\u3066\u7FBD\u3082\u3042\u308B\u3088\uFF01\u300C\u9752\u304F\u3066\u7FBD\u3042\u308A\u300D\u306E\u7BB1\u3060\u3088\uFF01`;
+        return `${nm}\u306F\u8272\u3082\u7FBD\u3082\u3061\u304C\u3046\u3088\uFF01\u8272\u3068\u7FBD\u3001\u3069\u3063\u3061\u3082\u898B\u3066\u307F\u3088\u3046\u266A`;
+      }
+      case "andHornsTail": {
+        if (t.horns !== 2 && t.tail === "\u3057\u307E\u6A21\u69D8") return `${nm}\u306F\u3057\u307E\u3057\u3063\u307D\u3060\u3051\u3069\u3001\u89D2\u304C\u300C${t.horns}\u672C\u300D\u3060\u3088\uFF01`;
+        if (t.horns === 2 && t.tail !== "\u3057\u307E\u6A21\u69D8") return `${nm}\u306F\u89D2\u306F2\u672C\u3060\u3051\u3069\u3001\u3057\u3063\u307D\u304C\u300C${t.tail}\u300D\u3060\u3088\uFF01`;
+        if (t.horns === 2 && t.tail === "\u3057\u307E\u6A21\u69D8") return `${nm}\u306F\u89D2\u304C2\u672C\u3067\u3001\u3057\u307E\u3057\u3063\u307D\u3082\u3042\u308B\u3088\uFF01\u300C\u89D22\u672C\uFF06\u3057\u307E\u3057\u3063\u307D\u300D\u306E\u7BB1\u3060\u3088\uFF01`;
+        return `${nm}\u306F\u89D2\u306F${t.horns}\u672C\u3001\u3057\u3063\u307D\u306F\u300C${t.tail}\u300D\u3060\u3088\uFF012\u3064\u3068\u3082\u898B\u3066\u307F\u3088\u3046\u266A`;
+      }
+      case "wingsReverse":
+        return t.wings ? `${nm}\u306F\u7FBD\u304C\u3042\u308B\u3088\uFF01\u3067\u3082 \u304E\u3083\u304F\u5834\u6240\u3060\u304B\u3089\u300C\u7FBD\u3042\u308A\u300D\u306F\u53F3\u306E\u7BB1\u3060\u3088\uFF01` : `${nm}\u306F\u7FBD\u306F\u306A\u3044\u3088\uFF01\u304E\u3083\u304F\u5834\u6240\u3060\u304B\u3089\u300C\u7FBD\u306A\u3057\u300D\u306F\u5DE6\u306E\u7BB1\u3060\u3088\uFF01`;
+      default:
+        return "\u3046\u3048\u306E\u30EB\u30FC\u30EB\u3092\u3082\u3046\u3044\u3061\u3069\u898B\u3066\u307F\u3088\u3046\u266A";
+    }
+  }
   function makeNavianTrial(rule) {
-    const t = makeNavianTraits(rule);
+    const navian = pickNavianForRule(rule);
+    const t = navian.traits;
     const { banner, bins } = navianBins(rule);
     const correctBin = bins.find((b) => b.matches(t));
+    const hint = navianWrongHint(rule, navian);
     return {
       rule,
       skin: "navian",
       banner,
       isReverse: rule === "wingsReverse",
-      stageHtml: `<div class="br-stage-card card-pop-in">${renderNavianSvg(t, { size: 120, anim: "idle" })}</div>`,
+      stageHtml: `<div class="br-stage-card card-pop-in rc-navian-card"><img class="rc-navian-img" src="${navian.uiIcon}" alt="${navian.name}"><span class="rc-navian-name">${navian.emoji} ${navian.name}</span></div>`,
       layout: "navianBins",
       choices: bins.map((b) => ({
         labelText: b.label,
@@ -15977,10 +16015,10 @@
         cls: "br-pod-btn",
         style: `border-color:${b.color};`,
         correct: b === correctBin,
-        wrongHint: navianWrongHint(rule, t),
+        wrongHint: hint,
         sparkLabel: "\u2728 \u305B\u3044\u304B\u3044\uFF01"
       })),
-      correctFb: `\u30CA\u30A4\u30B9\u304D\u308A\u304B\u3048\uFF01\u300C${correctBin.label}\u300D\u3067\u3070\u3063\u3061\u308A\uFF01\u2728`,
+      correctFb: `\u30CA\u30A4\u30B9\u304D\u308A\u304B\u3048\uFF01\u300C${navian.name}\u300D\u306F${correctBin.label}\u3067\u3070\u3063\u3061\u308A\uFF01\u2728`,
       cryTraits: t
     };
   }
@@ -16173,6 +16211,7 @@
     const host = circus[0];
     const buddy = circus[1] ?? circus[0];
     const faces = circus.slice(0, 4);
+    recentNavianIds = [];
     let idx = 0;
     let score = 0;
     let streak = 0;
@@ -19932,6 +19971,12 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
         },
         resume() {
           parkScene.scene.resume();
+        },
+        cameraState() {
+          return parkScene.getCameraState();
+        },
+        walkerPositions() {
+          return parkScene.getWalkerScreenPositions();
         },
         openLand(landId) {
           uiController.openLand(landId);
