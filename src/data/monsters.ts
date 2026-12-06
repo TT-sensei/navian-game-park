@@ -8465,7 +8465,7 @@ export function getNavianById(id: string): NavianDef | undefined {
 /** Non-boss Navians of a land: the pool for game encounters and park residents. */
 export function getEncounterNaviansByLand(landId: LandId): NavianDef[] {
   if (landId === 'plaza') return [];
-  return NAVIANS.filter((n) => n.landId === landId && n.stage !== 'boss');
+  return NAVIANS.filter((n) => n.landId === landId && n.stage === 'base');
 }
 
 /** Boss Navians of a land: befriended only through boss challenges. */

@@ -226,19 +226,52 @@ export class SaveManager {
     return true;
   }
 
-  public petNavian(navianId: string): number {
+  private unlockEvolutionStages(chainId: string): string[] {
+    const base = NAVIANS.find((n) => n.chainId === chainId && n.stage === 'base');
+    if (!base) return [];
+    const baseEntry = this.data.navians[base.id];
+    if (!baseEntry) return [];
+    const evolved = NAVIANS.find((n) => n.chainId === chainId && n.stage === 'evolved');
+    const final = NAVIANS.find((n) => n.chainId === chainId && n.stage === 'lastevo');
+    const unlocked: string[] = [];
+    if (baseEntry.hearts >= 5 && evolved) {
+      const entry = this.data.navians[evolved.id];
+      if (entry && !entry.discovered) {
+        entry.discovered = true;
+        entry.firstMetDate = todayStr();
+        entry.encounters = Math.max(1, entry.encounters);
+        unlocked.push(evolved.id);
+      }
+    }
+    if (baseEntry.hearts >= 12 && evolved && final) {
+      const evolvedEntry = this.data.navians[evolved.id];
+      const finalEntry = this.data.navians[final.id];
+      if (evolvedEntry?.discovered && finalEntry && !finalEntry.discovered) {
+        finalEntry.discovered = true;
+        finalEntry.firstMetDate = todayStr();
+        finalEntry.encounters = Math.max(1, finalEntry.encounters);
+        unlocked.push(final.id);
+      }
+    }
+    return unlocked;
+  }
+
+  public petNavian(navianId: string): { hearts: number; newlyEvolvedNavianIds: string[] } {
     const entry = this.data.navians[navianId];
-    if (!entry) return 0;
+    if (!entry) return { hearts: 0, newlyEvolvedNavianIds: [] };
     if (!entry.discovered) {
       entry.discovered = true;
       entry.firstMetDate = todayStr();
       entry.encounters = Math.max(1, entry.encounters);
     }
     entry.hearts = Math.min(99, entry.hearts + 1);
+    const navian = getNavianById(navianId);
+    const newlyEvolvedNavianIds =
+      navian?.stage === 'base' ? this.unlockEvolutionStages(navian.chainId) : [];
     this.checkBadges();
     this.persist();
     this.emit();
-    return entry.hearts;
+    return { hearts: entry.hearts, newlyEvolvedNavianIds };
   }
 
   public canBuild(buildingId: string): { ok: boolean; reason?: string; nextLevel: number; ptsCost: number; matCost: number } {
@@ -354,6 +387,7 @@ export class SaveManager {
       : landNavians[Math.floor(Math.random() * landNavians.length)];
 
     let isNewNavian = false;
+    const newlyEvolvedNavianIds: string[] = [];
     if (chosen) {
       const entry = this.data.navians[chosen.id];
       if (!entry.discovered) {
@@ -363,6 +397,7 @@ export class SaveManager {
       }
       entry.encounters += 1;
       entry.hearts += 1;
+      newlyEvolvedNavianIds.push(...this.unlockEvolutionStages(chosen.chainId));
     }
 
     const newBadges = this.checkBadges();
@@ -383,6 +418,7 @@ export class SaveManager {
       isNewBest,
       encounteredNavianId: chosen?.id ?? null,
       isNewNavian,
+      newlyEvolvedNavianIds,
       newBadges,
     };
   }
@@ -501,7 +537,21 @@ export class SaveManager {
   }
 
   public getDiscoveredCount(): number {
-    return Object.values(this.data.navians).filter((n) => n.discovered).length;
+    return NAVIANS.filter((n) => n.stage === 'base' && this.data.navians[n.id]?.discovered).length;
+  }
+
+  public getBaseNavianCount(): number {
+    return NAVIANS.filter((n) => n.stage === 'base').length;
+  }
+
+  public getEvolvedNavianCount(): number {
+    return NAVIANS.filter(
+      (n) => (n.stage === 'evolved' || n.stage === 'lastevo') && this.data.navians[n.id]?.discovered
+    ).length;
+  }
+
+  public getBossDiscoveredCount(): number {
+    return NAVIANS.filter((n) => n.stage === 'boss' && this.data.navians[n.id]?.discovered).length;
   }
 
   public getBuiltCount(): number {

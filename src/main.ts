@@ -78,14 +78,21 @@ async function boot(): Promise<void> {
       }
     },
     onPetNavian: (navianId) => {
-      const hearts = saveManager.petNavian(navianId);
+      const petResult = saveManager.petNavian(navianId);
       const def = getNavianById(navianId);
       if (def) {
+        if (petResult.newlyEvolvedNavianIds.length > 0) {
+          const evolved = petResult.newlyEvolvedNavianIds
+            .map((id) => getNavianById(id)?.name)
+            .filter(Boolean);
+          uiController.showToast(`🌟 ${evolved.join('・')}に進化したよ！`);
+          return;
+        }
         const isFest = uiController.getScreen() === 'festival' || saveManager.getData().parkTime === 'night';
         uiController.showToast(
           isFest
-            ? `✨ ${def.emoji} ${def.name}がフェスティバルでお祝いしてるよ！（なかよし ♥${hearts}）`
-            : `💖 ${def.name}がよろこんでいるよ！（なかよし ♥${hearts}）`
+            ? `✨ ${def.emoji} ${def.name}がフェスティバルでお祝いしてるよ！（なかよし ♥${petResult.hearts}）`
+            : `💖 ${def.name}がよろこんでいるよ！（なかよし ♥${petResult.hearts}）`
         );
       }
     },
