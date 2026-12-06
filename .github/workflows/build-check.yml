@@ -1,0 +1,52 @@
+name: Build and verify game park bundle
+
+on:
+  push:
+    branches:
+      - "quality/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build browser bundle
+        run: npm run build
+
+      - name: Commit generated files on the improvement branch or verify pull requests
+        shell: bash
+        run: |
+          git add package-lock.json dist/bundle.js
+          if git diff --cached --quiet; then
+            echo "Generated files are already in sync."
+            exit 0
+          fi
+
+          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == refs/heads/quality/* ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Build browser bundle from TypeScript sources"
+            git push
+            exit 0
+          fi
+
+          echo "The committed browser bundle does not match the TypeScript sources."
+          git diff --cached --stat
+          exit 1
