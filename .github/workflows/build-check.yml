@@ -1,0 +1,67 @@
+name: Build and verify game park bundle
+
+on:
+  push:
+    branches:
+      - main
+      - "quality/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: navian-game-park-build-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Refresh the latest improvement branch
+        shell: bash
+        run: |
+          TARGET_BRANCH="$GITHUB_REF_NAME"
+          echo "TARGET_BRANCH=$TARGET_BRANCH" >> "$GITHUB_ENV"
+          if [[ "$TARGET_BRANCH" == quality/* ]]; then
+            git fetch origin "$TARGET_BRANCH"
+            git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          fi
+
+      - name: Install locked build dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify all game definitions have exactly one factory
+        run: npm run check:registry
+
+      - name: Build browser bundle
+        run: npm run build
+
+      - name: Commit generated files or verify synchronization
+        shell: bash
+        run: |
+          git add package-lock.json dist/bundle.js
+          if git diff --cached --quiet; then
+            echo "Generated files are already in sync."
+            exit 0
+          fi
+
+          if [[ "$TARGET_BRANCH" != quality/* ]]; then
+            echo "Generated files are out of sync. Run npm run build and commit the result."
+            git diff --cached --stat
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build browser bundle from TypeScript sources"
+          git push origin "HEAD:$TARGET_BRANCH"

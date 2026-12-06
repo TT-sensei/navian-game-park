@@ -1,0 +1,17 @@
+{
+  "name": "navian-game-park",
+  "private": true,
+  "version": "1.0.0",
+  "description": "NAVIAN GAME PARK browser build",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=browser --target=es2020 --outfile=dist/bundle.js --alias:phaser=./build/phaser-global-shim.js",
+    "check:registry": "node scripts/verify-game-registry.mjs",
+    "check": "npm run check:registry && npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

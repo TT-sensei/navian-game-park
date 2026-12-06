@@ -129,7 +129,7 @@ export function startNavianForkDecision(
     { stages: 3, forks: 3, choices: 2, initRules: 2, hasMidClue: false, allowTraits: false, allowPeek: false },
     { stages: 3, forks: 3, choices: 3, initRules: 2, hasMidClue: true, allowTraits: true, allowPeek: false },
     { stages: 3, forks: 4, choices: 3, initRules: 2, hasMidClue: true, allowTraits: true, allowPeek: false },
-    { stages: 3, forks: 4, choices: 3, initRules: 2, hasMidClue: true, allowTraits: true, allowPeek: false },
+    { stages: 4, forks: 5, choices: 3, initRules: 3, hasMidClue: true, allowTraits: true, allowPeek: false },
   ];
 
   const cfg = practice

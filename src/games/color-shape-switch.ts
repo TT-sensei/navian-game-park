@@ -80,13 +80,18 @@ export function startColorShapeSwitch(
 
   function makeCard(rule: SwitchRule): CircusCard {
     const wantMatch = Math.random() < 0.5;
-    for (let t = 0; t < 20; t++) {
-      const c = COLORS[Math.floor(Math.random() * COLORS.length)];
-      const s = SHAPES[Math.floor(Math.random() * SHAPES.length)];
-      const card: CircusCard = { colorKey: c.key, colorHex: c.hex, shape: s };
-      if (rule.matches(card) === wantMatch) return card;
-    }
-    return { colorKey: 'red', colorHex: '#f05b6d', shape: 'star' };
+    const candidates: CircusCard[] = COLORS.flatMap((c) =>
+      SHAPES.map((shape) => ({
+        colorKey: c.key,
+        colorHex: c.hex,
+        shape,
+      }))
+    );
+    const validCandidates = candidates.filter((card) => rule.matches(card) === wantMatch);
+    // Each rule must have both matching and non-matching combinations.
+    // Filtering the complete set avoids a random retry fallback becoming a wrong answer.
+    const pool = validCandidates.length > 0 ? validCandidates : candidates;
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function nextCard() {

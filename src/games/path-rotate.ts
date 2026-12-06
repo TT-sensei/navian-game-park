@@ -106,8 +106,13 @@ function generateSolvableBoard(size: number): Cell[][] {
         break;
       }
     }
-    // Scramble rotation on interior tiles so puzzle isn't already solved
-    const scramble = i > 0 && i < path.length - 1 ? ((solvedRot + 1 + Math.floor(Math.random() * 3)) % 4) : solvedRot;
+    // Choose only rotations whose connector mask differs from the solved orientation.
+    // A straight pipe repeats its mask after 180 degrees, so adding 2 can leave it solved.
+    const scrambleOptions = [0, 1, 2, 3].filter((rot) => rotateMask(BASE_MASK[kind], rot) !== need);
+    const scramble =
+      i > 0 && i < path.length - 1
+        ? scrambleOptions[Math.floor(Math.random() * scrambleOptions.length)]
+        : solvedRot;
     grid[r][c] = {
       kind,
       rot: scramble,
