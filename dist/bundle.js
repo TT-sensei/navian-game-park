@@ -13805,6 +13805,17 @@
           { id: "p3", kind: "wood", len: 2, label: "2\u30DE\u30B9\u677F", icon: "\u{1FAB5}" }
         ],
         hint: "3\u30DE\u30B9\u30681\u30DE\u30B9\u3092\u3042\u308F\u305B\u308B\u30684\u30DE\u30B9\u306B\u306A\u308B\u3088\uFF01"
+      },
+      {
+        gapLen: 4,
+        rockSlots: [],
+        needsSturdy: false,
+        parts: [
+          { id: "p1", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" },
+          { id: "p2", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" },
+          { id: "p3", kind: "wood", len: 2, label: "2\u30DE\u30B9\u677F", icon: "\u{1FAB5}" }
+        ],
+        hint: "1\u30DE\u30B9\u677F\u30922\u3064\u3068\u30012\u30DE\u30B9\u677F\u3092\u3064\u306A\u3044\u30674\u30DE\u30B9\u306B\u3057\u3088\u3046\uFF01"
       }
     ],
     // Lv.2: length 5, exact combination
@@ -13830,6 +13841,17 @@
           { id: "p3", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" }
         ],
         hint: "\u3059\u304D\u307E\u304C\u306A\u304F\u306A\u308B\u3088\u3046\u306B \u305C\u3093\u3076\u306E\u677F\u3092\u3064\u306A\u3052\u3088\u3046\uFF01"
+      },
+      {
+        gapLen: 5,
+        rockSlots: [],
+        needsSturdy: false,
+        parts: [
+          { id: "p1", kind: "wood", len: 3, label: "3\u30DE\u30B9\u677F", icon: "\u{1FAB5}" },
+          { id: "p2", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" },
+          { id: "p3", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" }
+        ],
+        hint: "3\u30DE\u30B9\u30681\u30DE\u30B9\u30681\u30DE\u30B9\u3092\u3064\u306A\u3050\u30685\u30DE\u30B9\u306B\u306A\u308B\u3088\uFF01"
       }
     ],
     // Lv.3: length 5-6 + 1 rock obstacle (requires arch!)
@@ -13855,6 +13877,17 @@
           { id: "p3", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" }
         ],
         hint: "\u5CA9\u306E\u3046\u3048\u3092\u300C\u30A2\u30FC\u30C1\u6A4B\u300D\u3067\u307E\u305F\u3054\u3046\uFF01"
+      },
+      {
+        gapLen: 6,
+        rockSlots: [1],
+        needsSturdy: false,
+        parts: [
+          { id: "p1", kind: "wood", len: 1, label: "1\u30DE\u30B9\u677F", icon: "\u{1F7EB}" },
+          { id: "p2", kind: "arch", len: 2, label: "\u30A2\u30FC\u30C1\u6A4B(2)", icon: "\u{1F309}" },
+          { id: "p3", kind: "wood", len: 3, label: "3\u30DE\u30B9\u677F", icon: "\u{1FAB5}" }
+        ],
+        hint: "\u5CA9\u306E\u3042\u308B1\u30DE\u30B9\u3081\u3092\u30A2\u30FC\u30C1\u6A4B\u3067\u3053\u3048\u3066\u3001\u6B8B\u308A\u3092\u3064\u306A\u3054\u3046\uFF01"
       }
     ],
     // Lv.4: plump Navian needs sturdy/arch parts + rock
@@ -13882,6 +13915,17 @@
           { id: "p4", kind: "wood", len: 3, label: "\u307B\u305D\u3044\u677F(3)", icon: "\u{1FAB5}" }
         ],
         hint: "\u307B\u305D\u3044\u677F\u306F\u3064\u304B\u308F\u305A\u3001\u3058\u3087\u3046\u3076\u677F\u3068\u30A2\u30FC\u30C1\u6A4B\u3067\u3064\u306A\u3054\u3046\uFF01"
+      },
+      {
+        gapLen: 7,
+        rockSlots: [2],
+        needsSturdy: true,
+        parts: [
+          { id: "p1", kind: "sturdy", len: 2, label: "\u3058\u3087\u3046\u3076\u677F(2)", icon: "\u{1F9F1}" },
+          { id: "p2", kind: "arch", len: 2, label: "\u30A2\u30FC\u30C1\u6A4B(2)", icon: "\u{1F309}" },
+          { id: "p3", kind: "sturdy", len: 3, label: "\u3058\u3087\u3046\u3076\u677F(3)", icon: "\u{1F9F1}" }
+        ],
+        hint: "\u3075\u3063\u304F\u3089\u30CA\u30D3\u30A2\u30F3\u306E\u305F\u3081\u306B\u3001\u3058\u3087\u3046\u3076\u677F\u3068\u30A2\u30FC\u30C1\u6A4B\u3067\u3064\u306A\u3054\u3046\uFF01"
       }
     ],
     // Lv.5: length 6-7 + 2 rocks + sturdy constraint
@@ -13909,15 +13953,76 @@
           { id: "p4", kind: "arch", len: 2, label: "\u30A2\u30FC\u30C1\u6A4B(2)", icon: "\u{1F309}" }
         ],
         hint: "\u9577\u30557\u30DE\u30B9\u30682\u3064\u306E\u5CA9\u3092\u305C\u3093\u3076\u30AF\u30EA\u30A2\u3059\u308B\u7D44\u307F\u5408\u308F\u305B\u3092\u898B\u3064\u3051\u3088\u3046\uFF01"
+      },
+      {
+        gapLen: 7,
+        rockSlots: [1, 5],
+        needsSturdy: true,
+        parts: [
+          { id: "p1", kind: "arch", len: 2, label: "\u30A2\u30FC\u30C1\u6A4B(2)", icon: "\u{1F309}" },
+          { id: "p2", kind: "sturdy", len: 3, label: "\u3058\u3087\u3046\u3076\u677F(3)", icon: "\u{1F9F1}" },
+          { id: "p3", kind: "arch", len: 2, label: "\u30A2\u30FC\u30C1\u6A4B(2)", icon: "\u{1F309}" }
+        ],
+        hint: "2\u3064\u306E\u5CA9\u306B\u30A2\u30FC\u30C1\u6A4B\u3092\u304B\u3051\u3066\u3001\u3058\u3087\u3046\u3076\u677F\u3067\u3064\u306A\u3054\u3046\uFF01"
       }
     ]
   ];
+  function hasValidBridgeLayout(puzzle) {
+    if (!Number.isInteger(puzzle.gapLen) || puzzle.gapLen < 1 || puzzle.parts.length === 0 || puzzle.parts.some((part) => !Number.isInteger(part.len) || part.len < 1 || part.len > puzzle.gapLen) || puzzle.rockSlots.some((slot) => !Number.isInteger(slot) || slot < 0 || slot >= puzzle.gapLen)) {
+      return false;
+    }
+    const occupied = Array(puzzle.gapLen).fill(null);
+    const search = (partIndex) => {
+      if (occupied.every(Boolean)) return true;
+      if (partIndex >= puzzle.parts.length) return false;
+      const part = puzzle.parts[partIndex];
+      for (let start = 0; start <= puzzle.gapLen - part.len; start++) {
+        let canPlace = true;
+        for (let slot = start; slot < start + part.len; slot++) {
+          if (occupied[slot]) {
+            canPlace = false;
+            break;
+          }
+          if (puzzle.rockSlots.includes(slot) && part.kind !== "arch") {
+            canPlace = false;
+            break;
+          }
+          if (puzzle.needsSturdy && part.kind === "wood") {
+            canPlace = false;
+            break;
+          }
+        }
+        if (!canPlace) continue;
+        for (let slot = start; slot < start + part.len; slot++) occupied[slot] = part;
+        if (search(partIndex + 1)) return true;
+        for (let slot = start; slot < start + part.len; slot++) occupied[slot] = null;
+      }
+      return search(partIndex + 1);
+    };
+    return search(0);
+  }
+  PUZZLES_BY_LEVEL.forEach((levelPuzzles, levelIndex) => {
+    levelPuzzles.forEach((puzzle, puzzleIndex) => {
+      if (!hasValidBridgeLayout(puzzle)) {
+        throw new Error(`Invalid bridge puzzle at Lv.${levelIndex + 1}, puzzle ${puzzleIndex + 1}`);
+      }
+    });
+  });
+  function shufflePuzzles(puzzles) {
+    const shuffled = [...puzzles];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
   function startNavianHashi(container, level, practice, cb) {
     let destroyed = false;
     const timers = [];
     const effLv = practice ? 1 : Math.min(5, Math.max(1, level));
-    const puzzles = PUZZLES_BY_LEVEL[effLv - 1];
-    const rounds = practice ? 1 : puzzles.length;
+    const puzzlePool = PUZZLES_BY_LEVEL[effLv - 1];
+    const rounds = practice ? 1 : 2;
+    const puzzles = shufflePuzzles(puzzlePool).slice(0, rounds);
     let round = 0;
     let score = 0;
     let mistakes = 0;
