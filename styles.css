@@ -5279,3 +5279,15 @@ html, body {
 .rune-grid{width:min(97vw,calc(var(--cols,3)*clamp(150px,16vw,220px)),max(250px,calc((100dvh - 190px)*var(--cols,3)/var(--rows,3))));padding:clamp(8px,1vw,16px);gap:clamp(6px,.9vw,12px)}
 .result-stage .result-hero-card{max-width:min(1120px,98vw);width:100%}
 @media(max-width:720px){.play-topbar{padding:5px 7px;gap:5px}.play-stage{padding:4px}.play-stage-select .gs-full-card{max-width:100%;padding:10px}.gs-guide-avatar{width:68px;height:68px}.mg-juice-bar{padding:4px 6px}.mg-companion-avatar-wrap{width:48px;height:48px}.th-board,.rune-grid{width:min(98vw,calc(var(--cols,4)*22vw))}}
+
+
+/* Catalog Navian artwork is used in every mini-game character slot. */
+.nv-art img {
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.nv-art.nv-anim-idle img { animation: nvGentleBob 3.2s ease-in-out infinite; }
+.nv-art.nv-anim-bounce img { animation: nvHappyBounce 1.4s ease-in-out infinite; }
+.nv-art.nv-anim-hide img { animation: nvPeekSway 3.4s ease-in-out infinite; }
