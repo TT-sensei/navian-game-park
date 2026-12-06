@@ -389,7 +389,7 @@ export class UIController {
         <div class="hud-currencies">
           <div class="pill">⭐ パークP <span class="pill-val">${save.points}</span></div>
           <div class="pill" title="ミニゲームでもらえるきらめきコインだよ！">🪙 ナビコイン <span class="pill-val">${save.glowingAcorns}</span></div>
-          <div class="pill">🐾 ナビアン <span class="pill-val">${this.saveManager.getDiscoveredCount()}/${NAVIANS.length}</span></div>
+          <div class="pill">🐾 なかま <span class="pill-val">${this.saveManager.getDiscoveredCount()}/${this.saveManager.getBaseNavianCount()}</span></div>
         </div>
         <div class="hud-actions">
           ${festivalQuickBtn}
@@ -1185,6 +1185,9 @@ export class UIController {
     const encMsg = guide.encouragements[Math.floor(Math.random() * guide.encouragements.length)];
     const navian = res.encounteredNavianId ? getNavianById(res.encounteredNavianId) : null;
     const isBossResult = Boolean(res.bossId);
+    const evolvedNavians = (res.newlyEvolvedNavianIds ?? [])
+      .map((id) => getNavianById(id))
+      .filter((n): n is NavianDef => Boolean(n));
     const starCount = res.accuracy >= 0.85 ? 3 : res.accuracy >= 0.55 ? 2 : 1;
     const starsHtml = Array.from({ length: starCount }, (_, idx) =>
       `<span class="result-star" style="animation-delay:${(idx * 0.14).toFixed(2)}s;">⭐</span>`
@@ -1242,6 +1245,12 @@ export class UIController {
                     </div>
                   </div>
                 `
+                : ''
+            }
+
+            ${
+              evolvedNavians.length > 0
+                ? '<div style="background:#f3eaff;border:2px solid #c9a8ef;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:800;margin-bottom:12px;">🌟 進化したよ！ ' + evolvedNavians.map((n) => n.emoji + ' ' + n.name).join('・') + '</div>'
                 : ''
             }
 
@@ -1453,7 +1462,8 @@ export class UIController {
       const shown = NAVIANS.filter((n) => this.encycStageFilter === 'all' || n.stage === this.encycStageFilter);
       bodyHtml = `
         <div style="font-size:13px;color:#7a5c44;margin-bottom:8px;">
-          発見したナビアン：<strong>${this.saveManager.getDiscoveredCount()} / ${NAVIANS.length}</strong>（ゲームで出会ったり、パークでタップしたりすると仲良くなれるよ！ボスはランドの「ボスちょうせん」で なかまになるよ♪）
+          なかまになった種：<strong>${this.saveManager.getDiscoveredCount()} / ${this.saveManager.getBaseNavianCount()}</strong> ｜ 進化したすがた：<strong>${this.saveManager.getEvolvedNavianCount()} / 190</strong> ｜ ボス：<strong>${this.saveManager.getBossDiscoveredCount()} / 51</strong><br>
+          いつものナビアンと仲良くなると進化するよ。ボスはランドの「ボスちょうせん」で仲間になるよ♪
         </div>
         <div class="tabs-bar" style="margin-bottom:10px;">
           ${filterChips.map((c) => `<button type="button" class="tab-btn${this.encycStageFilter === c.key ? ' active' : ''}" data-stage-filter="${c.key}">${c.label}</button>`).join('')}
