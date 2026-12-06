@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: navian-game-park-build-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,9 +27,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
 
-      - name: Install build dependencies
-        run: npm install --no-audit --no-fund
+      - name: Refresh the latest improvement branch
+        shell: bash
+        run: |
+          TARGET_BRANCH="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          echo "TARGET_BRANCH=$TARGET_BRANCH" >> "$GITHUB_ENV"
+          if [[ "$TARGET_BRANCH" == quality/* ]]; then
+            git fetch origin "$TARGET_BRANCH"
+            git checkout -B "$TARGET_BRANCH" "origin/$TARGET_BRANCH"
+          fi
+
+      - name: Install locked build dependencies
+        run: npm ci --no-audit --no-fund
 
       - name: Verify all game definitions have exactly one factory
         run: npm run check:registry
@@ -33,7 +48,7 @@ jobs:
       - name: Build browser bundle
         run: npm run build
 
-      - name: Commit generated files on the improvement branch or verify pull requests
+      - name: Commit generated files or verify synchronization
         shell: bash
         run: |
           git add package-lock.json dist/bundle.js
@@ -42,14 +57,13 @@ jobs:
             exit 0
           fi
 
-          if [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF}" == refs/heads/quality/* ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Build browser bundle from TypeScript sources"
-            git push
-            exit 0
+          if [[ "$TARGET_BRANCH" != quality/* ]]; then
+            echo "Generated files are out of sync. Run npm run build and commit the result."
+            git diff --cached --stat
+            exit 1
           fi
 
-          echo "The committed browser bundle does not match the TypeScript sources."
-          git diff --cached --stat
-          exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build browser bundle from TypeScript sources"
+          git push origin "HEAD:$TARGET_BRANCH"
