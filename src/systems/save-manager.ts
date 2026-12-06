@@ -1,0 +1,358 @@
+import { BADGES } from '../data/badges';
+import { BUILDINGS, getBuildingById } from '../data/buildings';
+import { getGameById } from '../data/games';
+import { getNaviansByLand, NAVIANS } from '../data/monsters';
+import {
+  loadLightSettings,
+  registerAutoSave,
+  saveLightSettings,
+  storageGet,
+  storageSet,
+} from '../platform';
+import { GameResult, ParkTime, SaveData } from '../types';
+
+const SAVE_KEY = 'navian_park_save_v1';
+
+function todayStr(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function createDefaultSave(): SaveData {
+  const buildings: Record<string, number> = {};
+  for (const b of BUILDINGS) {
+    buildings[b.id] = b.starterLevel;
+  }
+  const navians: Record<string, { discovered: boolean; encounters: number; hearts: number; firstMetDate: string }> = {};
+  for (const n of NAVIANS) {
+    navians[n.id] = {
+      discovered: n.id === 'morimofu', // Starter friend living at Monster Playhouse!
+      encounters: n.id === 'morimofu' ? 1 : 0,
+      hearts: n.id === 'morimofu' ? 1 : 0,
+      firstMetDate: n.id === 'morimofu' ? todayStr() : '',
+    };
+  }
+  return {
+    schemaVersion: 1,
+    points: 35,
+    glowingAcorns: 1,
+    nightUnlocked: false,
+    materials: {
+      'forest-leaf': 1,
+      'ruin-stone': 0,
+      'workshop-gear': 0,
+      'sky-feather': 0,
+      'circus-star': 0,
+      'sea-pearl': 0,
+    },
+    buildings,
+    navians,
+    records: {},
+    badges: [],
+    badgeDates: {},
+    totalPlays: 0,
+    selectedNavicharId: 'haru',
+    parkTime: 'day',
+    muted: false,
+    missionProgress: {
+      date: todayStr(),
+      playsToday: 0,
+      claimed: false,
+    },
+  };
+}
+
+export class SaveManager {
+  private data: SaveData = createDefaultSave();
+  private listeners: Array<() => void> = [];
+  private unsubAutoSave: (() => void) | null = null;
+
+  public getData(): SaveData {
+    return this.data;
+  }
+
+  public onChange(fn: () => void): () => void {
+    this.listeners.push(fn);
+    return () => {
+      this.listeners = this.listeners.filter((l) => l !== fn);
+    };
+  }
+
+  private emit(): void {
+    for (const fn of this.listeners) fn();
+  }
+
+  public async hydrate(): Promise<SaveData> {
+    const def = createDefaultSave();
+    const raw = await storageGet<Partial<SaveData> | null>(SAVE_KEY, null);
+    const light = loadLightSettings();
+
+    if (raw && typeof raw === 'object') {
+      const mergedBuildings = { ...def.buildings, ...(raw.buildings || {}) };
+      const mergedNavians = { ...def.navians };
+      if (raw.navians && typeof raw.navians === 'object') {
+        for (const k of Object.keys(mergedNavians)) {
+          if (raw.navians[k]) {
+            mergedNavians[k] = { ...mergedNavians[k], ...raw.navians[k] };
+          }
+        }
+      }
+      const mergedMaterials = { ...def.materials, ...(raw.materials || {}) };
+      const mp = raw.missionProgress && raw.missionProgress.date === todayStr()
+        ? raw.missionProgress
+        : def.missionProgress;
+
+      this.data = {
+        ...def,
+        ...raw,
+        points: Number.isFinite(raw.points) ? Number(raw.points) : def.points,
+        glowingAcorns: Number.isFinite(raw.glowingAcorns) ? Number(raw.glowingAcorns) : def.glowingAcorns,
+        totalPlays: Number.isFinite(raw.totalPlays) ? Number(raw.totalPlays) : def.totalPlays,
+        buildings: mergedBuildings,
+        navians: mergedNavians,
+        materials: mergedMaterials,
+        records: raw.records && typeof raw.records === 'object' ? raw.records : {},
+        badges: Array.isArray(raw.badges) ? raw.badges : [],
+        badgeDates: raw.badgeDates && typeof raw.badgeDates === 'object' ? raw.badgeDates : {},
+        missionProgress: mp,
+      };
+    }
+
+    if (light) {
+      if (typeof light.muted === 'boolean') this.data.muted = light.muted;
+      if (typeof light.selectedNavicharId === 'string') this.data.selectedNavicharId = light.selectedNavicharId;
+    }
+
+    // Retroactively unlock any newly added badges if existing records already qualify
+    const newlyUnlocked = this.checkBadges();
+    if (newlyUnlocked.length > 0) {
+      this.persist();
+    }
+
+    this.unsubAutoSave = registerAutoSave(() => ({ [SAVE_KEY]: this.data }));
+    this.emit();
+    return this.data;
+  }
+
+  public async persist(): Promise<void> {
+    saveLightSettings({
+      muted: this.data.muted,
+      selectedNavicharId: this.data.selectedNavicharId,
+    });
+    await storageSet(SAVE_KEY, this.data);
+  }
+
+  public setMuted(muted: boolean): void {
+    this.data.muted = muted;
+    this.persist();
+    this.emit();
+  }
+
+  public setSelectedNavichar(id: string): void {
+    this.data.selectedNavicharId = id;
+    this.persist();
+    this.emit();
+  }
+
+  public setParkTime(time: ParkTime): boolean {
+    if (time === 'night' && !this.data.nightUnlocked) {
+      this.data.nightUnlocked = true;
+    }
+    this.data.parkTime = time;
+    this.checkBadges();
+    this.persist();
+    this.emit();
+    return true;
+  }
+
+  public petNavian(navianId: string): number {
+    const entry = this.data.navians[navianId];
+    if (!entry) return 0;
+    if (!entry.discovered) {
+      entry.discovered = true;
+      entry.firstMetDate = todayStr();
+      entry.encounters = Math.max(1, entry.encounters);
+    }
+    entry.hearts = Math.min(99, entry.hearts + 1);
+    this.checkBadges();
+    this.persist();
+    this.emit();
+    return entry.hearts;
+  }
+
+  public canBuild(buildingId: string): { ok: boolean; reason?: string; nextLevel: number; ptsCost: number; matCost: number } {
+    const def = getBuildingById(buildingId);
+    if (!def) return { ok: false, reason: 'みつかりません', nextLevel: 0, ptsCost: 0, matCost: 0 };
+    const cur = this.data.buildings[buildingId] ?? 0;
+    if (cur >= def.maxLevel) {
+      return { ok: false, reason: 'さいだいレベル！', nextLevel: cur, ptsCost: 0, matCost: 0 };
+    }
+    const ptsCost = def.costPoints[cur] ?? 0;
+    const matCost = def.costMaterial[cur] ?? 0;
+    if (this.data.points < ptsCost) {
+      return { ok: false, reason: `ポイントが足りないよ（あと ${ptsCost - this.data.points}）`, nextLevel: cur + 1, ptsCost, matCost };
+    }
+    if (def.materialId && matCost > 0) {
+      const have = this.data.materials[def.materialId] ?? 0;
+      if (have < matCost) {
+        return { ok: false, reason: `ランド素材が足りないよ（あと ${matCost - have}）`, nextLevel: cur + 1, ptsCost, matCost };
+      }
+    }
+    return { ok: true, nextLevel: cur + 1, ptsCost, matCost };
+  }
+
+  public buildOrUpgrade(buildingId: string): { ok: boolean; newLevel: number; newBadges: string[] } {
+    const check = this.canBuild(buildingId);
+    if (!check.ok) return { ok: false, newLevel: this.data.buildings[buildingId] ?? 0, newBadges: [] };
+    const def = getBuildingById(buildingId)!;
+    this.data.points -= check.ptsCost;
+    if (def.materialId && check.matCost > 0) {
+      this.data.materials[def.materialId] = Math.max(0, (this.data.materials[def.materialId] ?? 0) - check.matCost);
+    }
+    this.data.buildings[buildingId] = check.nextLevel;
+    const newBadges = this.checkBadges();
+    this.persist();
+    this.emit();
+    return { ok: true, newLevel: check.nextLevel, newBadges };
+  }
+
+  public claimDailyMission(): { ok: boolean; bonusPoints: number; bonusAcorns: number } {
+    const mp = this.data.missionProgress;
+    if (mp.date !== todayStr()) {
+      mp.date = todayStr();
+      mp.playsToday = 0;
+      mp.claimed = false;
+    }
+    if (mp.playsToday >= 2 && !mp.claimed) {
+      mp.claimed = true;
+      this.data.points += 30;
+      this.data.glowingAcorns += 2;
+      this.persist();
+      this.emit();
+      return { ok: true, bonusPoints: 30, bonusAcorns: 2 };
+    }
+    return { ok: false, bonusPoints: 0, bonusAcorns: 0 };
+  }
+
+  public recordGameResult(
+    gameId: string,
+    level: number,
+    practice: boolean,
+    score: number,
+    maxScore: number
+  ): GameResult {
+    const game = getGameById(gameId)!;
+    const accuracy = maxScore > 0 ? Math.min(1, Math.max(0, score / maxScore)) : 1;
+
+    // Rewards (practice gives smaller friendly participation reward)
+    const levelMult = 1 + (level - 1) * 0.25;
+    const pointsEarned = practice
+      ? Math.max(5, Math.round(game.basePoints * 0.4))
+      : Math.max(10, Math.round(game.basePoints * levelMult * (0.55 + 0.45 * accuracy)));
+
+    const materialEarned = practice ? 1 : (accuracy >= 0.7 ? 2 : 1);
+    const acornsEarned = practice ? 0 : (accuracy >= 0.8 ? 2 : 1);
+
+    this.data.points += pointsEarned;
+    this.data.materials[game.materialId] = (this.data.materials[game.materialId] ?? 0) + materialEarned;
+    this.data.glowingAcorns += acornsEarned;
+    this.data.totalPlays += 1;
+
+    // Daily mission update
+    if (this.data.missionProgress.date !== todayStr()) {
+      this.data.missionProgress = { date: todayStr(), playsToday: 1, claimed: false };
+    } else {
+      this.data.missionProgress.playsToday += 1;
+    }
+
+    // Play record update
+    const prev = this.data.records[gameId];
+    const stars = accuracy >= 0.85 ? 3 : accuracy >= 0.55 ? 2 : 1;
+    const isNewBest = !practice && (!prev || score > prev.bestScore || level > prev.bestLevel);
+    const prevCleared = Array.isArray(prev?.clearedLevels) ? prev.clearedLevels : [];
+    const nextCleared = !practice
+      ? Array.from(new Set([...prevCleared, level])).sort((a, b) => a - b)
+      : prevCleared;
+
+    this.data.records[gameId] = {
+      gameId,
+      playCount: (prev?.playCount ?? 0) + 1,
+      bestScore: practice ? (prev?.bestScore ?? 0) : Math.max(prev?.bestScore ?? 0, score),
+      bestLevel: practice ? (prev?.bestLevel ?? 0) : Math.max(prev?.bestLevel ?? 0, level),
+      lastPlayedDate: todayStr(),
+      bestStars: practice ? prev?.bestStars : Math.max(prev?.bestStars ?? 0, stars),
+      bestAccuracy: practice ? prev?.bestAccuracy : Math.max(prev?.bestAccuracy ?? 0, accuracy),
+      clearedLevels: nextCleared,
+    };
+
+    // Navian Encounter! Prioritize undiscovered Navians from this land
+    const landNavians = getNaviansByLand(game.landId);
+    const undiscovered = landNavians.filter((n) => !this.data.navians[n.id]?.discovered);
+    const chosen = undiscovered.length > 0
+      ? undiscovered[Math.floor(Math.random() * undiscovered.length)]
+      : landNavians[Math.floor(Math.random() * landNavians.length)];
+
+    let isNewNavian = false;
+    if (chosen) {
+      const entry = this.data.navians[chosen.id];
+      if (!entry.discovered) {
+        entry.discovered = true;
+        entry.firstMetDate = todayStr();
+        isNewNavian = true;
+      }
+      entry.encounters += 1;
+      entry.hearts += 1;
+    }
+
+    const newBadges = this.checkBadges();
+    this.persist();
+    this.emit();
+
+    return {
+      gameId,
+      level,
+      practice,
+      score,
+      maxScore,
+      accuracy,
+      pointsEarned,
+      materialId: game.materialId,
+      materialEarned,
+      acornsEarned,
+      isNewBest,
+      encounteredNavianId: chosen?.id ?? null,
+      isNewNavian,
+      newBadges,
+    };
+  }
+
+  private checkBadges(): string[] {
+    const earned: string[] = [];
+    if (!this.data.badgeDates) {
+      this.data.badgeDates = {};
+    }
+    const today = todayStr();
+    for (const b of BADGES) {
+      if (!this.data.badges.includes(b.id) && b.check(this.data)) {
+        this.data.badges.push(b.id);
+        if (!this.data.badgeDates[b.id]) {
+          this.data.badgeDates[b.id] = today;
+        }
+        earned.push(b.id);
+      }
+    }
+    return earned;
+  }
+
+  public getDiscoveredCount(): number {
+    return Object.values(this.data.navians).filter((n) => n.discovered).length;
+  }
+
+  public getBuiltCount(): number {
+    return Object.values(this.data.buildings).filter((lv) => lv >= 1).length;
+  }
+
+  public destroy(): void {
+    if (this.unsubAutoSave) this.unsubAutoSave();
+  }
+}
