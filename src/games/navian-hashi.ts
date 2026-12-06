@@ -1,6 +1,6 @@
 import { audio } from '../audio';
 import { NAVIANS } from '../data/monsters';
-import { MiniGameCallbacks, MiniGameInstance, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
 import { renderNavianSvg } from './navian-svg';
 
 interface BridgePart {
@@ -167,7 +167,7 @@ export function startNavianHashi(
   let round = 0;
   let score = 0;
   let mistakes = 0;
-  const maxScore = rounds * 30;
+  const maxScore = rounds * 25;
 
   const schedule = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -182,6 +182,9 @@ export function startNavianHashi(
     const walker = puz.needsSturdy
       ? NAVIANS.find((n) => n.traits.bodyShape === 'ふっくら') ?? NAVIANS[0]
       : NAVIANS.find((n) => n.landId === 'hirameki') ?? NAVIANS[4];
+    // 依頼人: スタート側に立つカタログ個体（画像＋名前）。渡る子は歩行アニメの都合で SVG のまま。
+    const requester =
+      getNaviansForMiniGame('hirameki').find((n) => n.id !== walker.id) ?? walker;
 
     // Placed parts: map from partId -> startSlot
     const placed = new Map<string, number>();
@@ -204,6 +207,11 @@ export function startNavianHashi(
           🌉 ${walker.name}が むこう岸へわたれるように 橋をかけよう！
           ${puz.needsSturdy ? `<span class="hs-cond-pill">⚠️ ふっくら体型：「じょうぶ板」か「アーチ橋」が必要！</span>` : ''}
           ${puz.rockSlots.length > 0 ? `<span class="hs-cond-pill">🪨 岩のうえは「アーチ橋」だけOK！</span>` : ''}
+        </div>
+        ${renderNavianCheerChip(requester, `${walker.name}を むこう岸へ おねがい！どんな橋がいいかな？`, 'hs-cheer')}
+        <div style="display:flex;align-items:center;gap:6px;justify-content:flex-start;margin:2px 0;">
+          <img src="${requester.uiIcon}" alt="${requester.name}" style="width:34px;height:34px;object-fit:contain;">
+          <span style="font-size:12px;font-weight:800;">いらい人：${requester.name}（スタートで見まもり中）</span>
         </div>
         <div class="brg-scene">
           <div class="brg-cliff brg-cliff-left">
@@ -291,13 +299,13 @@ export function startNavianHashi(
           if (!part) return;
           if (slot + part.len > puz.gapLen) {
             audio.playWrong();
-            renderBoard(`💡 はみだしちゃうよ！あと ${puz.gapLen - slot} マスしかないから、もう少し左におこう！`, '#c24545');
+            renderBoard(`はみだしちゃうよ。あと ${puz.gapLen - slot} マスには どのパーツが入るかな？`, '#c24545');
             return;
           }
           for (let k = 0; k < part.len; k++) {
             if (getSlotOwner(slot + k)) {
               audio.playWrong();
-              renderBoard('💡 べつのパーツとかさなっちゃうよ！あいているマスにおこう！', '#c24545');
+              renderBoard('そこは もうパーツがあるよ。あいているマスは どこかな？', '#c24545');
               return;
             }
           }
@@ -326,19 +334,19 @@ export function startNavianHashi(
           if (!owner) {
             mistakes++;
             audio.playWrong();
-            renderBoard(`💡 ${s + 1}ばんめのマスに すきま があるよ！${puz.hint}`, '#c24545');
+            renderBoard(`${s + 1}ばんめに すきまがあるよ。どのパーツが入るかな？`, '#c24545');
             return;
           }
           if (rockSet.has(s) && owner.kind !== 'arch') {
             mistakes++;
             audio.playWrong();
-            renderBoard(`💡 ${s + 1}ばんめの岩にぶつかっちゃう！岩のうえは「アーチ橋」をおこう！`, '#c24545');
+            renderBoard(`${s + 1}ばんめは岩だね。岩のうえは どのパーツかな？`, '#c24545');
             return;
           }
           if (puz.needsSturdy && owner.kind === 'wood') {
             mistakes++;
             audio.playWrong();
-            renderBoard(`💡 ${s + 1}ばんめの「ほそい板」はふっくらナビアンには弱いかも！「じょうぶ板」か「アーチ橋」を使おう！`, '#c24545');
+            renderBoard(`${s + 1}ばんめの板は ほそいね。ふっくらさんには どの板が安心かな？`, '#c24545');
             return;
           }
         }
@@ -355,7 +363,7 @@ export function startNavianHashi(
               step
             );
             if (step === puz.gapLen) {
-              score += Math.max(15, 30 - mistakes * 4);
+              score += Math.max(12, 25 - mistakes * 4);
               mistakes = 0;
               audio.playCorrect();
               spawnRoundBurst(container, '🌉');

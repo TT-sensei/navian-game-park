@@ -1,5 +1,14 @@
 import { audio } from '../audio';
-import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, spawnTapSparkle } from './minigame-runner';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, setCheerChip, spawnTapSparkle } from './minigame-runner';
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 const SHELLS = [
   { note: 'ド', color: 'linear-gradient(180deg, #ff99b6, #e65c85)', icon: '🐚', navianEmoji: '🦦' },
@@ -32,13 +41,15 @@ export function startRhythmShells(
 
   const seaNavians = getNaviansForMiniGame('oto');
   const guide = seaNavians[0];
+  // 各貝に担当ナビアン（カタログ個体）を割り当てる。鳴るときは その子がチップで顔を見せる。
+  const shellSingers = shuffle(seaNavians).slice(0, cfg.shellCount);
 
   let round = 0;
   let melody: number[] = [];
   let inputIdx = 0;
   let accepting = false;
   let score = 0;
-  const maxScore = cfg.rounds * 20;
+  const maxScore = cfg.rounds * 25;
 
   const schedule = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -61,15 +72,22 @@ export function startRhythmShells(
   const shellsEl = container.querySelector('#rs-shells') as HTMLElement;
   const fbEl = container.querySelector('#rs-fb') as HTMLElement;
   const replayBtn = container.querySelector('#rs-replay') as HTMLButtonElement | null;
+  const cheerEl = container.querySelector('#rs-navian') as HTMLElement;
   const buttons: HTMLButtonElement[] = [];
 
   for (let i = 0; i < cfg.shellCount; i++) {
     const s = SHELLS[i];
+    const singer = shellSingers[i];
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'shell-btn';
     btn.style.background = s.color;
-    btn.innerHTML = `<span style="font-size:28px;line-height:1;">${s.navianEmoji}</span><span style="font-size:20px;line-height:1;">${s.icon}</span><span style="font-size:15px;">${s.note}</span>`;
+    btn.innerHTML = `
+      <img src="${singer.uiIcon}" alt="${singer.name}" style="width:36px;height:36px;object-fit:contain;">
+      <span style="font-size:20px;line-height:1;">${s.icon}</span>
+      <span style="font-size:15px;">${s.note}</span>
+      <span style="font-size:11px;font-weight:800;">${singer.name}</span>
+    `;
     btn.addEventListener('click', () => handleTap(i));
     shellsEl.appendChild(btn);
     buttons.push(btn);
@@ -86,6 +104,9 @@ export function startRhythmShells(
     if (!btn) return;
     btn.classList.add('singing');
     audio.playShellNote(idx);
+    // 鳴っている貝の担当ナビアンが応援チップで顔を見せる（⑱の歌い手表示と同じ考え方）
+    const singer = shellSingers[idx];
+    if (singer) setCheerChip(cheerEl, singer, `「${SHELLS[idx].note}」♪ ぼくの番だよ！`);
     spawnTapSparkle(btn, `🎵 ${SHELLS[idx].note}`, 'note');
     schedule(() => btn.classList.remove('singing'), ms);
   }
@@ -125,8 +146,9 @@ export function startRhythmShells(
       inputIdx++;
       if (inputIdx >= melody.length) {
         accepting = false;
-        score += 20;
-        fbEl.textContent = `${SHELLS[idx].navianEmoji} きれいなハーモニー！大せいかい！🎶`;
+        score += 25;
+        setCheerChip(cheerEl, guide, 'きれいなハーモニー！大せいかい！🎶');
+        fbEl.textContent = `きれいなハーモニー！大せいかい！🎶`;
         fbEl.style.color = '#2a8551';
         schedule(() => audio.playCorrect(), 220);
         round++;
@@ -136,13 +158,13 @@ export function startRhythmShells(
           schedule(() => startRound(), 1000);
         }
       } else {
-        fbEl.textContent = `${SHELLS[idx].navianEmoji} すてき！（${inputIdx} / ${melody.length}）`;
+        fbEl.textContent = `いいね！つぎは どの音かな？（${inputIdx} / ${melody.length}）`;
         fbEl.style.color = '#2a8551';
       }
     } else {
       accepting = false;
-      score = Math.max(0, score - 2);
-      fbEl.textContent = 'おっと！もういちどメロディを聴いてみよう♪';
+      setCheerChip(cheerEl, guide, 'おしい！さいしょの音は どれだったかな？');
+      fbEl.textContent = 'おしい！もういちど聴いてみよう♪';
       fbEl.style.color = '#c24545';
       schedule(() => audio.playWrong(), 150);
       schedule(() => playMelody(), 1000);

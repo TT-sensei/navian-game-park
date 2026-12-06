@@ -1,7 +1,7 @@
 import { audio } from '../audio';
 import { NAVIANS } from '../data/monsters';
 import { NavianDef } from '../types';
-import { MiniGameCallbacks, MiniGameInstance, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, setCheerChip, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
 import { renderNavianSvg } from './navian-svg';
 
 function shuffle<T>(arr: T[]): T[] {
@@ -63,6 +63,11 @@ export function startKakureNavian(
   let mistakes = 0;
   const maxScore = cfg.rounds * 25;
 
+  // 案内役は みつける森のカタログ個体（名前付きチップ）。隠れる子は peekPart が要るので SVG のまま。
+  const forestNavians = getNaviansForMiniGame('mitsukeru');
+  const guide = forestNavians[2] ?? forestNavians[0];
+  const buddy = forestNavians[5] ?? forestNavians[1] ?? guide;
+
   const schedule = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
       if (!destroyed) fn();
@@ -89,6 +94,7 @@ export function startKakureNavian(
         <div class="mg-prompt-banner">
           🌿 しげみの中に <strong>2ひきのナビアン</strong> がかさなってかくれているよ！だれとだれかな？
         </div>
+        ${renderNavianCheerChip(guide, 'かさなって見えるのは だれとだれかな？', 'kk-cheer')}
         <div class="kk-hideout kk-overlap-box">
           <div class="kk-overlap-layer kk-overlap-left">
             ${renderNavianSvg(targetA.traits, { size: 128, peekPart: 'half', anim: 'hide' })}
@@ -103,6 +109,7 @@ export function startKakureNavian(
 
       const choicesEl = container.querySelector('.kk-choices') as HTMLElement;
       const fbEl = container.querySelector('#kk-fb') as HTMLElement;
+      const cheerEl = container.querySelector('#kk-cheer') as HTMLElement;
 
       options.forEach((nav) => {
         const btn = document.createElement('button');
@@ -110,7 +117,7 @@ export function startKakureNavian(
         btn.className = 'kk-choice-btn';
         btn.innerHTML = `
           ${renderNavianSvg(nav.traits, { size: 68, anim: 'idle' })}
-          <div class="kk-choice-name">${nav.name}</div>
+          <div class="kk-choice-name">${nav.emoji} ${nav.name}「ぼくかな？」</div>
         `;
         btn.addEventListener('click', () => {
           if (destroyed || locked || btn.classList.contains('found')) return;
@@ -125,11 +132,13 @@ export function startKakureNavian(
               score += Math.max(12, 25 - mistakes * 3);
               mistakes = 0;
               spawnRoundBurst(container, '🌿');
-              fbEl.textContent = `だいせいかい！${targetA.name} と ${targetB.name} を見つけたよ！✨`;
+              setCheerChip(cheerEl, buddy, '2ひきとも みーつけた！すごい！✨');
+              fbEl.textContent = `だいせいかい！${targetA.name} と ${targetB.name} だったね！✨`;
               fbEl.style.color = '#2a8551';
               round++;
               schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 950);
             } else {
+              setCheerChip(cheerEl, nav, 'みつけてくれて ありがとう！もう1ひきは だれかな？');
               fbEl.textContent = `${nav.name} みつけた！もう1ひきは だれかな？`;
               fbEl.style.color = '#2a8551';
             }
@@ -139,8 +148,9 @@ export function startKakureNavian(
             btn.classList.remove('wrong');
             void btn.offsetWidth;
             btn.classList.add('wrong');
-            spawnTapSparkle(btn, 'ちがうよ', 'miss');
-            fbEl.textContent = `💡 ヒント：かくれているのは「${targetA.traits.mainColor}」と「${targetB.traits.mainColor}」のナビアンだよ！`;
+            spawnTapSparkle(btn, 'おしい♪', 'miss');
+            setCheerChip(cheerEl, guide, `「${targetA.traits.mainColor}」と「${targetB.traits.mainColor}」の子は どれかな？`);
+            fbEl.textContent = `おしい！色を手がかりに もういちど見てみよう♪`;
             fbEl.style.color = '#c24545';
           }
         });
@@ -180,16 +190,18 @@ export function startKakureNavian(
       <div class="mg-prompt-banner">
         🌿 かくれんぼしているナビアンは だれかな？<span style="font-size:13px;color:#2a7549;margin-left:6px;">（${peekLabelMap[peek.mode]}）</span>
       </div>
+      ${renderNavianCheerChip(guide, '見えているのは どのパーツかな？', 'kk-cheer')}
       <div class="kk-hideout" id="kk-stage-box">
         ${renderNavianSvg(target.traits, { size: 150, peekPart: peek.mode, anim: 'hide' })}
       </div>
       <div class="kk-choices" style="grid-template-columns: repeat(${cfg.choices <= 4 ? 2 : 3}, 1fr);"></div>
-      <div class="mg-feedback" id="kk-fb">見えているパーツをよく見て、下のナビアンからえらんでね！</div>
+      <div class="mg-feedback" id="kk-fb">見えているところを手がかりに えらんでみよう♪</div>
     `;
 
     const stageBox = container.querySelector('#kk-stage-box') as HTMLElement;
     const choicesEl = container.querySelector('.kk-choices') as HTMLElement;
     const fbEl = container.querySelector('#kk-fb') as HTMLElement;
+    const cheerEl = container.querySelector('#kk-cheer') as HTMLElement;
 
     options.forEach((nav) => {
       const btn = document.createElement('button');
@@ -197,7 +209,7 @@ export function startKakureNavian(
       btn.className = 'kk-choice-btn';
       btn.innerHTML = `
         ${renderNavianSvg(nav.traits, { size: 74, anim: 'idle' })}
-        <div class="kk-choice-name">${nav.name}</div>
+        <div class="kk-choice-name">${nav.emoji} ${nav.name}「ぼくかな？」</div>
       `;
       btn.addEventListener('click', () => {
         if (destroyed || locked) return;
@@ -212,6 +224,7 @@ export function startKakureNavian(
           stageBox.innerHTML = renderNavianSvg(target.traits, { size: 150, peekPart: 'full', anim: 'bounce', expression: 'wink' });
           spawnTapSparkle(btn, `✨ ${target.name}！`, 'ok');
           spawnRoundBurst(container, '🌿');
+          setCheerChip(cheerEl, target, 'みーつけた！よく見ていたね！✨');
           fbEl.textContent = `みーつけた！${target.name} がとびだしてきたよ！✨`;
           fbEl.style.color = '#2a8551';
           round++;
@@ -222,8 +235,9 @@ export function startKakureNavian(
           btn.classList.remove('wrong');
           void btn.offsetWidth;
           btn.classList.add('wrong');
-          spawnTapSparkle(btn, 'ヒント！', 'miss');
-          fbEl.textContent = `💡 よく見て！しげみから ${peek.clueText} が見えているよ！`;
+          spawnTapSparkle(btn, 'おしい♪', 'miss');
+          setCheerChip(cheerEl, guide, `しげみから ${peek.clueText} が見えているよ。どれかな？`);
+          fbEl.textContent = `おしい！${peek.clueText}の子を さがしてみよう♪`;
           fbEl.style.color = '#c24545';
         }
       });

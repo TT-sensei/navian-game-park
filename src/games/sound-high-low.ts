@@ -29,12 +29,10 @@ export function startSoundHighLow(
     : configs[Math.min(4, Math.max(0, level - 1))];
 
   const seaNavians = getNaviansForMiniGame('oto');
-  const sherina = seaNavians[0];
-  const melodin = seaNavians[1] ?? seaNavians[0];
 
   let round = 0;
   let score = 0;
-  const maxScore = cfg.rounds * 15;
+  const maxScore = cfg.rounds * 25;
 
   const schedule = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -127,7 +125,8 @@ export function startSoundHighLow(
     let locked = false;
     let wrongOnce = false;
     let playing = false;
-    const singer = round % 2 === 0 ? melodin : sherina;
+    // 歌い手は おともの海のプール全体からラウンドごとに交代する（小改修）。
+    const singer = seaNavians[round % seaNavians.length] ?? seaNavians[0];
 
     container.innerHTML = `
       <div class="mg-prompt-banner">${singer.emoji} ${q.prompt}</div>
@@ -195,10 +194,10 @@ export function startSoundHighLow(
         if (opt.id === q.answerId) {
           locked = true;
           btn.classList.add('ok');
-          score += wrongOnce ? 10 : 15;
+          score += wrongOnce ? 15 : 25;
           audio.playCorrect();
-          spawnTapSparkle(btn, `${singer.emoji} 大せいかい！🎶`, 'note');
-          fbEl.textContent = `${singer.emoji} すごい耳だね！大せいかい！🎶`;
+          spawnTapSparkle(btn, `大せいかい！🎶`, 'note');
+          fbEl.textContent = `${singer.name}も大よろこび！すごい耳だね！🎶`;
           fbEl.style.color = '#2a8551';
           round++;
           if (round >= cfg.rounds) {
@@ -213,7 +212,7 @@ export function startSoundHighLow(
           btn.classList.remove('wrong');
           void btn.offsetWidth;
           btn.classList.add('wrong');
-          fbEl.textContent = 'おしい！「もういちど聴く」でたしかめてみよう♪';
+          fbEl.textContent = 'おしい！もういちど聴くと どうちがうかな？';
           fbEl.style.color = '#c24545';
         }
       });

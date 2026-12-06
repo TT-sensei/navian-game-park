@@ -1,6 +1,6 @@
 import { audio } from '../audio';
 import { NAVIANS } from '../data/monsters';
-import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, renderShapeSvg, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, renderShapeSvg, setCheerChip, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
 
 type ShapeKind = 'acorn' | 'star' | 'gem' | 'mushroom' | 'leaf' | 'flower' | 'heart' | 'diamond';
 
@@ -43,13 +43,15 @@ export function startSpotDifference(
     ? { cols: 3, rows: 2, diffs: 2, rounds: 1, subtleRot: false }
     : configs[Math.min(4, Math.max(0, level - 1))];
 
-  const forestNavians = getNaviansForMiniGame('mitsukeru');
-  const guideNavian = forestNavians[1] ?? forestNavians[0];
+  // v2: このゲームは ひらめき工房へ移ったので、案内役も工房のカタログ個体にする。
+  const workshopNavians = getNaviansForMiniGame('hirameki');
+  const guideNavian = workshopNavians[1] ?? workshopNavians[0];
+  const buddyNavian = workshopNavians[4] ?? workshopNavians[0];
 
   let round = 0;
   let score = 0;
   let roundMistakes = 0;
-  const maxScore = cfg.rounds * 20;
+  const maxScore = cfg.rounds * 25;
 
   const schedule = (fn: () => void, ms: number) => {
     const id = window.setTimeout(() => {
@@ -106,11 +108,22 @@ export function startSpotDifference(
     diffSet.forEach((idx) => {
       const it = rightItems[idx];
       if (it.kind === 'navian') {
-        if (cfg.subtleRot && Math.random() < 0.45) {
+        if (cfg.subtleRot && Math.random() < 0.3) {
           it.rot = 180;
         } else {
-          const others = NAVIANS.filter((n) => n.id !== it.navianId);
-          const foundDef = others[Math.floor(Math.random() * others.length)];
+          // v2: 差分の種類に「同じ進化系統（chainId）の段階の入れ替わり」を追加。
+          // base ↔ evolved のような そっくりな親戚への差し替えが中心で、なければ別の子に替える。
+          const origDef = NAVIANS.find((n) => n.id === it.navianId);
+          const chainMates = origDef
+            ? NAVIANS.filter((n) => n.chainId === origDef.chainId && n.id !== origDef.id && n.stage !== origDef.stage)
+            : [];
+          let foundDef;
+          if (chainMates.length > 0 && Math.random() < 0.65) {
+            foundDef = chainMates[Math.floor(Math.random() * chainMates.length)];
+          } else {
+            const others = NAVIANS.filter((n) => n.id !== it.navianId);
+            foundDef = others[Math.floor(Math.random() * others.length)];
+          }
           it.navianId = foundDef.id;
           it.navianEmoji = foundDef.emoji;
           it.navianName = foundDef.name;
@@ -145,7 +158,7 @@ export function startSpotDifference(
       <div class="mg-prompt-banner">
         <span>左と右を見くらべて、ちがう場所を ${cfg.diffs} つタップしよう！</span>
       </div>
-      ${renderNavianCheerChip(guideNavian, 'ナビアンの絵や色・向きがちがうところをさがしてね！', 'sd-navian')}
+      ${renderNavianCheerChip(guideNavian, '左と右で どこがちがうかな？', 'sd-navian')}
       <div class="sd-pair-wrap" style="--cols:${cfg.cols};--rows:${cfg.rows};">
         <div class="sd-panel">
           <div class="sd-label">🌲 おてほん</div>
@@ -156,12 +169,13 @@ export function startSpotDifference(
           <div class="sd-grid" id="sd-right" style="grid-template-columns: repeat(${cfg.cols}, 1fr);"></div>
         </div>
       </div>
-      <div class="mg-feedback" id="sd-fb">右のパネルのちがうところをタップしてね！</div>
+      <div class="mg-feedback" id="sd-fb">どこがちがうかな？右の絵で見つけてみよう♪</div>
     `;
 
     const leftEl = container.querySelector('#sd-left') as HTMLElement;
     const rightEl = container.querySelector('#sd-right') as HTMLElement;
     const fbEl = container.querySelector('#sd-fb') as HTMLElement;
+    const cheerEl = container.querySelector('#sd-navian') as HTMLElement;
 
     const svgSize = cfg.cols >= 4 ? 38 : 44;
 
@@ -191,9 +205,10 @@ export function startSpotDifference(
           updateStatus();
           if (foundCount >= cfg.diffs) {
             locked = true;
-            score += Math.max(10, 20 - roundMistakes * 2);
+            score += Math.max(12, 25 - roundMistakes * 2);
             spawnRoundBurst(container, guideNavian.emoji);
-            fbEl.textContent = `${guideNavian.emoji} ぜんぶ ちがいを見つけたよ！すごい観察力！✨`;
+            setCheerChip(cheerEl, buddyNavian, 'ぜんぶ見つけた！すごい観察力！✨');
+            fbEl.textContent = `ぜんぶ見つけたよ！よく見ていたね！✨`;
             fbEl.style.color = '#2a8551';
             round++;
             if (round >= cfg.rounds) {
@@ -202,6 +217,7 @@ export function startSpotDifference(
               schedule(() => startRound(), 950);
             }
           } else {
+            setCheerChip(cheerEl, guideNavian, `はっけん！あと ${cfg.diffs - foundCount} つは どこかな？`);
             fbEl.textContent = `せいかい！あと ${cfg.diffs - foundCount} つ！`;
             fbEl.style.color = '#2a8551';
           }
@@ -212,7 +228,8 @@ export function startSpotDifference(
           btn.classList.remove('wrong');
           void btn.offsetWidth;
           btn.classList.add('wrong');
-          fbEl.textContent = 'そこは おなじだよ！ほかの場所を見てみよう♪';
+          setCheerChip(cheerEl, guideNavian, 'そこは おなじみたい。どこがちがうかな？');
+          fbEl.textContent = 'そこは おなじだよ。ほかの場所はどうかな？';
           fbEl.style.color = '#c24545';
         }
       });

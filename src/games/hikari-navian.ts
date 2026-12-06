@@ -1,7 +1,6 @@
 import { audio } from '../audio';
 import { NAVIANS } from '../data/monsters';
 import { MiniGameCallbacks, MiniGameInstance, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
-import { renderNavianSvg } from './navian-svg';
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -21,12 +20,13 @@ export function startHikariNavian(
   let destroyed = false;
   const timers: number[] = [];
 
+  // v2: board grows with level (order-memory absorption) up to 12 catalog-image tiles; Lv.5 is reverse order.
   const configs = [
     { count: 4, seqLen: 3, stepMs: 820, reverse: false, rounds: 3 },
     { count: 4, seqLen: 4, stepMs: 760, reverse: false, rounds: 3 },
     { count: 6, seqLen: 4, stepMs: 720, reverse: false, rounds: 4 },
-    { count: 6, seqLen: 5, stepMs: 650, reverse: false, rounds: 4 },
-    { count: 6, seqLen: 4, stepMs: 700, reverse: true, rounds: 4 },
+    { count: 9, seqLen: 5, stepMs: 620, reverse: false, rounds: 4 },
+    { count: 12, seqLen: 5, stepMs: 640, reverse: true, rounds: 4 },
   ];
   const cfg = practice
     ? { count: 4, seqLen: 3, stepMs: 860, reverse: false, rounds: 2 }
@@ -62,7 +62,7 @@ export function startHikariNavian(
     let isPlayingSeq = true;
     let locked = false;
 
-    const cols = cfg.count <= 4 ? 2 : 3;
+    const cols = cfg.count <= 4 ? 2 : cfg.count <= 9 ? 3 : 4;
 
     container.innerHTML = `
       <div class="mg-prompt-banner">
@@ -93,8 +93,8 @@ export function startHikariNavian(
       btn.className = 'hn-card';
       btn.innerHTML = `
         <div class="hn-glow-ring"></div>
-        ${renderNavianSvg(nav.traits, { size: cfg.count >= 6 ? 78 : 92, anim: 'idle' })}
-        <div class="hn-name">${nav.name}</div>
+        <img class="hn-tile-img" src="${nav.uiIcon}" alt="${nav.name}">
+        <div class="hn-name">${nav.emoji} ${nav.name}</div>
       `;
       btn.addEventListener('click', () => {
         if (destroyed || isPlayingSeq || locked) return;
@@ -111,8 +111,11 @@ export function startHikariNavian(
             score += Math.max(12, 25 - mistakes * 4);
             mistakes = 0;
             audio.playCorrect();
+            cardEls.forEach((c) => c.classList.add('dance'));
             spawnRoundBurst(container, '✨');
-            fbEl.textContent = 'パーフェクト！光った順番をばっちり再現できたよ！✨';
+            fbEl.textContent = cfg.reverse
+              ? 'すごい！ぎゃく順まで完ぺき！みんな大喜びで踊ってるよ！✨'
+              : 'パーフェクト！光った順番をばっちり再現できたよ！みんな大喜び！✨';
             fbEl.style.color = '#2a8551';
             round++;
             schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 950);

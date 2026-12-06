@@ -1,8 +1,7 @@
 import { audio } from '../audio';
-import { createRandomTraits, NAVIANS } from '../data/monsters';
-import { NavianTraits } from '../types';
-import { MiniGameCallbacks, MiniGameInstance, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
-import { renderNavianSvg } from './navian-svg';
+import { NAVIANS } from '../data/monsters';
+import { NavianDef } from '../types';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, setCheerChip, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
 
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -87,21 +86,23 @@ export function startNavianLineChase(
     const targetStartIdx = Math.floor(Math.random() * cfg.lanes);
     const correctGoalLane = perm[targetStartIdx];
 
-    // Pick Navians for start & goal
-    const chosenNavs = shuffle(NAVIANS).slice(0, cfg.lanes);
+    // Pick Navians for start & goal: both sides are real catalog Navians (image + name) from this land.
+    const landNavians = getNaviansForMiniGame('mitsukeru');
+    const chosenNavs = shuffle(landNavians).slice(0, cfg.lanes);
     const targetNav = chosenNavs[targetStartIdx];
 
-    // Goal Navians (at high levels, similar lookalikes!)
-    const goalTraits: NavianTraits[] = Array.from({ length: cfg.lanes }, (_, idx) => {
-      if (cfg.similarGoals) {
-        return createRandomTraits({
-          mainColor: targetNav.traits.mainColor,
-          horns: (idx % 3) as 0 | 1 | 2,
-          wings: idx % 2 === 0,
-        });
-      }
-      return chosenNavs[(idx + 1) % chosenNavs.length].traits;
-    });
+    // Goal Navians: the correct goal IS the target itself. At high levels the decoys are its
+    // evolution-chain siblings (same chainId, different stage) so they look like close relatives.
+    const chainMates = NAVIANS.filter((n) => n.chainId === targetNav.chainId && n.id !== targetNav.id);
+    const otherPool = shuffle(landNavians.filter((n) => n.id !== targetNav.id && !chosenNavs.includes(n)));
+    const decoyPool: NavianDef[] = cfg.similarGoals
+      ? [...shuffle(chainMates), ...otherPool]
+      : [...otherPool, ...shuffle(chainMates)];
+    const goalNavs: NavianDef[] = Array.from({ length: cfg.lanes }, (_, laneIdx) =>
+      laneIdx === correctGoalLane ? targetNav : decoyPool.shift() ?? targetNav
+    );
+    const guide =
+      landNavians.find((n) => n.id !== targetNav.id && !goalNavs.includes(n) && !chosenNavs.includes(n)) ?? targetNav;
 
     // Convert point list to smooth cubic SVG path
     const buildSvgPathD = (pts: Array<{ x: number; y: number }>): string => {
@@ -129,22 +130,25 @@ export function startNavianLineChase(
 
     let locked = false;
 
+    const faceSize = cfg.lanes >= 5 ? 46 : 54;
     const topRowHtml = chosenNavs
       .map((nav, idx) => {
         const isTarget = idx === targetStartIdx;
         return `
           <div class="lc-node${isTarget ? ' lc-start-target' : ''}">
             ${isTarget ? `<div class="lc-arrow-badge">👇 この子！</div>` : '<div class="lc-arrow-spacer"></div>'}
-            ${renderNavianSvg(nav.traits, { size: cfg.lanes >= 5 ? 54 : 62, anim: isTarget ? 'bounce' : 'none' })}
+            <img src="${nav.uiIcon}" alt="${nav.name}" style="width:${faceSize}px;height:${faceSize}px;object-fit:contain;">
+            <div style="font-size:11px;font-weight:800;">${nav.name}</div>
           </div>
         `;
       })
       .join('');
 
-    const goalRowHtml = goalTraits
-      .map((tr, laneIdx) => `
+    const goalRowHtml = goalNavs
+      .map((nav, laneIdx) => `
         <button type="button" class="lc-goal-btn" data-goal="${laneIdx}">
-          ${renderNavianSvg(tr, { size: cfg.lanes >= 5 ? 54 : 62, anim: 'idle' })}
+          <img src="${nav.uiIcon}" alt="${nav.name}" style="width:${faceSize}px;height:${faceSize}px;object-fit:contain;">
+          <span style="font-size:11px;font-weight:800;">${nav.name}</span>
           <span class="lc-goal-num">${laneIdx + 1}</span>
         </button>
       `)
@@ -154,6 +158,7 @@ export function startNavianLineChase(
       <div class="mg-prompt-banner">
         🧵 <strong>${targetNav.name}</strong> の線を目でおいかけて、ゴールのナビアンをタップしよう！
       </div>
+      ${renderNavianCheerChip(guide, `${targetNav.name}の線は どこへ行くかな？`, 'lc-cheer')}
       <div class="lc-stage">
         <div class="lc-row" style="grid-template-columns: repeat(${cfg.lanes}, 1fr);">${topRowHtml}</div>
         <div class="lc-svg-wrap">
@@ -175,10 +180,11 @@ export function startNavianLineChase(
         </div>
         <div class="lc-row" style="grid-template-columns: repeat(${cfg.lanes}, 1fr);">${goalRowHtml}</div>
       </div>
-      <div class="mg-feedback" id="lc-fb">指や目でゆっくり線をたどって、ゴールをえらんでね！</div>
+      <div class="mg-feedback" id="lc-fb">線は どこへ行くかな？ゆっくり目でたどってみよう♪</div>
     `;
 
     const fbEl = container.querySelector('#lc-fb') as HTMLElement;
+    const cheerEl = container.querySelector('#lc-cheer') as HTMLElement;
     const highlightPath = container.querySelector('#lc-highlight-path') as SVGPathElement | null;
 
     container.querySelectorAll('.lc-goal-btn').forEach((btnEl) => {
@@ -198,7 +204,8 @@ export function startNavianLineChase(
           }
           spawnTapSparkle(btn, '✨ ゴール！', 'ok');
           spawnRoundBurst(container, '🧵');
-          fbEl.textContent = `だいせいかい！${goalLane + 1}ばんのゴールに つながっていたよ！✨`;
+          setCheerChip(cheerEl, targetNav, 'つながった！見つけてくれて ありがとう！✨');
+          fbEl.textContent = `だいせいかい！${targetNav.name}に つながっていたね！✨`;
           fbEl.style.color = '#2a8551';
           round++;
           schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 1050);
@@ -214,7 +221,8 @@ export function startNavianLineChase(
             highlightPath.setAttribute('opacity', '0.45');
             schedule(() => highlightPath.setAttribute('opacity', '0'), 650);
           }
-          fbEl.textContent = `💡 おしい！線がまじわるところを もういちどゆっくり目で追ってみよう♪`;
+          setCheerChip(cheerEl, guide, 'まじわるところで 線はどうなるかな？');
+          fbEl.textContent = `おしい！まじわるところを ゆっくり見てみよう♪`;
           fbEl.style.color = '#c24545';
         }
       });

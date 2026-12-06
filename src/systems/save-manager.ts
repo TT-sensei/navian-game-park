@@ -13,6 +13,58 @@ import { GameResult, ParkTime, SaveData } from '../types';
 
 const SAVE_KEY = 'navian_park_save_v1';
 
+/**
+ * v1 -> v2 migration (35 -> 18 games, zero-base-18 §0.3 / §7.3):
+ * games removed as standalone titles were absorbed into other games.
+ * Carry over only the playCount (as the max) into the absorbing game's
+ * record. Best scores / cleared levels are intentionally NOT carried over.
+ * Source records are left untouched, and the merge is a max(), so applying
+ * it more than once never changes the result (idempotent).
+ */
+const ABSORBED_GAME_MIGRATION: Record<string, string> = {
+  'hide-and-seek': 'navian-hunter',
+  'treasure-hunter': 'navian-hunter',
+  'navian-room-memory': 'navian-change',
+  'navian-dark-explore': 'navian-change',
+  'order-memory': 'hikari-navian',
+  'navian-fork-decision': 'navian-otsukai',
+  'rune-pairs': 'navian-otsukai',
+  'odd-one-out': 'next-pattern',
+  'navian-bunrui': 'navian-rule-change',
+  'sort-puzzle': 'navian-rule-change',
+  'circus-rule-target': 'navian-rule-change',
+  'island-mirror': 'navian-mirror',
+  'spin-silhouette': 'navian-mirror',
+  'path-rotate': 'navian-rescue',
+  'red-blue-stop': 'navian-stop',
+  'color-shape-switch': 'navian-stop',
+  'treasure-location': 'navian-shuffle-carnival',
+};
+
+function migrateAbsorbedGameRecords(data: SaveData): boolean {
+  let changed = false;
+  for (const [fromId, toId] of Object.entries(ABSORBED_GAME_MIGRATION)) {
+    const from = data.records[fromId];
+    if (!from || !Number.isFinite(from.playCount) || from.playCount <= 0) continue;
+    const to = data.records[toId];
+    if (!to) {
+      data.records[toId] = {
+        gameId: toId,
+        playCount: from.playCount,
+        bestScore: 0,
+        bestLevel: 0,
+        lastPlayedDate: typeof from.lastPlayedDate === 'string' ? from.lastPlayedDate : '',
+        clearedLevels: [],
+      };
+      changed = true;
+    } else if (from.playCount > (to.playCount ?? 0)) {
+      to.playCount = from.playCount;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 function todayStr(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -33,7 +85,7 @@ export function createDefaultSave(): SaveData {
     };
   }
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     points: 35,
     glowingAcorns: 1,
     nightUnlocked: false,
@@ -123,9 +175,18 @@ export class SaveManager {
       if (typeof light.selectedNavicharId === 'string') this.data.selectedNavicharId = light.selectedNavicharId;
     }
 
+    // v1 -> v2: carry playCounts of the 17 absorbed games into their
+    // absorbing games (see ABSORBED_GAME_MIGRATION). Runs once via the
+    // schemaVersion gate; the merge itself is idempotent.
+    let migrated = false;
+    if (!raw || typeof raw.schemaVersion !== 'number' || raw.schemaVersion < 2) {
+      migrated = raw ? migrateAbsorbedGameRecords(this.data) : false;
+      this.data.schemaVersion = 2;
+    }
+
     // Retroactively unlock any newly added badges if existing records already qualify
     const newlyUnlocked = this.checkBadges();
-    if (newlyUnlocked.length > 0) {
+    if (migrated || newlyUnlocked.length > 0) {
       this.persist();
     }
 

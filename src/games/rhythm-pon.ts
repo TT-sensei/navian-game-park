@@ -1,6 +1,6 @@
 import { audio } from '../audio';
-import { NAVIANS } from '../data/monsters';
-import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, spawnTapSparkle } from './minigame-runner';
+import { NavianDef } from '../types';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, setCheerChip, spawnTapSparkle } from './minigame-runner';
 
 interface BeatNote {
   hitTimeMs: number;
@@ -8,7 +8,7 @@ interface BeatNote {
   resolved: boolean;
   cuePlayed: boolean;
   noteIdx: number;
-  navianEmoji: string;
+  navian: NavianDef;
 }
 
 export function startRhythmPon(
@@ -35,21 +35,22 @@ export function startRhythmPon(
   const seaNavians = getNaviansForMiniGame('oto');
   const sherina = seaNavians[0];
   const melodin = seaNavians[1] ?? seaNavians[0];
-  const dancers = [melodin, sherina, ...NAVIANS.filter((n) => n.landId !== 'oto')];
+  // 太鼓役・応援役・あわに乗る踊り手は ぜんぶ おともの海のカタログ個体（画像＋名前）。
+  const dancers = seaNavians.length > 0 ? seaNavians : [melodin];
 
   const startTime = performance.now() + 900;
   let score = 0;
   let hits = 0;
   let streak = 0;
   let resolvedCount = 0;
-  const maxScore = cfg.beats * 10;
+  const maxScore = cfg.beats * 25;
 
   container.innerHTML = `
-    <div class="mg-prompt-banner">あわに乗ったナビアンが ${sherina.emoji}リングに重なったら「ポン！」しよう！</div>
+    <div class="mg-prompt-banner">あわに乗ったナビアンが ${sherina.name}のリングに重なったら「ポン！」しよう！</div>
     ${renderNavianCheerChip(melodin, 'ビートに合わせてノリノリでいこう〜♪', 'rp-navian')}
     <div class="rp-lane-wrap">
       <div class="rp-lane" id="rp-lane">
-        <div class="rp-target-ring" id="rp-ring">${sherina.emoji}</div>
+        <div class="rp-target-ring" id="rp-ring"><img src="${sherina.uiIcon}" alt="${sherina.name}" style="width:44px;height:44px;object-fit:contain;"></div>
       </div>
     </div>
     <button type="button" class="rp-pon-btn" id="rp-pon-btn">
@@ -64,7 +65,6 @@ export function startRhythmPon(
   const ponBtn = container.querySelector('#rp-pon-btn') as HTMLButtonElement;
   const fbEl = container.querySelector('#rp-fb') as HTMLElement;
   const cheerEl = container.querySelector('#rp-navian') as HTMLElement;
-  const cheerLine = cheerEl.querySelector('.mg-navian-line') as HTMLElement;
 
   // Build musical beat schedule
   const notes: BeatNote[] = [];
@@ -73,7 +73,7 @@ export function startRhythmPon(
     const dancer = dancers[i % dancers.length];
     const el = document.createElement('div');
     el.className = 'rp-bubble';
-    el.textContent = dancer.emoji;
+    el.innerHTML = `<img src="${dancer.uiIcon}" alt="${dancer.name}" style="width:38px;height:38px;object-fit:contain;">`;
     el.style.opacity = '0';
     laneEl.appendChild(el);
     notes.push({
@@ -82,7 +82,7 @@ export function startRhythmPon(
       resolved: false,
       cuePlayed: false,
       noteIdx: i % 6,
-      navianEmoji: dancer.emoji,
+      navian: dancer,
     });
     const isDouble = cfg.doubleChance > 0 && i < cfg.beats - 1 && Math.random() < cfg.doubleChance;
     cursorMs += isDouble ? Math.round(cfg.beatMs * 0.68) : cfg.beatMs;
@@ -96,6 +96,7 @@ export function startRhythmPon(
 
   function finishIfDone() {
     if (resolvedCount >= cfg.beats) {
+      setCheerChip(cheerEl, sherina, 'さいごまで ノリノリでありがとう！🎶');
       const id = window.setTimeout(() => {
         if (!destroyed) cb.onComplete(score, maxScore);
       }, 600);
@@ -128,28 +129,30 @@ export function startRhythmPon(
       resolvedCount++;
       hits++;
       streak++;
-      cheerEl.classList.remove('hop');
-      void cheerEl.offsetWidth;
-      cheerEl.classList.add('hop');
       if (bestDiff <= 135) {
-        score += 10;
+        // ぴったり！
+        score += 25;
         audio.playShellNote(best.noteIdx);
-        spawnTapSparkle(ringEl, `${best.navianEmoji} ぴったり！✨`, 'note');
-        fbEl.textContent = `${best.navianEmoji} ぴったり！最高のリズム！✨`;
+        spawnTapSparkle(ringEl, `ぴったり！✨`, 'note');
+        fbEl.textContent = `${best.navian.name}と ぴったり！最高のリズム！✨`;
         fbEl.style.color = '#2a8551';
-        cheerLine.innerHTML = `<strong>${melodin.name}：</strong>ナイスビート！${streak >= 3 ? `${streak}れんぞくだよ！🎶` : 'そのちょうし♪'}`;
+        setCheerChip(cheerEl, best.navian, streak >= 3 ? `ぴったり！${streak}れんぞくだよ！🎶` : 'ぴったり！ナイスビート♪');
       } else {
-        score += 7;
+        // おしい！（あとほんの少し）
+        score += 18;
         audio.playDrumBeat(true);
-        spawnTapSparkle(ringEl, `${best.navianEmoji} いいね♪`, 'note');
-        fbEl.textContent = `${best.navianEmoji} いいね！ナイスタイミング♪`;
+        spawnTapSparkle(ringEl, `おしい♪`, 'note');
+        fbEl.textContent = `${best.navian.name}と おしい！あとほんの少しだったね♪`;
         fbEl.style.color = '#2b7bb3';
+        setCheerChip(cheerEl, melodin, 'おしい！つぎは ぴったり合うかな？');
       }
       updateStatus();
       finishIfDone();
     } else {
+      // はずれ（早すぎ・遅すぎ）でも ほのぼの次へ誘う
       streak = 0;
       audio.playDrumBeat(false);
+      setCheerChip(cheerEl, melodin, 'リングに重なるのは いつかな？見てみよう♪');
       fbEl.textContent = 'もうすこしリングに近づいてから「ポン！」だよ♪';
       fbEl.style.color = '#a8621c';
     }
@@ -181,10 +184,12 @@ export function startRhythmPon(
       }
 
       if (dt < -290) {
-        // Missed
+        // Missed （はずれ）: 責めずに次のあわへ
         n.resolved = true;
         n.el.style.opacity = '0';
         resolvedCount++;
+        streak = 0;
+        setCheerChip(cheerEl, n.navian, 'あわは行っちゃったけど、つぎで合うかな？');
         fbEl.textContent = 'つぎのあわに合わせよう♪';
         fbEl.style.color = '#a8621c';
         updateStatus();

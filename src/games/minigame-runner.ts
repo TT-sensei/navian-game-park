@@ -25,10 +25,28 @@ export function getNaviansForMiniGame(landId: Exclude<LandId, 'plaza'>): NavianD
 export function renderNavianCheerChip(navian: NavianDef, line: string, id?: string): string {
   return `
     <div class="mg-navian-cheer"${id ? ` id="${id}"` : ''}>
+      <img class="mg-navian-img" src="${navian.uiIcon}" alt="${navian.name}">
       <span class="mg-navian-emoji" aria-hidden="true">${navian.emoji}</span>
       <span class="mg-navian-line"><strong>${navian.name}：</strong>${line}</span>
     </div>
   `;
+}
+
+/** Update a cheer chip in place: face (catalog image), emoji and line all follow the speaking Navian. */
+export function setCheerChip(chipEl: HTMLElement | null, navian: NavianDef, line: string): void {
+  if (!chipEl) return;
+  const img = chipEl.querySelector('.mg-navian-img') as HTMLImageElement | null;
+  if (img) {
+    img.src = navian.uiIcon;
+    img.alt = navian.name;
+  }
+  const emoji = chipEl.querySelector('.mg-navian-emoji') as HTMLElement | null;
+  if (emoji) emoji.textContent = navian.emoji;
+  const lineEl = chipEl.querySelector('.mg-navian-line') as HTMLElement | null;
+  if (lineEl) lineEl.innerHTML = `<strong>${navian.name}：</strong>${line}`;
+  chipEl.classList.remove('hop');
+  void chipEl.offsetWidth;
+  chipEl.classList.add('hop');
 }
 
 const SPARK_COLORS = ['#ffd447', '#ff87b2', '#59cc87', '#6cc0f5', '#b07cf5', '#ff9f43'];

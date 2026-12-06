@@ -9,38 +9,21 @@ import { startHikariNavian } from '../games/hikari-navian';
 import { startKakureNavian } from '../games/kakure-navian';
 import { attachStageJuice, MiniGameFactory, MiniGameInstance, spawnTapSparkle } from '../games/minigame-runner';
 import { startNavianBlockBuild } from '../games/navian-block-build';
-import { startNavianBunrui } from '../games/navian-bunrui';
 import { startNavianChange } from '../games/navian-change';
-import { startNavianDarkExplore } from '../games/navian-dark-explore';
-import { startNavianForkDecision } from '../games/navian-fork-decision';
 import { startNavianHashi } from '../games/navian-hashi';
 import { startNavianHunter } from '../games/navian-hunter';
 import { startNavianLineChase } from '../games/navian-line-chase';
 import { startNavianMirror } from '../games/navian-mirror';
 import { startNavianOtsukai } from '../games/navian-otsukai';
 import { startNavianRescue } from '../games/navian-rescue';
-import { startNavianRoomMemory } from '../games/navian-room-memory';
 import { startNavianRuleChange } from '../games/navian-rule-change';
 import { startNavianShuffleCarnival } from '../games/navian-shuffle-carnival';
 import { startNavianStop } from '../games/navian-stop';
 import { renderNavianSvg } from '../games/navian-svg';
-import { startCircusRuleTarget } from '../games/circus-rule-target';
-import { startColorShapeSwitch } from '../games/color-shape-switch';
-import { startHideAndSeek } from '../games/hide-and-seek';
-import { startIslandMirror } from '../games/island-mirror';
 import { startNextPattern } from '../games/next-pattern';
-import { startOddOneOut } from '../games/odd-one-out';
-import { startOrderMemory } from '../games/order-memory';
-import { startPathRotate } from '../games/path-rotate';
-import { startRedBlueStop } from '../games/red-blue-stop';
 import { startRhythmPon } from '../games/rhythm-pon';
 import { startRhythmShells } from '../games/rhythm-shells';
-import { startRunePairs } from '../games/rune-pairs';
-import { startSortPuzzle } from '../games/sort-puzzle';
-import { startSpinSilhouette } from '../games/spin-silhouette';
 import { startSpotDifference } from '../games/spot-difference';
-import { startTreasureHunter } from '../games/treasure-hunter';
-import { startTreasureLocation } from '../games/treasure-location';
 import { startSoundHighLow } from '../games/sound-high-low';
 import { ParkScene } from '../scenes/ParkScene';
 import { SaveManager } from '../systems/save-manager';
@@ -52,13 +35,9 @@ const GAME_FACTORIES: Record<string, MiniGameFactory> = {
   'kakure-navian': startKakureNavian,
   'navian-line-chase': startNavianLineChase,
   'navian-change': startNavianChange,
-  'navian-dark-explore': startNavianDarkExplore,
   'hikari-navian': startHikariNavian,
   'navian-otsukai': startNavianOtsukai,
-  'navian-room-memory': startNavianRoomMemory,
-  'navian-bunrui': startNavianBunrui,
   'navian-hashi': startNavianHashi,
-  'navian-fork-decision': startNavianForkDecision,
   'navian-rescue': startNavianRescue,
   'navian-mirror': startNavianMirror,
   'navian-block-build': startNavianBlockBuild,
@@ -68,21 +47,8 @@ const GAME_FACTORIES: Record<string, MiniGameFactory> = {
   'rhythm-shells': startRhythmShells,
   'rhythm-pon': startRhythmPon,
   'sound-high-low': startSoundHighLow,
-  'hide-and-seek': startHideAndSeek,
   'spot-difference': startSpotDifference,
-  'treasure-hunter': startTreasureHunter,
-  'order-memory': startOrderMemory,
-  'rune-pairs': startRunePairs,
-  'treasure-location': startTreasureLocation,
   'next-pattern': startNextPattern,
-  'odd-one-out': startOddOneOut,
-  'sort-puzzle': startSortPuzzle,
-  'island-mirror': startIslandMirror,
-  'path-rotate': startPathRotate,
-  'spin-silhouette': startSpinSilhouette,
-  'circus-rule-target': startCircusRuleTarget,
-  'color-shape-switch': startColorShapeSwitch,
-  'red-blue-stop': startRedBlueStop,
 };
 
 export class UIController {

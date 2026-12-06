@@ -1,7 +1,6 @@
 import { audio } from '../audio';
 import { NAVIANS } from '../data/monsters';
-import { MiniGameCallbacks, MiniGameInstance, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
-import { renderNavianSvg } from './navian-svg';
+import { getNaviansForMiniGame, MiniGameCallbacks, MiniGameInstance, renderNavianCheerChip, setCheerChip, spawnRoundBurst, spawnTapSparkle } from './minigame-runner';
 
 interface BlockLevelConfig {
   size: number;
@@ -327,7 +326,9 @@ export function startNavianBlockBuild(
 
     const target = cfg.presets[round % cfg.presets.length].map((row) => [...row]);
     const player: number[][] = Array.from({ length: cfg.size }, () => Array(cfg.size).fill(0));
-    const builder = NAVIANS[(round + 6) % NAVIANS.length];
+    // 監督役は うごきの島のカタログ個体（名前付き）。ラウンドごとに交代する。
+    const islandNavians = getNaviansForMiniGame('ugokasu');
+    const builder = islandNavians[round % islandNavians.length] ?? NAVIANS[0];
 
     let toolMode: 'add' | 'sub' = 'add';
     let locked = false;
@@ -341,11 +342,12 @@ export function startNavianBlockBuild(
         <div class="mg-prompt-banner">
           🧱 設計図とおなじ形になるように、ブロックをつみ上げよう！
         </div>
+        ${renderNavianCheerChip(builder, 'かんとくだよ！設計図を よく見てみよう♪', 'bk-cheer')}
         <div class="bk-layout">
           <div class="bk-blueprint-panel">
             <div class="bk-panel-head">
-              ${renderNavianSvg(builder.traits, { size: 42, anim: 'idle' })}
-              <span><strong>${builder.name}の設計図</strong></span>
+              <img src="${builder.uiIcon}" alt="${builder.name}" style="width:42px;height:42px;object-fit:contain;">
+              <span><strong>かんとく ${builder.name}の設計図</strong></span>
             </div>
             <div class="bk-views-grid">
               <div class="bk-view-card">
@@ -448,8 +450,9 @@ export function startNavianBlockBuild(
           const wrap = container.querySelector('#bk-iso-wrap') as HTMLElement;
           if (wrap) spawnTapSparkle(wrap, '🧱 かんせい！✨', 'ok');
           spawnRoundBurst(container, '🧱');
+          setCheerChip(container.querySelector('#bk-cheer') as HTMLElement, builder, 'かんせい！設計図どおりだね！✨');
           const fbEl = container.querySelector('#bk-fb') as HTMLElement;
-          fbEl.textContent = `パーフェクト！設計図どおりの建築ができたよ！✨`;
+          fbEl.textContent = `パーフェクト！${builder.name}も大よろこび！✨`;
           fbEl.style.color = '#2a8551';
           round++;
           schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 1100);
@@ -462,7 +465,7 @@ export function startNavianBlockBuild(
           if (!okTop) hints.push('「うえから」見た場所');
           if (!okFront) hints.push('「まえから」の高さ');
           if (!okSide) hints.push('「みぎから」の高さ');
-          renderView(`💡 おしい！${hints.join(' と ')} をもういちど見くらべてみよう！`, '#c24545');
+          renderView(`おしい！${hints.join(' と ')}は どうなっているかな？`, '#c24545');
         }
       });
     };
