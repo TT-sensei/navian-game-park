@@ -768,7 +768,7 @@ export class UIController {
     }
     const land = getLand(boss.landId);
     const disc = save.navians[boss.id]?.discovered;
-    const guide = getNavicharById(save.selectedNavicharId);
+    const guide = getEncounterNaviansByLand(boss.landId)[0] ?? boss;
 
     this.root.innerHTML = `
       <div class="play-screen" data-land="${boss.landId}">
@@ -796,7 +796,7 @@ export class UIController {
               </div>
             </div>
             <div class="gs-guide-box">
-              <img src="${guide.uiIcon}" alt="${guide.name}" class="gs-guide-avatar">
+              <div class="gs-guide-avatar">${renderNavianSvg(guide.traits, { size: 96, anim: "idle" })}</div>
               <div class="gs-guide-text">
                 <div class="gs-guide-title">${guide.name}からのあそび方ガイド（${game.name}）</div>
                 <div>${game.howToPlay}</div>
@@ -842,7 +842,7 @@ export class UIController {
     }
     const land = getLand(game.landId);
     const rec = save.records[game.id];
-    const guide = getNavicharById(save.selectedNavicharId);
+    const guide = getEncounterNaviansByLand(game.landId)[0] ?? NAVIANS[0];
     const mat = this.getMaterialLabel(game.materialId);
 
     const diffButtons = [1, 2, 3, 4, 5]
@@ -869,7 +869,7 @@ export class UIController {
         <div class="play-stage play-stage-select">
           <div class="panel gs-full-card">
             <div class="gs-guide-box">
-              <img src="${guide.uiIcon}" alt="${guide.name}" class="gs-guide-avatar">
+              <div class="gs-guide-avatar">${renderNavianSvg(guide.traits, { size: 96, anim: "idle" })}</div>
               <div class="gs-guide-text">
                 <div class="gs-guide-title">${guide.name}からのあそび方ガイド</div>
                 <div>${game.howToPlay}</div>
@@ -977,7 +977,7 @@ export class UIController {
         <div class="mg-juice-bar">
           <div class="mg-companion">
             <div class="mg-companion-avatar-wrap" id="mg-comp-wrap">
-              <img class="mg-companion-avatar" src="${companion.uiIcon}" alt="${companion.name}">
+              ${renderNavianSvg(companion.traits, { size: 96, anim: "idle", className: "mg-companion-avatar-svg" })}
               <div class="mg-companion-fx" id="mg-comp-fx"></div>
             </div>
             <div class="mg-companion-bubble" id="mg-comp-msg">
@@ -1060,7 +1060,7 @@ export class UIController {
             ? superLines[(ev.combo - 3) % superLines.length]
             : cheerLines[ev.combo % cheerLines.length];
         compMsg.className = 'mg-companion-bubble is-cheer';
-        compMsg.innerHTML = `${companion.emoji} <strong>${companion.name}：</strong>${line}`;
+        compMsg.innerHTML = `<strong>${companion.name}：</strong>${line}`;
         spawnCompanionFx(ev.combo >= 3 ? ['💖', '🌟', '✨'] : ['💖', '✨']);
 
         if (ev.combo >= 2) {
@@ -1078,7 +1078,7 @@ export class UIController {
 
         const hint = encourageLines[Math.floor(Math.random() * encourageLines.length)];
         compMsg.className = 'mg-companion-bubble is-hint';
-        compMsg.innerHTML = `${companion.emoji} <strong>${companion.name}：</strong>${hint}`;
+        compMsg.innerHTML = `<strong>${companion.name}：</strong>${hint}`;
         spawnCompanionFx(['💡']);
 
         comboBadge.className = 'mg-combo-badge tier-1';
@@ -1181,9 +1181,9 @@ export class UIController {
     const game = getGameById(res.gameId)!;
     const land = getLand(game.landId);
     const mat = this.getMaterialLabel(res.materialId);
-    const guide = getNavicharById(save.selectedNavicharId);
-    const encMsg = guide.encouragements[Math.floor(Math.random() * guide.encouragements.length)];
     const navian = res.encounteredNavianId ? getNavianById(res.encounteredNavianId) : null;
+    const guide = navian ?? getEncounterNaviansByLand(game.landId)[0] ?? NAVIANS[0];
+    const encMsg = ['いっしょに遊べてうれしいな！次も挑戦しよう！', 'その調子！きみの力を見せてね！', 'よく見て考えたね！すごいよ！'][Math.floor(Math.random() * 3)];
     const isBossResult = Boolean(res.bossId);
     const evolvedNavians = (res.newlyEvolvedNavianIds ?? [])
       .map((id) => getNavianById(id))
@@ -1263,7 +1263,7 @@ export class UIController {
             }
 
             <div class="result-guide-line">
-              <img src="${guide.uiIcon}" alt="${guide.name}" style="width:42px;height:42px;object-fit:contain;">
+              ${renderNavianSvg(guide.traits, { size: 56, anim: "idle" })}
               <span><strong>${guide.name}：</strong>「${encMsg}」</span>
             </div>
 
