@@ -8,7 +8,7 @@
 
 必要環境は Node.js 20 以上です。
 
-1. `npm install` でビルド用ツールを準備します。
+1. `npm ci` でロックファイルどおりにビルド用ツールを準備します。
 2. `npm run check:registry` で35本のゲーム定義と起動処理の対応・重複を確認します。
 3. `npm run build` で `src/main.ts` から `dist/bundle.js` を生成します。
 3. `index.html` をブラウザーで開き、動作を確認します。
