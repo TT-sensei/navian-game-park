@@ -5288,6 +5288,7 @@ html, body {
   user-select: none;
   -webkit-user-drag: none;
 }
-.nv-art.nv-anim-idle img { animation: nvGentleBob 3.2s ease-in-out infinite; }
-.nv-art.nv-anim-bounce img { animation: nvHappyBounce 1.4s ease-in-out infinite; }
-.nv-art.nv-anim-hide img { animation: nvPeekSway 3.4s ease-in-out infinite; }
+/* NOTE: no idle/bounce/hide animation on Navian artwork in game screens.
+   The continuous bobbing/bouncing/swaying of every character tile made the
+   whole game screen feel like it was shaking, so the artwork stays still.
+   One-shot reaction effects (sparkles, pops, companion jump) are kept. */

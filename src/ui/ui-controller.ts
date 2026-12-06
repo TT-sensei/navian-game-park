@@ -4,7 +4,7 @@ import { BUILDINGS } from '../data/buildings';
 import { getNavicharById, NAVICHARS } from '../data/characters';
 import { GAMES, getGameById, getGamesByLand } from '../data/games';
 import { getLand, LANDS } from '../data/lands';
-import { getBossesByLand, getEncounterNaviansByLand, getNavianById, getNaviansByLand, NAVIANS, SOUND_TYPE_LABELS } from '../data/monsters';
+import { getBossesByLand, getDisplayForm, getEncounterNaviansByLand, getNavianById, getNaviansByLand, NAVIANS, SOUND_TYPE_LABELS } from '../data/monsters';
 import { startHikariNavian } from '../games/hikari-navian';
 import { startKakureNavian } from '../games/kakure-navian';
 import { attachStageJuice, MiniGameFactory, MiniGameInstance, spawnTapSparkle } from '../games/minigame-runner';
@@ -525,7 +525,8 @@ export class UIController {
 
     const rosterHtml = gatheredNavians
       .map((n) => {
-        const hearts = save.navians[n.id]?.hearts ?? 0;
+        // Gathered walkers may be an evolved form; hearts live on the individual (chainId).
+        const hearts = save.navians[n.chainId]?.hearts ?? 0;
         return `
           <button type="button" class="festival-navian-chip" data-fest-navian="${n.id}" title="${n.name}をタップしてお祝いしよう！">
             <img src="${n.uiIcon}" alt="${n.name}">
@@ -601,7 +602,9 @@ export class UIController {
   private renderLandDetail(save: ReturnType<SaveManager['getData']>): void {
     const land = getLand(this.selectedLand ?? 'plaza');
     const games = getGamesByLand(land.id);
-    const localNavians = getNaviansByLand(land.id).filter((n) => n.stage !== 'boss');
+    // One chip per individual (base forms only): an evolved individual shows
+    // its current form here instead of appearing as an extra chip.
+    const localNavians = getNaviansByLand(land.id).filter((n) => n.stage === 'base');
     const landBosses = getBossesByLand(land.id);
     const landBuildings = BUILDINGS.filter((b) => b.landId === land.id);
     const matCount = land.materialId ? save.materials[land.materialId] ?? 0 : 0;
@@ -652,11 +655,12 @@ export class UIController {
     const naviansHtml = localNavians
       .map((n) => {
         const disc = save.navians[n.id]?.discovered;
+        const form = getDisplayForm(n, save.navians[n.id]?.formStage);
         return `
           <div class="mini-navian-chip">
-            <img src="${n.uiIcon}" alt="${disc ? n.name : '？？？'}" class="${disc ? '' : 'silhouette'}">
+            <img src="${form.uiIcon}" alt="${disc ? form.name : '？？？'}" class="${disc ? '' : 'silhouette'}">
             <div>
-              <div>${disc ? `${n.emoji} ${n.name}` : '？？？'}</div>
+              <div>${disc ? `${form.emoji} ${form.name}` : '？？？'}</div>
               <div style="font-size:11px;color:#7a5c44;">${disc ? `♥ ${save.navians[n.id].hearts}` : 'まだ出会ってないよ'}</div>
             </div>
           </div>
@@ -1459,11 +1463,18 @@ export class UIController {
         { key: 'lastevo', label: 'さいしゅうしんか' },
         { key: 'boss', label: '👑ボス' },
       ];
-      const shown = NAVIANS.filter((n) => this.encycStageFilter === 'all' || n.stage === this.encycStageFilter);
+      // One card per individual (base forms + bosses). Evolution changes an
+      // individual's current form on its own card — it never adds a card.
+      const currentStageOf = (n: (typeof NAVIANS)[number]): NavianStage =>
+        n.stage === 'boss' ? 'boss' : (save.navians[n.id]?.formStage ?? 'base');
+      const individuals = NAVIANS.filter((n) => n.stage === 'base' || n.stage === 'boss');
+      const shown = individuals.filter(
+        (n) => this.encycStageFilter === 'all' || currentStageOf(n) === this.encycStageFilter
+      );
       bodyHtml = `
         <div style="font-size:13px;color:#7a5c44;margin-bottom:8px;">
-          なかまになった種：<strong>${this.saveManager.getDiscoveredCount()} / ${this.saveManager.getBaseNavianCount()}</strong> ｜ 進化したすがた：<strong>${this.saveManager.getEvolvedNavianCount()} / 190</strong> ｜ ボス：<strong>${this.saveManager.getBossDiscoveredCount()} / 51</strong><br>
-          いつものナビアンと仲良くなると進化するよ。ボスはランドの「ボスちょうせん」で仲間になるよ♪
+          なかまになった種：<strong>${this.saveManager.getDiscoveredCount()} / ${this.saveManager.getBaseNavianCount()}</strong> ｜ しんかした なかま：<strong>${this.saveManager.getEvolvedNavianCount()} / ${this.saveManager.getBaseNavianCount()}</strong> ｜ ボス：<strong>${this.saveManager.getBossDiscoveredCount()} / 51</strong><br>
+          いつものナビアンと仲良くなると、その子が進化するよ（なかまの数は増えないよ）。ボスはランドの「ボスちょうせん」で仲間になるよ♪
         </div>
         <div class="tabs-bar" style="margin-bottom:10px;">
           ${filterChips.map((c) => `<button type="button" class="tab-btn${this.encycStageFilter === c.key ? ' active' : ''}" data-stage-filter="${c.key}">${c.label}</button>`).join('')}
@@ -1473,27 +1484,28 @@ export class UIController {
             const st = save.navians[n.id];
             const disc = st?.discovered;
             const land = getLand(n.landId);
-            const baseName = n.chainId !== n.id ? getNavianById(n.chainId)?.name : undefined;
-            const chainLine = n.stage === 'evolved' && baseName ? `${baseName}の しんかした すがた` : n.stage === 'lastevo' && baseName ? `${baseName}の さいしゅうしんか` : n.stage === 'boss' ? 'ボスちょうせんで なかまになるよ' : 'パークのなかま';
+            const form = getDisplayForm(n, st?.formStage);
+            const curStage = currentStageOf(n);
+            const chainLine = st?.formStage === 'lastevo' ? `${n.name}の さいしゅうしんかした すがた` : st?.formStage === 'evolved' ? `${n.name}の しんかした すがた` : n.stage === 'boss' ? 'ボスちょうせんで なかまになるよ' : 'パークのなかま';
             return `
               <div class="item-card">
                 <div class="item-card-top">
-                  <img src="${n.uiIcon}" alt="${disc ? n.name : '？？？'}" loading="lazy" class="encyc-navian-img${disc ? '' : ' silhouette'}">
+                  <img src="${form.uiIcon}" alt="${disc ? form.name : '？？？'}" loading="lazy" class="encyc-navian-img${disc ? '' : ' silhouette'}">
                   <div>
-                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name} ｜ ${stageLabel[n.stage]}</div>
-                    <div style="font-size:16px;font-weight:800;">${disc ? `${n.emoji} ${n.name}` : '？？？'}</div>
+                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name} ｜ ${stageLabel[curStage]}</div>
+                    <div style="font-size:16px;font-weight:800;">${disc ? `${form.emoji} ${form.name}` : '？？？'}</div>
                     <div style="font-size:12px;color:#b8660b;">${disc ? `♥ なかよし ${st.hearts} ｜ ${chainLine}` : chainLine}</div>
                   </div>
                 </div>
                 <div style="font-size:12.5px;color:#5c4736;line-height:1.4;">
-                  ${disc ? n.description : 'まだ出会っていないふしぎなナビアンだよ。'}
+                  ${disc ? form.description : 'まだ出会っていないふしぎなナビアンだよ。'}
                 </div>
                 ${
                   disc
                     ? `
-                      <div style="font-size:12px;color:#7a5c44;">📍 お気に入り：${n.favoriteSpot}</div>
-                      <button type="button" class="btn btn-cream btn-sm" data-cry="${n.traits.soundType}" style="margin-top:6px;">
-                        🔊 なきごえ：${SOUND_TYPE_LABELS[n.traits.soundType]}
+                      <div style="font-size:12px;color:#7a5c44;">📍 お気に入り：${form.favoriteSpot}</div>
+                      <button type="button" class="btn btn-cream btn-sm" data-cry="${form.traits.soundType}" style="margin-top:6px;">
+                        🔊 なきごえ：${SOUND_TYPE_LABELS[form.traits.soundType]}
                       </button>
                     `
                     : ''

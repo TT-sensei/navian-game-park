@@ -1,7 +1,7 @@
 import { BADGES } from '../data/badges';
 import { BUILDINGS, getBuildingById } from '../data/buildings';
 import { getGameById } from '../data/games';
-import { getEncounterNaviansByLand, getNavianById, NAVIANS } from '../data/monsters';
+import { getChainForm, getEncounterNaviansByLand, getNavianById, NAVIANS } from '../data/monsters';
 import {
   loadLightSettings,
   registerAutoSave,
@@ -65,6 +65,55 @@ function migrateAbsorbedGameRecords(data: SaveData): boolean {
   return changed;
 }
 
+/**
+ * v2 -> v3 migration (evolution fix): in v2 (commit 0513e3a) evolving a
+ * Navian registered the evolved / last-evolution catalog entries as separate
+ * discovered individuals, so the friend count and the park population grew.
+ * Evolution is a transformation of the SAME individual: fold any discovered
+ * evolved/lastevo entries back into the base individual's entry as its
+ * current form (formStage), merging hearts by max() so nothing inflates,
+ * and clear the form entries so they are no longer counted as individuals.
+ * Idempotent: after folding, form entries are undiscovered and stay so.
+ */
+function migrateEvolutionForms(data: SaveData): boolean {
+  let changed = false;
+  for (const base of NAVIANS) {
+    if (base.stage !== 'base') continue;
+    const baseEntry = data.navians[base.id];
+    if (!baseEntry) continue;
+    let stage = baseEntry.formStage;
+    for (const formStage of ['evolved', 'lastevo'] as const) {
+      const form = getChainForm(base.chainId, formStage);
+      if (!form) continue;
+      const formEntry = data.navians[form.id];
+      if (!formEntry || !formEntry.discovered) continue;
+      if (formStage === 'lastevo') stage = 'lastevo';
+      else if (!stage) stage = 'evolved';
+      baseEntry.hearts = Math.max(baseEntry.hearts, formEntry.hearts);
+      baseEntry.encounters += formEntry.encounters;
+      if (!baseEntry.discovered) {
+        baseEntry.discovered = true;
+        baseEntry.firstMetDate = formEntry.firstMetDate || baseEntry.firstMetDate;
+      }
+      formEntry.discovered = false;
+      formEntry.hearts = 0;
+      formEntry.encounters = 0;
+      formEntry.firstMetDate = '';
+      changed = true;
+    }
+    // A base whose hearts already passed a threshold keeps that form.
+    if (baseEntry.discovered && !stage) {
+      if (baseEntry.hearts >= 12 && getChainForm(base.chainId, 'lastevo')) stage = 'lastevo';
+      else if (baseEntry.hearts >= 5 && getChainForm(base.chainId, 'evolved')) stage = 'evolved';
+    }
+    if (stage && baseEntry.formStage !== stage) {
+      baseEntry.formStage = stage;
+      changed = true;
+    }
+  }
+  return changed;
+}
+
 function todayStr(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -85,7 +134,7 @@ export function createDefaultSave(): SaveData {
     };
   }
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     points: 35,
     glowingAcorns: 1,
     nightUnlocked: false,
@@ -184,6 +233,14 @@ export class SaveManager {
       this.data.schemaVersion = 2;
     }
 
+    // v2 -> v3: evolution is a transformation of the same individual.
+    // Fold separately-discovered evolved/lastevo entries back into the
+    // base individual's formStage (see migrateEvolutionForms).
+    if (!raw || typeof raw.schemaVersion !== 'number' || raw.schemaVersion < 3) {
+      if (raw && migrateEvolutionForms(this.data)) migrated = true;
+      this.data.schemaVersion = 3;
+    }
+
     // Retroactively unlock any newly added badges if existing records already qualify
     const newlyUnlocked = this.checkBadges();
     if (migrated || newlyUnlocked.length > 0) {
@@ -226,48 +283,54 @@ export class SaveManager {
     return true;
   }
 
+  /**
+   * Evolution = the SAME individual changing form. This only advances the
+   * base individual's formStage (hearts >= 5: evolved, >= 12: lastevo) and
+   * NEVER marks the evolved/lastevo catalog entries as discovered, so the
+   * friend count and park population do not grow. Returns the catalog ids
+   * of the new forms purely so the UI can celebrate them.
+   */
   private unlockEvolutionStages(chainId: string): string[] {
     const base = NAVIANS.find((n) => n.chainId === chainId && n.stage === 'base');
     if (!base) return [];
     const baseEntry = this.data.navians[base.id];
-    if (!baseEntry) return [];
-    const evolved = NAVIANS.find((n) => n.chainId === chainId && n.stage === 'evolved');
-    const final = NAVIANS.find((n) => n.chainId === chainId && n.stage === 'lastevo');
-    const unlocked: string[] = [];
-    if (baseEntry.hearts >= 5 && evolved) {
-      const entry = this.data.navians[evolved.id];
-      if (entry && !entry.discovered) {
-        entry.discovered = true;
-        entry.firstMetDate = todayStr();
-        entry.encounters = Math.max(1, entry.encounters);
-        unlocked.push(evolved.id);
-      }
-    }
-    if (baseEntry.hearts >= 12 && evolved && final) {
-      const evolvedEntry = this.data.navians[evolved.id];
-      const finalEntry = this.data.navians[final.id];
-      if (evolvedEntry?.discovered && finalEntry && !finalEntry.discovered) {
-        finalEntry.discovered = true;
-        finalEntry.firstMetDate = todayStr();
-        finalEntry.encounters = Math.max(1, finalEntry.encounters);
-        unlocked.push(final.id);
-      }
-    }
-    return unlocked;
+    if (!baseEntry || !baseEntry.discovered) return [];
+    const target: 'evolved' | 'lastevo' | null =
+      baseEntry.hearts >= 12 && getChainForm(chainId, 'lastevo')
+        ? 'lastevo'
+        : baseEntry.hearts >= 5 && getChainForm(chainId, 'evolved')
+          ? 'evolved'
+          : null;
+    if (!target) return [];
+    const rank = (s?: string): number => (s === 'lastevo' ? 2 : s === 'evolved' ? 1 : 0);
+    if (rank(baseEntry.formStage) >= rank(target)) return [];
+    baseEntry.formStage = target;
+    const form = getChainForm(chainId, target);
+    return form ? [form.id] : [];
   }
 
+  /**
+   * Tapping a Navian in the park is a friendly interaction only: the Navian
+   * reacts (handled by the caller), and a first tap can still count as
+   * meeting the individual — but tapping NEVER adds hearts. Hearts grow
+   * only through game encounters and boss challenges.
+   * Tapping an evolved form resolves to its base individual, so hearts and
+   * discovery stay on the one individual.
+   */
   public petNavian(navianId: string): { hearts: number; newlyEvolvedNavianIds: string[] } {
-    const entry = this.data.navians[navianId];
+    const def = getNavianById(navianId);
+    const individualId =
+      def && (def.stage === 'evolved' || def.stage === 'lastevo') ? def.chainId : navianId;
+    const entry = this.data.navians[individualId];
     if (!entry) return { hearts: 0, newlyEvolvedNavianIds: [] };
     if (!entry.discovered) {
       entry.discovered = true;
       entry.firstMetDate = todayStr();
       entry.encounters = Math.max(1, entry.encounters);
     }
-    entry.hearts = Math.min(99, entry.hearts + 1);
-    const navian = getNavianById(navianId);
+    const individual = getNavianById(individualId);
     const newlyEvolvedNavianIds =
-      navian?.stage === 'base' ? this.unlockEvolutionStages(navian.chainId) : [];
+      individual?.stage === 'base' ? this.unlockEvolutionStages(individual.chainId) : [];
     this.checkBadges();
     this.persist();
     this.emit();
@@ -544,9 +607,10 @@ export class SaveManager {
     return NAVIANS.filter((n) => n.stage === 'base').length;
   }
 
+  /** Individuals (not forms) that have evolved at least once. */
   public getEvolvedNavianCount(): number {
     return NAVIANS.filter(
-      (n) => (n.stage === 'evolved' || n.stage === 'lastevo') && this.data.navians[n.id]?.discovered
+      (n) => n.stage === 'base' && this.data.navians[n.id]?.formStage
     ).length;
   }
 

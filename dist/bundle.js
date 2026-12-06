@@ -554,19 +554,6 @@
   var NAVIAN_TAILS = ["\u3057\u307E\u6A21\u69D8", "\u307E\u308B\u3044", "\u9577\u3044", "\u306A\u3057"];
   var NAVIAN_SHAPES = ["\u4E38\u578B", "\u3068\u304C\u308A", "\u3075\u3063\u304F\u3089"];
   var NAVIAN_PATTERNS = ["none", "spots", "stripes", "star"];
-  var NAVIAN_COLOR_PALETTE = {
-    \u3042\u304B: { fill: "#eb5959", dark: "#c43b3b", light: "#ff8a8a", belly: "#ffe0e0" },
-    \u3042\u304A: { fill: "#4a99eb", dark: "#2c72bd", light: "#82c0ff", belly: "#dcf0ff" },
-    \u307F\u3069\u308A: { fill: "#4ab874", dark: "#2d8a51", light: "#84db9e", belly: "#dffae8" },
-    \u304D\u3044\u308D: { fill: "#f4c23d", dark: "#c99318", light: "#ffe082", belly: "#fff5d1" },
-    \u3080\u3089\u3055\u304D: { fill: "#9c6de0", dark: "#7246b5", light: "#c3a1f7", belly: "#eee3ff" },
-    \u30D4\u30F3\u30AF: { fill: "#f075ad", dark: "#c44982", light: "#ffa8cf", belly: "#ffe3f0" }
-  };
-  var HORN_COLOR_HEX = {
-    \u3042\u304B: "#e84848",
-    \u304D\u3044\u308D: "#ffd154",
-    \u3057\u308D: "#fff4dc"
-  };
   var SOUND_TYPE_LABELS = {
     bell: "\u30C1\u30EA\u30F3\u266A\uFF08\u3059\u305A\uFF09",
     boing: "\u30D3\u30E8\u30FC\u30F3\u266A\uFF08\u306F\u305A\u307F\uFF09",
@@ -8986,6 +8973,13 @@
   function getNavianById(id) {
     return NAVIANS.find((n) => n.id === id);
   }
+  function getChainForm(chainId, stage) {
+    return NAVIANS.find((n) => n.chainId === chainId && n.stage === stage);
+  }
+  function getDisplayForm(individual, formStage) {
+    if (individual.stage !== "base" || !formStage) return individual;
+    return getChainForm(individual.chainId, formStage) ?? individual;
+  }
   function getEncounterNaviansByLand(landId) {
     if (landId === "plaza") return [];
     return NAVIANS.filter((n) => n.landId === landId && n.stage === "base");
@@ -9713,15 +9707,29 @@
         "yukimaru-snow-puff",
         "hinoko-ember-newt"
       ];
-      const activeIds = new Set(RESIDENTS);
-      const discovered = NAVIANS.filter((n) => save.navians[n.id]?.discovered && !activeIds.has(n.id));
+      const activeIndividualIds = new Set(RESIDENTS);
+      const discovered = NAVIANS.filter(
+        (n) => (n.stage === "base" || n.stage === "boss") && save.navians[n.id]?.discovered && !activeIndividualIds.has(n.id)
+      );
       discovered.sort((a, b) => (save.navians[b.id]?.hearts ?? 0) - (save.navians[a.id]?.hearts ?? 0));
       for (const n of discovered) {
-        if (activeIds.size >= 16) break;
-        activeIds.add(n.id);
+        if (activeIndividualIds.size >= 16) break;
+        activeIndividualIds.add(n.id);
       }
+      const displayDefs = [];
       for (const def of NAVIANS) {
-        if (!activeIds.has(def.id)) continue;
+        if (!activeIndividualIds.has(def.id)) continue;
+        displayDefs.push(getDisplayForm(def, save.navians[def.id]?.formStage));
+      }
+      const displayIds = new Set(displayDefs.map((d) => d.id));
+      for (let i = this.navians.length - 1; i >= 0; i--) {
+        const wn = this.navians[i];
+        if (displayIds.has(wn.id)) continue;
+        wn.sprite.destroy();
+        wn.glow?.destroy();
+        this.navians.splice(i, 1);
+      }
+      for (const def of displayDefs) {
         if (this.navians.some((n) => n.id === def.id)) continue;
         this.ensureNavianTexture(def, () => this.spawnNavianSprite(def));
       }
@@ -10640,6 +10648,11 @@
   function countDiscoveredBosses(s) {
     return Object.entries(s.navians).filter(([id, n]) => n.discovered && BOSS_IDS.has(id)).length;
   }
+  var INDIVIDUAL_IDS = NAVIANS.filter((n) => n.stage === "base" || n.stage === "boss").map((n) => n.id);
+  var MAX_INDIVIDUAL_COUNT = INDIVIDUAL_IDS.length;
+  function countDiscoveredIndividuals(s) {
+    return INDIVIDUAL_IDS.filter((id) => s.navians[id]?.discovered).length;
+  }
   var BADGES = [
     {
       id: "first-play",
@@ -10708,7 +10721,7 @@
       icon: "\u{1F43E}",
       description: "\u30CA\u30D3\u30A2\u30F3\u30923\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
       hint: "\u30DF\u30CB\u30B2\u30FC\u30E0\u3092\u904A\u3093\u3060\u308A\u30D1\u30FC\u30AF\u3092\u30BF\u30C3\u30D7\u3057\u305F\u308A\u3057\u3066\u3001\u30CA\u30D3\u30A2\u30F3\u30923\u7A2E\u985E\u898B\u3064\u3051\u3088\u3046\uFF01",
-      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 3
+      check: (s) => countDiscoveredIndividuals(s) >= 3
     },
     {
       id: "navian-friend-8",
@@ -10716,7 +10729,7 @@
       icon: "\u{1F4D6}",
       description: "\u30CA\u30D3\u30A2\u30F3\u30928\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
       hint: "\u3044\u308D\u3093\u306A\u30E9\u30F3\u30C9\u3067\u30DF\u30CB\u30B2\u30FC\u30E0\u3092\u904A\u3093\u3067\u30018\u7A2E\u985E\u306E\u30CA\u30D3\u30A2\u30F3\u306B\u51FA\u4F1A\u304A\u3046\uFF01",
-      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 8
+      check: (s) => countDiscoveredIndividuals(s) >= 8
     },
     {
       id: "builder-first",
@@ -10740,31 +10753,31 @@
       icon: "\u{1F496}",
       description: "\u30CA\u30D3\u30A2\u30F3\u309230\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
       hint: "\u3044\u308D\u3093\u306A\u30E9\u30F3\u30C9\u3067\u904A\u3093\u3067\u300130\u7A2E\u985E\u306E\u30CA\u30D3\u30A2\u30F3\u306B\u51FA\u4F1A\u304A\u3046\uFF01",
-      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 30
+      check: (s) => countDiscoveredIndividuals(s) >= 30
     },
     {
       id: "navian-friend-100",
       name: "\u30CA\u30D3\u30A2\u30F3\u30DE\u30B9\u30BF\u30FC",
       icon: "\u{1F31F}",
-      description: "\u30CA\u30D3\u30A2\u30F3\u3092100\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
-      hint: "\u3057\u3093\u304B\u3057\u305F\u59FF\u306E\u30CA\u30D3\u30A2\u30F3\u306B\u3082\u51FA\u4F1A\u3063\u3066\u3001100\u7A2E\u985E\u3092\u3081\u3056\u305D\u3046\uFF01",
-      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 100
+      description: "\u30CA\u30D3\u30A2\u30F3\u309243\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
+      hint: "\u3044\u308D\u3093\u306A\u30E9\u30F3\u30C9\u3067\u904A\u3093\u3067\u300143\u7A2E\u985E\u306E\u306A\u304B\u307E\u3092\u3081\u3056\u305D\u3046\uFF01",
+      check: (s) => countDiscoveredIndividuals(s) >= 43
     },
     {
       id: "navian-friend-200",
       name: "\u30CA\u30D3\u30A2\u30F3\u5927\u535A\u58EB",
       icon: "\u{1F393}",
-      description: "\u30CA\u30D3\u30A2\u30F3\u3092200\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
-      hint: "\u3055\u3044\u3057\u3085\u3046\u3057\u3093\u304B\u306E\u30CA\u30D3\u30A2\u30F3\u306B\u3082\u51FA\u4F1A\u3063\u3066\u3001200\u7A2E\u985E\u3092\u3081\u3056\u305D\u3046\uFF01",
-      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 200
+      description: "\u30CA\u30D3\u30A2\u30F3\u309287\u7A2E\u985E\u4EE5\u4E0A\u767A\u898B\u3057\u305F\uFF01",
+      hint: "\u30DC\u30B9\u3082\u3075\u304F\u3081\u3066\u300187\u7A2E\u985E\u306E\u306A\u304B\u307E\u3092\u3081\u3056\u305D\u3046\uFF01",
+      check: (s) => countDiscoveredIndividuals(s) >= 87
     },
     {
       id: "navian-friend-all",
       name: "\u30CA\u30D3\u30A2\u30F3\u5168\u54E1\u96C6\u5408",
       icon: "\u{1F3C6}",
-      description: "\u5168336\u7A2E\u985E\u306E\u30CA\u30D3\u30A2\u30F3\u3068\u51FA\u4F1A\u3063\u305F\uFF01",
-      hint: "\u30DC\u30B9\u3082\u3075\u304F\u3081\u3066\u3001\u5168336\u7A2E\u985E\u306E\u30CA\u30D3\u30A2\u30F3\u3068\u51FA\u4F1A\u304A\u3046\uFF01",
-      check: (s) => Object.values(s.navians).filter((n) => n.discovered).length >= 336
+      description: "\u5168146\u7A2E\u985E\u306E\u30CA\u30D3\u30A2\u30F3\u3068\u51FA\u4F1A\u3063\u305F\uFF01",
+      hint: "\u30DC\u30B9\u3082\u3075\u304F\u3081\u3066\u3001\u5168146\u7A2E\u985E\uFF0895\u7A2E\u306E\u306A\u304B\u307E\uFF0B51\u4F53\u306E\u30DC\u30B9\uFF09\u3068\u51FA\u4F1A\u304A\u3046\uFF01",
+      check: (s) => countDiscoveredIndividuals(s) >= MAX_INDIVIDUAL_COUNT
     },
     {
       id: "boss-friend-1",
@@ -10948,6 +10961,43 @@
     }
     return changed;
   }
+  function migrateEvolutionForms(data) {
+    let changed = false;
+    for (const base of NAVIANS) {
+      if (base.stage !== "base") continue;
+      const baseEntry = data.navians[base.id];
+      if (!baseEntry) continue;
+      let stage = baseEntry.formStage;
+      for (const formStage of ["evolved", "lastevo"]) {
+        const form = getChainForm(base.chainId, formStage);
+        if (!form) continue;
+        const formEntry = data.navians[form.id];
+        if (!formEntry || !formEntry.discovered) continue;
+        if (formStage === "lastevo") stage = "lastevo";
+        else if (!stage) stage = "evolved";
+        baseEntry.hearts = Math.max(baseEntry.hearts, formEntry.hearts);
+        baseEntry.encounters += formEntry.encounters;
+        if (!baseEntry.discovered) {
+          baseEntry.discovered = true;
+          baseEntry.firstMetDate = formEntry.firstMetDate || baseEntry.firstMetDate;
+        }
+        formEntry.discovered = false;
+        formEntry.hearts = 0;
+        formEntry.encounters = 0;
+        formEntry.firstMetDate = "";
+        changed = true;
+      }
+      if (baseEntry.discovered && !stage) {
+        if (baseEntry.hearts >= 12 && getChainForm(base.chainId, "lastevo")) stage = "lastevo";
+        else if (baseEntry.hearts >= 5 && getChainForm(base.chainId, "evolved")) stage = "evolved";
+      }
+      if (stage && baseEntry.formStage !== stage) {
+        baseEntry.formStage = stage;
+        changed = true;
+      }
+    }
+    return changed;
+  }
   function todayStr() {
     const d = /* @__PURE__ */ new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -10968,7 +11018,7 @@
       };
     }
     return {
-      schemaVersion: 2,
+      schemaVersion: 3,
       points: 35,
       glowingAcorns: 1,
       nightUnlocked: false,
@@ -11052,6 +11102,10 @@
         migrated = raw ? migrateAbsorbedGameRecords(this.data) : false;
         this.data.schemaVersion = 2;
       }
+      if (!raw || typeof raw.schemaVersion !== "number" || raw.schemaVersion < 3) {
+        if (raw && migrateEvolutionForms(this.data)) migrated = true;
+        this.data.schemaVersion = 3;
+      }
       const newlyUnlocked = this.checkBadges();
       if (migrated || newlyUnlocked.length > 0) {
         this.persist();
@@ -11087,46 +11141,46 @@
       this.emit();
       return true;
     }
+    /**
+     * Evolution = the SAME individual changing form. This only advances the
+     * base individual's formStage (hearts >= 5: evolved, >= 12: lastevo) and
+     * NEVER marks the evolved/lastevo catalog entries as discovered, so the
+     * friend count and park population do not grow. Returns the catalog ids
+     * of the new forms purely so the UI can celebrate them.
+     */
     unlockEvolutionStages(chainId) {
       const base = NAVIANS.find((n) => n.chainId === chainId && n.stage === "base");
       if (!base) return [];
       const baseEntry = this.data.navians[base.id];
-      if (!baseEntry) return [];
-      const evolved = NAVIANS.find((n) => n.chainId === chainId && n.stage === "evolved");
-      const final = NAVIANS.find((n) => n.chainId === chainId && n.stage === "lastevo");
-      const unlocked = [];
-      if (baseEntry.hearts >= 5 && evolved) {
-        const entry = this.data.navians[evolved.id];
-        if (entry && !entry.discovered) {
-          entry.discovered = true;
-          entry.firstMetDate = todayStr();
-          entry.encounters = Math.max(1, entry.encounters);
-          unlocked.push(evolved.id);
-        }
-      }
-      if (baseEntry.hearts >= 12 && evolved && final) {
-        const evolvedEntry = this.data.navians[evolved.id];
-        const finalEntry = this.data.navians[final.id];
-        if (evolvedEntry?.discovered && finalEntry && !finalEntry.discovered) {
-          finalEntry.discovered = true;
-          finalEntry.firstMetDate = todayStr();
-          finalEntry.encounters = Math.max(1, finalEntry.encounters);
-          unlocked.push(final.id);
-        }
-      }
-      return unlocked;
+      if (!baseEntry || !baseEntry.discovered) return [];
+      const target = baseEntry.hearts >= 12 && getChainForm(chainId, "lastevo") ? "lastevo" : baseEntry.hearts >= 5 && getChainForm(chainId, "evolved") ? "evolved" : null;
+      if (!target) return [];
+      const rank = (s) => s === "lastevo" ? 2 : s === "evolved" ? 1 : 0;
+      if (rank(baseEntry.formStage) >= rank(target)) return [];
+      baseEntry.formStage = target;
+      const form = getChainForm(chainId, target);
+      return form ? [form.id] : [];
     }
+    /**
+     * Tapping a Navian in the park is a friendly interaction only: the Navian
+     * reacts (handled by the caller), and a first tap can still count as
+     * meeting the individual — but tapping NEVER adds hearts. Hearts grow
+     * only through game encounters and boss challenges.
+     * Tapping an evolved form resolves to its base individual, so hearts and
+     * discovery stay on the one individual.
+     */
     petNavian(navianId) {
-      const entry = this.data.navians[navianId];
+      const def = getNavianById(navianId);
+      const individualId = def && (def.stage === "evolved" || def.stage === "lastevo") ? def.chainId : navianId;
+      const entry = this.data.navians[individualId];
       if (!entry) return { hearts: 0, newlyEvolvedNavianIds: [] };
       if (!entry.discovered) {
         entry.discovered = true;
         entry.firstMetDate = todayStr();
         entry.encounters = Math.max(1, entry.encounters);
       }
-      entry.hearts = Math.min(99, entry.hearts + 1);
-      const navian = getNavianById(navianId);
-      const newlyEvolvedNavianIds = navian?.stage === "base" ? this.unlockEvolutionStages(navian.chainId) : [];
+      const individual = getNavianById(individualId);
+      const newlyEvolvedNavianIds = individual?.stage === "base" ? this.unlockEvolutionStages(individual.chainId) : [];
       this.checkBadges();
       this.persist();
       this.emit();
@@ -11355,8 +11409,11 @@
     getBaseNavianCount() {
       return NAVIANS.filter((n) => n.stage === "base").length;
     }
+    /** Individuals (not forms) that have evolved at least once. */
     getEvolvedNavianCount() {
-      return NAVIANS.filter((n) => (n.stage === "evolved" || n.stage === "lastevo") && this.data.navians[n.id]?.discovered).length;
+      return NAVIANS.filter(
+        (n) => n.stage === "base" && this.data.navians[n.id]?.formStage
+      ).length;
     }
     getBossDiscoveredCount() {
       return NAVIANS.filter((n) => n.stage === "boss" && this.data.navians[n.id]?.discovered).length;
@@ -11836,6 +11893,7 @@
     const extra = opts.className ? ` ${opts.className}` : "";
     return `<span class="nv-svg nv-art${anim}${extra}" style="width:${size}px;height:${size}px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;overflow:hidden;"><img src="${navian.uiIcon}" alt="${navian.name}" title="${navian.name}" draggable="false" style="width:100%;height:100%;object-fit:contain;${transform}${clipStyle}${filter}"></span>`;
   }
+
   // src/games/kakure-navian.ts
   function shuffle2(arr) {
     const a = [...arr];
@@ -18873,7 +18931,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
       const gatheredIds = this.parkScene.getGatheredNavianIds();
       const gatheredNavians = gatheredIds.map((id) => getNavianById(id)).filter((n) => Boolean(n));
       const rosterHtml = gatheredNavians.map((n) => {
-        const hearts = save.navians[n.id]?.hearts ?? 0;
+        const hearts = save.navians[n.chainId]?.hearts ?? 0;
         return `
           <button type="button" class="festival-navian-chip" data-fest-navian="${n.id}" title="${n.name}\u3092\u30BF\u30C3\u30D7\u3057\u3066\u304A\u795D\u3044\u3057\u3088\u3046\uFF01">
             <img src="${n.uiIcon}" alt="${n.name}">
@@ -18941,7 +18999,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
     renderLandDetail(save) {
       const land = getLand(this.selectedLand ?? "plaza");
       const games = getGamesByLand(land.id);
-      const localNavians = getNaviansByLand(land.id).filter((n) => n.stage !== "boss");
+      const localNavians = getNaviansByLand(land.id).filter((n) => n.stage === "base");
       const landBosses = getBossesByLand(land.id);
       const landBuildings = BUILDINGS.filter((b) => b.landId === land.id);
       const matCount = land.materialId ? save.materials[land.materialId] ?? 0 : 0;
@@ -18984,11 +19042,12 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
         `;
       const naviansHtml = localNavians.map((n) => {
         const disc = save.navians[n.id]?.discovered;
+        const form = getDisplayForm(n, save.navians[n.id]?.formStage);
         return `
           <div class="mini-navian-chip">
-            <img src="${n.uiIcon}" alt="${disc ? n.name : "\uFF1F\uFF1F\uFF1F"}" class="${disc ? "" : "silhouette"}">
+            <img src="${form.uiIcon}" alt="${disc ? form.name : "\uFF1F\uFF1F\uFF1F"}" class="${disc ? "" : "silhouette"}">
             <div>
-              <div>${disc ? `${n.emoji} ${n.name}` : "\uFF1F\uFF1F\uFF1F"}</div>
+              <div>${disc ? `${form.emoji} ${form.name}` : "\uFF1F\uFF1F\uFF1F"}</div>
               <div style="font-size:11px;color:#7a5c44;">${disc ? `\u2665 ${save.navians[n.id].hearts}` : "\u307E\u3060\u51FA\u4F1A\u3063\u3066\u306A\u3044\u3088"}</div>
             </div>
           </div>
@@ -19351,7 +19410,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
           compWrap.classList.add("mg-companion-jump");
           const line = ev.combo >= 3 ? superLines[(ev.combo - 3) % superLines.length] : cheerLines[ev.combo % cheerLines.length];
           compMsg.className = "mg-companion-bubble is-cheer";
-          compMsg.innerHTML = `${companion.emoji} <strong>${companion.name}\uFF1A</strong>${line}`;
+          compMsg.innerHTML = `<strong>${companion.name}\uFF1A</strong>${line}`;
           spawnCompanionFx(ev.combo >= 3 ? ["\u{1F496}", "\u{1F31F}", "\u2728"] : ["\u{1F496}", "\u2728"]);
           if (ev.combo >= 2) {
             const tier = ev.combo >= 5 ? "tier-3" : ev.combo >= 3 ? "tier-2" : "tier-1";
@@ -19367,7 +19426,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
           compWrap.classList.add("mg-companion-encourage");
           const hint = encourageLines[Math.floor(Math.random() * encourageLines.length)];
           compMsg.className = "mg-companion-bubble is-hint";
-          compMsg.innerHTML = `${companion.emoji} <strong>${companion.name}\uFF1A</strong>${hint}`;
+          compMsg.innerHTML = `<strong>${companion.name}\uFF1A</strong>${hint}`;
           spawnCompanionFx(["\u{1F4A1}"]);
           comboBadge.className = "mg-combo-badge tier-1";
           comboBadge.textContent = "";
@@ -19458,9 +19517,9 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
       const mat = this.getMaterialLabel(res.materialId);
       const navian = res.encounteredNavianId ? getNavianById(res.encounteredNavianId) : null;
       const guide = navian ?? getEncounterNaviansByLand(game.landId)[0] ?? NAVIANS[0];
-      const encMsg = ["いっしょに遊べてうれしいな！次も挑戦しよう！", "その調子！きみの力を見せてね！", "よく見て考えたね！すごいよ！"][Math.floor(Math.random() * 3)];
+      const encMsg = ["\u3044\u3063\u3057\u3087\u306B\u904A\u3079\u3066\u3046\u308C\u3057\u3044\u306A\uFF01\u6B21\u3082\u6311\u6226\u3057\u3088\u3046\uFF01", "\u305D\u306E\u8ABF\u5B50\uFF01\u304D\u307F\u306E\u529B\u3092\u898B\u305B\u3066\u306D\uFF01", "\u3088\u304F\u898B\u3066\u8003\u3048\u305F\u306D\uFF01\u3059\u3054\u3044\u3088\uFF01"][Math.floor(Math.random() * 3)];
       const isBossResult = Boolean(res.bossId);
-      const evolvedNavians = (res.newlyEvolvedNavianIds ?? []).map((id) => getNavianById(id)).filter(Boolean);
+      const evolvedNavians = (res.newlyEvolvedNavianIds ?? []).map((id) => getNavianById(id)).filter((n) => Boolean(n));
       const starCount = res.accuracy >= 0.85 ? 3 : res.accuracy >= 0.55 ? 2 : 1;
       const starsHtml = Array.from(
         { length: starCount },
@@ -19517,7 +19576,8 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
                   </div>
                 ` : ""}
 
-            ${evolvedNavians.length > 0 ? '<div style="background:#f3eaff;border:2px solid #c9a8ef;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:800;margin-bottom:12px;">🌟 進化したよ！ ' + evolvedNavians.map((n) => n.emoji + " " + n.name).join("・") + '</div>' : ""}
+            ${evolvedNavians.length > 0 ? '<div style="background:#f3eaff;border:2px solid #c9a8ef;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:800;margin-bottom:12px;">\u{1F31F} \u9032\u5316\u3057\u305F\u3088\uFF01 ' + evolvedNavians.map((n) => n.emoji + " " + n.name).join("\u30FB") + "</div>" : ""}
+
             ${res.newBadges.length > 0 ? `<div style="background:#fff4cc;border:2px solid #f0be59;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:800;margin-bottom:12px;">
                      \u{1F3C5} \u65B0\u3057\u3044\u30D0\u30C3\u30B8\u7372\u5F97\uFF1A${res.newBadges.map((id) => BADGES.find((b) => b.id === id)?.name ?? id).join("\u30FB")}
                    </div>` : ""}
@@ -19697,10 +19757,15 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
           { key: "lastevo", label: "\u3055\u3044\u3057\u3085\u3046\u3057\u3093\u304B" },
           { key: "boss", label: "\u{1F451}\u30DC\u30B9" }
         ];
-        const shown = NAVIANS.filter((n) => this.encycStageFilter === "all" || n.stage === this.encycStageFilter);
+        const currentStageOf = (n) => n.stage === "boss" ? "boss" : save.navians[n.id]?.formStage ?? "base";
+        const individuals = NAVIANS.filter((n) => n.stage === "base" || n.stage === "boss");
+        const shown = individuals.filter(
+          (n) => this.encycStageFilter === "all" || currentStageOf(n) === this.encycStageFilter
+        );
         bodyHtml = `
         <div style="font-size:13px;color:#7a5c44;margin-bottom:8px;">
-          \u306A\u304B\u307E\u306B\u306A\u3063\u305F\u7A2E\uFF1A<strong>${this.saveManager.getDiscoveredCount()} / ${this.saveManager.getBaseNavianCount()}</strong> \uFF5C \u9032\u5316\u3057\u305F\u3059\u304C\u305F\uFF1A<strong>${this.saveManager.getEvolvedNavianCount()} / 190</strong> \uFF5C \u30DC\u30B9\uFF1A<strong>${this.saveManager.getBossDiscoveredCount()} / 51</strong><br>\n          \u3044\u3064\u3082\u306E\u30CA\u30D3\u30A2\u30F3\u3068\u4EF2\u826F\u304F\u306A\u308B\u3068\u9032\u5316\u3059\u308B\u3088\u3002\u30DC\u30B9\u306F\u30E9\u30F3\u30C9\u306E\u300C\u30DC\u30B9\u3061\u3087\u3046\u305B\u3093\u300D\u3067\u4EF2\u9593\u306B\u306A\u308B\u3088\u266A
+          \u306A\u304B\u307E\u306B\u306A\u3063\u305F\u7A2E\uFF1A<strong>${this.saveManager.getDiscoveredCount()} / ${this.saveManager.getBaseNavianCount()}</strong> \uFF5C \u3057\u3093\u304B\u3057\u305F \u306A\u304B\u307E\uFF1A<strong>${this.saveManager.getEvolvedNavianCount()} / ${this.saveManager.getBaseNavianCount()}</strong> \uFF5C \u30DC\u30B9\uFF1A<strong>${this.saveManager.getBossDiscoveredCount()} / 51</strong><br>
+          \u3044\u3064\u3082\u306E\u30CA\u30D3\u30A2\u30F3\u3068\u4EF2\u826F\u304F\u306A\u308B\u3068\u3001\u305D\u306E\u5B50\u304C\u9032\u5316\u3059\u308B\u3088\uFF08\u306A\u304B\u307E\u306E\u6570\u306F\u5897\u3048\u306A\u3044\u3088\uFF09\u3002\u30DC\u30B9\u306F\u30E9\u30F3\u30C9\u306E\u300C\u30DC\u30B9\u3061\u3087\u3046\u305B\u3093\u300D\u3067\u4EF2\u9593\u306B\u306A\u308B\u3088\u266A
         </div>
         <div class="tabs-bar" style="margin-bottom:10px;">
           ${filterChips.map((c) => `<button type="button" class="tab-btn${this.encycStageFilter === c.key ? " active" : ""}" data-stage-filter="${c.key}">${c.label}</button>`).join("")}
@@ -19710,25 +19775,26 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
           const st = save.navians[n.id];
           const disc = st?.discovered;
           const land = getLand(n.landId);
-          const baseName = n.chainId !== n.id ? getNavianById(n.chainId)?.name : void 0;
-          const chainLine = n.stage === "evolved" && baseName ? `${baseName}\u306E \u3057\u3093\u304B\u3057\u305F \u3059\u304C\u305F` : n.stage === "lastevo" && baseName ? `${baseName}\u306E \u3055\u3044\u3057\u3085\u3046\u3057\u3093\u304B` : n.stage === "boss" ? "\u30DC\u30B9\u3061\u3087\u3046\u305B\u3093\u3067 \u306A\u304B\u307E\u306B\u306A\u308B\u3088" : "\u30D1\u30FC\u30AF\u306E\u306A\u304B\u307E";
+          const form = getDisplayForm(n, st?.formStage);
+          const curStage = currentStageOf(n);
+          const chainLine = st?.formStage === "lastevo" ? `${n.name}\u306E \u3055\u3044\u3057\u3085\u3046\u3057\u3093\u304B\u3057\u305F \u3059\u304C\u305F` : st?.formStage === "evolved" ? `${n.name}\u306E \u3057\u3093\u304B\u3057\u305F \u3059\u304C\u305F` : n.stage === "boss" ? "\u30DC\u30B9\u3061\u3087\u3046\u305B\u3093\u3067 \u306A\u304B\u307E\u306B\u306A\u308B\u3088" : "\u30D1\u30FC\u30AF\u306E\u306A\u304B\u307E";
           return `
               <div class="item-card">
                 <div class="item-card-top">
-                  <img src="${n.uiIcon}" alt="${disc ? n.name : "\uFF1F\uFF1F\uFF1F"}" loading="lazy" class="encyc-navian-img${disc ? "" : " silhouette"}">
+                  <img src="${form.uiIcon}" alt="${disc ? form.name : "\uFF1F\uFF1F\uFF1F"}" loading="lazy" class="encyc-navian-img${disc ? "" : " silhouette"}">
                   <div>
-                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name} \uFF5C ${stageLabel[n.stage]}</div>
-                    <div style="font-size:16px;font-weight:800;">${disc ? `${n.emoji} ${n.name}` : "\uFF1F\uFF1F\uFF1F"}</div>
+                    <div style="font-size:11.5px;font-weight:800;color:${land.color};">${land.name} \uFF5C ${stageLabel[curStage]}</div>
+                    <div style="font-size:16px;font-weight:800;">${disc ? `${form.emoji} ${form.name}` : "\uFF1F\uFF1F\uFF1F"}</div>
                     <div style="font-size:12px;color:#b8660b;">${disc ? `\u2665 \u306A\u304B\u3088\u3057 ${st.hearts} \uFF5C ${chainLine}` : chainLine}</div>
                   </div>
                 </div>
                 <div style="font-size:12.5px;color:#5c4736;line-height:1.4;">
-                  ${disc ? n.description : "\u307E\u3060\u51FA\u4F1A\u3063\u3066\u3044\u306A\u3044\u3075\u3057\u304E\u306A\u30CA\u30D3\u30A2\u30F3\u3060\u3088\u3002"}
+                  ${disc ? form.description : "\u307E\u3060\u51FA\u4F1A\u3063\u3066\u3044\u306A\u3044\u3075\u3057\u304E\u306A\u30CA\u30D3\u30A2\u30F3\u3060\u3088\u3002"}
                 </div>
                 ${disc ? `
-                      <div style="font-size:12px;color:#7a5c44;">\u{1F4CD} \u304A\u6C17\u306B\u5165\u308A\uFF1A${n.favoriteSpot}</div>
-                      <button type="button" class="btn btn-cream btn-sm" data-cry="${n.traits.soundType}" style="margin-top:6px;">
-                        \u{1F50A} \u306A\u304D\u3054\u3048\uFF1A${SOUND_TYPE_LABELS[n.traits.soundType]}
+                      <div style="font-size:12px;color:#7a5c44;">\u{1F4CD} \u304A\u6C17\u306B\u5165\u308A\uFF1A${form.favoriteSpot}</div>
+                      <button type="button" class="btn btn-cream btn-sm" data-cry="${form.traits.soundType}" style="margin-top:6px;">
+                        \u{1F50A} \u306A\u304D\u3054\u3048\uFF1A${SOUND_TYPE_LABELS[form.traits.soundType]}
                       </button>
                     ` : ""}
               </div>
@@ -19901,12 +19967,17 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
         }
       },
       onPetNavian: (navianId) => {
-        const hearts = saveManager.petNavian(navianId);
+        const petResult = saveManager.petNavian(navianId);
         const def = getNavianById(navianId);
         if (def) {
+          if (petResult.newlyEvolvedNavianIds.length > 0) {
+            const evolved = petResult.newlyEvolvedNavianIds.map((id) => getNavianById(id)?.name).filter(Boolean);
+            uiController.showToast(`\u{1F31F} ${evolved.join("\u30FB")}\u306B\u9032\u5316\u3057\u305F\u3088\uFF01`);
+            return;
+          }
           const isFest = uiController.getScreen() === "festival" || saveManager.getData().parkTime === "night";
           uiController.showToast(
-            isFest ? `\u2728 ${def.emoji} ${def.name}\u304C\u30D5\u30A7\u30B9\u30C6\u30A3\u30D0\u30EB\u3067\u304A\u795D\u3044\u3057\u3066\u308B\u3088\uFF01\uFF08\u306A\u304B\u3088\u3057 \u2665${hearts}\uFF09` : `\u{1F496} ${def.name}\u304C\u3088\u308D\u3053\u3093\u3067\u3044\u308B\u3088\uFF01\uFF08\u306A\u304B\u3088\u3057 \u2665${hearts}\uFF09`
+            isFest ? `\u2728 ${def.emoji} ${def.name}\u304C\u30D5\u30A7\u30B9\u30C6\u30A3\u30D0\u30EB\u3067\u304A\u795D\u3044\u3057\u3066\u308B\u3088\uFF01\uFF08\u306A\u304B\u3088\u3057 \u2665${petResult.hearts}\uFF09` : `\u{1F496} ${def.name}\u304C\u3088\u308D\u3053\u3093\u3067\u3044\u308B\u3088\uFF01\uFF08\u306A\u304B\u3088\u3057 \u2665${petResult.hearts}\uFF09`
           );
         }
       },

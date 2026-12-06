@@ -152,6 +152,13 @@ export interface NavianDiscovery {
   encounters: number;
   hearts: number;
   firstMetDate: string;
+  /**
+   * Evolution is a transformation of the SAME individual, not a new one:
+   * the individual's current form ('evolved' | 'lastevo'; absent = base form).
+   * Only the base individual's entry carries this; evolved/lastevo catalog
+   * entries are forms of that individual and are never "discovered" separately.
+   */
+  formStage?: 'evolved' | 'lastevo';
 }
 
 export interface SaveData {

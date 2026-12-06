@@ -8462,6 +8462,31 @@ export function getNavianById(id: string): NavianDef | undefined {
   return NAVIANS.find((n) => n.id === id);
 }
 
+/** The individual (base form, or the boss itself) a catalog entry belongs to. chainId always points at it. */
+export function getChainBase(n: NavianDef): NavianDef {
+  return NAVIANS.find((c) => c.id === n.chainId) ?? n;
+}
+
+/** A specific form of an individual, by chainId (= the base individual's id). */
+export function getChainForm(
+  chainId: string,
+  stage: 'base' | 'evolved' | 'lastevo'
+): NavianDef | undefined {
+  return NAVIANS.find((n) => n.chainId === chainId && n.stage === stage);
+}
+
+/**
+ * The form an individual currently looks like: evolution changes the same
+ * individual's appearance instead of adding a new individual.
+ */
+export function getDisplayForm(
+  individual: NavianDef,
+  formStage?: 'evolved' | 'lastevo'
+): NavianDef {
+  if (individual.stage !== 'base' || !formStage) return individual;
+  return getChainForm(individual.chainId, formStage) ?? individual;
+}
+
 /** Non-boss Navians of a land: the pool for game encounters and park residents. */
 export function getEncounterNaviansByLand(landId: LandId): NavianDef[] {
   if (landId === 'plaza') return [];

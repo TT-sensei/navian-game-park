@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { BUILDINGS } from '../data/buildings';
 import { LANDS } from '../data/lands';
-import { getNavianById, NAVIANS } from '../data/monsters';
+import { getDisplayForm, getNavianById, NAVIANS } from '../data/monsters';
 import { LandId, ParkTime, SaveData } from '../types';
 
 export interface ParkSceneCallbacks {
@@ -688,16 +688,40 @@ export class ParkScene extends Phaser.Scene {
       'yukimaru-snow-puff',
       'hinoko-ember-newt',
     ];
-    const activeIds = new Set<string>(RESIDENTS);
-    const discovered = NAVIANS.filter((n) => save.navians[n.id]?.discovered && !activeIds.has(n.id));
+    // One walker per INDIVIDUAL (base forms + bosses). An evolved individual
+    // walks in its current evolved form — evolution never adds a second
+    // walker for the same individual.
+    const activeIndividualIds = new Set<string>(RESIDENTS);
+    const discovered = NAVIANS.filter(
+      (n) =>
+        (n.stage === 'base' || n.stage === 'boss') &&
+        save.navians[n.id]?.discovered &&
+        !activeIndividualIds.has(n.id)
+    );
     discovered.sort((a, b) => (save.navians[b.id]?.hearts ?? 0) - (save.navians[a.id]?.hearts ?? 0));
     for (const n of discovered) {
-      if (activeIds.size >= 16) break;
-      activeIds.add(n.id);
+      if (activeIndividualIds.size >= 16) break;
+      activeIndividualIds.add(n.id);
     }
 
+    const displayDefs: NavianDef[] = [];
     for (const def of NAVIANS) {
-      if (!activeIds.has(def.id)) continue;
+      if (!activeIndividualIds.has(def.id)) continue;
+      displayDefs.push(getDisplayForm(def, save.navians[def.id]?.formStage));
+    }
+    const displayIds = new Set(displayDefs.map((d) => d.id));
+
+    // Remove walkers that are no longer the current form of their individual
+    // (e.g. the base-form sprite after that individual evolved).
+    for (let i = this.navians.length - 1; i >= 0; i--) {
+      const wn = this.navians[i];
+      if (displayIds.has(wn.id)) continue;
+      wn.sprite.destroy();
+      wn.glow?.destroy();
+      this.navians.splice(i, 1);
+    }
+
+    for (const def of displayDefs) {
       if (this.navians.some((n) => n.id === def.id)) continue;
       this.ensureNavianTexture(def, () => this.spawnNavianSprite(def));
     }
