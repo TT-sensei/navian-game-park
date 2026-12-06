@@ -8988,7 +8988,7 @@
   }
   function getEncounterNaviansByLand(landId) {
     if (landId === "plaza") return [];
-    return NAVIANS.filter((n) => n.landId === landId && n.stage !== "boss");
+    return NAVIANS.filter((n) => n.landId === landId && n.stage === "base");
   }
   function getBossesByLand(landId) {
     if (landId === "plaza") return [];
@@ -11087,6 +11087,35 @@
       this.emit();
       return true;
     }
+    unlockEvolutionStages(chainId) {
+      const base = NAVIANS.find((n) => n.chainId === chainId && n.stage === "base");
+      if (!base) return [];
+      const baseEntry = this.data.navians[base.id];
+      if (!baseEntry) return [];
+      const evolved = NAVIANS.find((n) => n.chainId === chainId && n.stage === "evolved");
+      const final = NAVIANS.find((n) => n.chainId === chainId && n.stage === "lastevo");
+      const unlocked = [];
+      if (baseEntry.hearts >= 5 && evolved) {
+        const entry = this.data.navians[evolved.id];
+        if (entry && !entry.discovered) {
+          entry.discovered = true;
+          entry.firstMetDate = todayStr();
+          entry.encounters = Math.max(1, entry.encounters);
+          unlocked.push(evolved.id);
+        }
+      }
+      if (baseEntry.hearts >= 12 && evolved && final) {
+        const evolvedEntry = this.data.navians[evolved.id];
+        const finalEntry = this.data.navians[final.id];
+        if (evolvedEntry?.discovered && finalEntry && !finalEntry.discovered) {
+          finalEntry.discovered = true;
+          finalEntry.firstMetDate = todayStr();
+          finalEntry.encounters = Math.max(1, finalEntry.encounters);
+          unlocked.push(final.id);
+        }
+      }
+      return unlocked;
+    }
     petNavian(navianId) {
       const entry = this.data.navians[navianId];
       if (!entry) return 0;
@@ -11096,6 +11125,8 @@
         entry.encounters = Math.max(1, entry.encounters);
       }
       entry.hearts = Math.min(99, entry.hearts + 1);
+      const navian = getNavianById(navianId);
+      if (navian?.stage === "base") this.unlockEvolutionStages(navian.chainId);
       this.checkBadges();
       this.persist();
       this.emit();
@@ -11187,6 +11218,7 @@
       const undiscovered = landNavians.filter((n) => !this.data.navians[n.id]?.discovered);
       const chosen = undiscovered.length > 0 ? undiscovered[Math.floor(Math.random() * undiscovered.length)] : landNavians[Math.floor(Math.random() * landNavians.length)];
       let isNewNavian = false;
+      const newlyEvolvedNavianIds = [];
       if (chosen) {
         const entry = this.data.navians[chosen.id];
         if (!entry.discovered) {
@@ -11196,6 +11228,7 @@
         }
         entry.encounters += 1;
         entry.hearts += 1;
+        newlyEvolvedNavianIds.push(...this.unlockEvolutionStages(chosen.chainId));
       }
       const newBadges = this.checkBadges();
       this.persist();
@@ -11214,6 +11247,7 @@
         isNewBest,
         encounteredNavianId: chosen?.id ?? null,
         isNewNavian,
+        newlyEvolvedNavianIds,
         newBadges
       };
     }
@@ -11316,7 +11350,16 @@
       return earned;
     }
     getDiscoveredCount() {
-      return Object.values(this.data.navians).filter((n) => n.discovered).length;
+      return NAVIANS.filter((n) => n.stage === "base" && this.data.navians[n.id]?.discovered).length;
+    }
+    getBaseNavianCount() {
+      return NAVIANS.filter((n) => n.stage === "base").length;
+    }
+    getEvolvedNavianCount() {
+      return NAVIANS.filter((n) => (n.stage === "evolved" || n.stage === "lastevo") && this.data.navians[n.id]?.discovered).length;
+    }
+    getBossDiscoveredCount() {
+      return NAVIANS.filter((n) => n.stage === "boss" && this.data.navians[n.id]?.discovered).length;
     }
     getBuiltCount() {
       return Object.values(this.data.buildings).filter((lv) => lv >= 1).length;
@@ -18928,7 +18971,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
         <div class="hud-currencies">
           <div class="pill">\u2B50 \u30D1\u30FC\u30AFP <span class="pill-val">${save.points}</span></div>
           <div class="pill" title="\u30DF\u30CB\u30B2\u30FC\u30E0\u3067\u3082\u3089\u3048\u308B\u304D\u3089\u3081\u304D\u30B3\u30A4\u30F3\u3060\u3088\uFF01">\u{1FA99} \u30CA\u30D3\u30B3\u30A4\u30F3 <span class="pill-val">${save.glowingAcorns}</span></div>
-          <div class="pill">\u{1F43E} \u30CA\u30D3\u30A2\u30F3 <span class="pill-val">${this.saveManager.getDiscoveredCount()}/${NAVIANS.length}</span></div>
+          <div class="pill">\u{1F43E} \u306A\u304B\u307E <span class="pill-val">${this.saveManager.getDiscoveredCount()}/${this.saveManager.getBaseNavianCount()}</span></div>
         </div>
         <div class="hud-actions">
           ${festivalQuickBtn}
@@ -19623,6 +19666,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
       const encMsg = guide.encouragements[Math.floor(Math.random() * guide.encouragements.length)];
       const navian = res.encounteredNavianId ? getNavianById(res.encounteredNavianId) : null;
       const isBossResult = Boolean(res.bossId);
+      const evolvedNavians = (res.newlyEvolvedNavianIds ?? []).map((id) => getNavianById(id)).filter(Boolean);
       const starCount = res.accuracy >= 0.85 ? 3 : res.accuracy >= 0.55 ? 2 : 1;
       const starsHtml = Array.from(
         { length: starCount },
@@ -19679,6 +19723,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
                   </div>
                 ` : ""}
 
+            ${evolvedNavians.length > 0 ? '<div style="background:#f3eaff;border:2px solid #c9a8ef;border-radius:14px;padding:8px 12px;font-size:14px;font-weight:800;margin-bottom:12px;">🌟 進化したよ！ ' + evolvedNavians.map((n) => n.emoji + " " + n.name).join("・") + '</div>' : ""}
             ${res.newBadges.length > 0 ? `<div style="background:#fff4cc;border:2px solid #f0be59;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:800;margin-bottom:12px;">
                      \u{1F3C5} \u65B0\u3057\u3044\u30D0\u30C3\u30B8\u7372\u5F97\uFF1A${res.newBadges.map((id) => BADGES.find((b) => b.id === id)?.name ?? id).join("\u30FB")}
                    </div>` : ""}
@@ -19861,7 +19906,7 @@ ${streak >= 2 ? `<span class="rc-streak-pill">\u{1F525} ${streak}\u308C\u3093\u3
         const shown = NAVIANS.filter((n) => this.encycStageFilter === "all" || n.stage === this.encycStageFilter);
         bodyHtml = `
         <div style="font-size:13px;color:#7a5c44;margin-bottom:8px;">
-          \u767A\u898B\u3057\u305F\u30CA\u30D3\u30A2\u30F3\uFF1A<strong>${this.saveManager.getDiscoveredCount()} / ${NAVIANS.length}</strong>\uFF08\u30B2\u30FC\u30E0\u3067\u51FA\u4F1A\u3063\u305F\u308A\u3001\u30D1\u30FC\u30AF\u3067\u30BF\u30C3\u30D7\u3057\u305F\u308A\u3059\u308B\u3068\u4EF2\u826F\u304F\u306A\u308C\u308B\u3088\uFF01\u30DC\u30B9\u306F\u30E9\u30F3\u30C9\u306E\u300C\u30DC\u30B9\u3061\u3087\u3046\u305B\u3093\u300D\u3067 \u306A\u304B\u307E\u306B\u306A\u308B\u3088\u266A\uFF09
+          \u306A\u304B\u307E\u306B\u306A\u3063\u305F\u7A2E\uFF1A<strong>${this.saveManager.getDiscoveredCount()} / ${this.saveManager.getBaseNavianCount()}</strong> \uFF5C \u9032\u5316\u3057\u305F\u3059\u304C\u305F\uFF1A<strong>${this.saveManager.getEvolvedNavianCount()} / 190</strong> \uFF5C \u30DC\u30B9\uFF1A<strong>${this.saveManager.getBossDiscoveredCount()} / 51</strong><br>\n          \u3044\u3064\u3082\u306E\u30CA\u30D3\u30A2\u30F3\u3068\u4EF2\u826F\u304F\u306A\u308B\u3068\u9032\u5316\u3059\u308B\u3088\u3002\u30DC\u30B9\u306F\u30E9\u30F3\u30C9\u306E\u300C\u30DC\u30B9\u3061\u3087\u3046\u305B\u3093\u300D\u3067\u4EF2\u9593\u306B\u306A\u308B\u3088\u266A
         </div>
         <div class="tabs-bar" style="margin-bottom:10px;">
           ${filterChips.map((c) => `<button type="button" class="tab-btn${this.encycStageFilter === c.key ? " active" : ""}" data-stage-filter="${c.key}">${c.label}</button>`).join("")}
