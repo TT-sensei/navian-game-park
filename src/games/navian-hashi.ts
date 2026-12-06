@@ -44,6 +44,17 @@ const PUZZLES_BY_LEVEL: BridgePuzzle[][] = [
       ],
       hint: '3マスと1マスをあわせると4マスになるよ！',
     },
+    {
+      gapLen: 4,
+      rockSlots: [],
+      needsSturdy: false,
+      parts: [
+        { id: 'p1', kind: 'wood', len: 1, label: '1マス板', icon: '🟫' },
+        { id: 'p2', kind: 'wood', len: 1, label: '1マス板', icon: '🟫' },
+        { id: 'p3', kind: 'wood', len: 2, label: '2マス板', icon: '🪵' },
+      ],
+      hint: '1マス板を2つと、2マス板をつないで4マスにしよう！',
+    },
   ],
   // Lv.2: length 5, exact combination
   [
@@ -69,6 +80,17 @@ const PUZZLES_BY_LEVEL: BridgePuzzle[][] = [
       ],
       hint: 'すきまがなくなるように ぜんぶの板をつなげよう！',
     },
+    {
+      gapLen: 5,
+      rockSlots: [],
+      needsSturdy: false,
+      parts: [
+        { id: 'p1', kind: 'wood', len: 3, label: '3マス板', icon: '🪵' },
+        { id: 'p2', kind: 'wood', len: 1, label: '1マス板', icon: '🟫' },
+        { id: 'p3', kind: 'wood', len: 1, label: '1マス板', icon: '🟫' },
+      ],
+      hint: '3マスと1マスと1マスをつなぐと5マスになるよ！',
+    },
   ],
   // Lv.3: length 5-6 + 1 rock obstacle (requires arch!)
   [
@@ -93,6 +115,17 @@ const PUZZLES_BY_LEVEL: BridgePuzzle[][] = [
         { id: 'p3', kind: 'wood', len: 1, label: '1マス板', icon: '🟫' },
       ],
       hint: '岩のうえを「アーチ橋」でまたごう！',
+    },
+    {
+      gapLen: 6,
+      rockSlots: [1],
+      needsSturdy: false,
+      parts: [
+        { id: 'p1', kind: 'wood', len: 1, label: '1マス板', icon: '🟫' },
+        { id: 'p2', kind: 'arch', len: 2, label: 'アーチ橋(2)', icon: '🌉' },
+        { id: 'p3', kind: 'wood', len: 3, label: '3マス板', icon: '🪵' },
+      ],
+      hint: '岩のある1マスめをアーチ橋でこえて、残りをつなごう！',
     },
   ],
   // Lv.4: plump Navian needs sturdy/arch parts + rock
@@ -121,6 +154,17 @@ const PUZZLES_BY_LEVEL: BridgePuzzle[][] = [
       ],
       hint: 'ほそい板はつかわず、じょうぶ板とアーチ橋でつなごう！',
     },
+    {
+      gapLen: 7,
+      rockSlots: [2],
+      needsSturdy: true,
+      parts: [
+        { id: 'p1', kind: 'sturdy', len: 2, label: 'じょうぶ板(2)', icon: '🧱' },
+        { id: 'p2', kind: 'arch', len: 2, label: 'アーチ橋(2)', icon: '🌉' },
+        { id: 'p3', kind: 'sturdy', len: 3, label: 'じょうぶ板(3)', icon: '🧱' },
+      ],
+      hint: 'ふっくらナビアンのために、じょうぶ板とアーチ橋でつなごう！',
+    },
   ],
   // Lv.5: length 6-7 + 2 rocks + sturdy constraint
   [
@@ -148,8 +192,84 @@ const PUZZLES_BY_LEVEL: BridgePuzzle[][] = [
       ],
       hint: '長さ7マスと2つの岩をぜんぶクリアする組み合わせを見つけよう！',
     },
+    {
+      gapLen: 7,
+      rockSlots: [1, 5],
+      needsSturdy: true,
+      parts: [
+        { id: 'p1', kind: 'arch', len: 2, label: 'アーチ橋(2)', icon: '🌉' },
+        { id: 'p2', kind: 'sturdy', len: 3, label: 'じょうぶ板(3)', icon: '🧱' },
+        { id: 'p3', kind: 'arch', len: 2, label: 'アーチ橋(2)', icon: '🌉' },
+      ],
+      hint: '2つの岩にアーチ橋をかけて、じょうぶ板でつなごう！',
+    },
   ],
 ];
+
+function hasValidBridgeLayout(puzzle: BridgePuzzle): boolean {
+  if (
+    !Number.isInteger(puzzle.gapLen) ||
+    puzzle.gapLen < 1 ||
+    puzzle.parts.length === 0 ||
+    puzzle.parts.some((part) => !Number.isInteger(part.len) || part.len < 1 || part.len > puzzle.gapLen) ||
+    puzzle.rockSlots.some((slot) => !Number.isInteger(slot) || slot < 0 || slot >= puzzle.gapLen)
+  ) {
+    return false;
+  }
+
+  const occupied: Array<BridgePart | null> = Array(puzzle.gapLen).fill(null);
+
+  const search = (partIndex: number): boolean => {
+    if (occupied.every(Boolean)) return true;
+    if (partIndex >= puzzle.parts.length) return false;
+
+    const part = puzzle.parts[partIndex];
+    for (let start = 0; start <= puzzle.gapLen - part.len; start++) {
+      let canPlace = true;
+      for (let slot = start; slot < start + part.len; slot++) {
+        if (occupied[slot]) {
+          canPlace = false;
+          break;
+        }
+        if (puzzle.rockSlots.includes(slot) && part.kind !== 'arch') {
+          canPlace = false;
+          break;
+        }
+        if (puzzle.needsSturdy && part.kind === 'wood') {
+          canPlace = false;
+          break;
+        }
+      }
+      if (!canPlace) continue;
+
+      for (let slot = start; slot < start + part.len; slot++) occupied[slot] = part;
+      if (search(partIndex + 1)) return true;
+      for (let slot = start; slot < start + part.len; slot++) occupied[slot] = null;
+    }
+
+    // Some boards intentionally include unused decoy parts.
+    return search(partIndex + 1);
+  };
+
+  return search(0);
+}
+
+PUZZLES_BY_LEVEL.forEach((levelPuzzles, levelIndex) => {
+  levelPuzzles.forEach((puzzle, puzzleIndex) => {
+    if (!hasValidBridgeLayout(puzzle)) {
+      throw new Error(`Invalid bridge puzzle at Lv.${levelIndex + 1}, puzzle ${puzzleIndex + 1}`);
+    }
+  });
+});
+
+function shufflePuzzles(puzzles: BridgePuzzle[]): BridgePuzzle[] {
+  const shuffled = [...puzzles];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 export function startNavianHashi(
   container: HTMLElement,
@@ -161,8 +281,10 @@ export function startNavianHashi(
   const timers: number[] = [];
 
   const effLv = practice ? 1 : Math.min(5, Math.max(1, level));
-  const puzzles = PUZZLES_BY_LEVEL[effLv - 1];
-  const rounds = practice ? 1 : puzzles.length;
+  const puzzlePool = PUZZLES_BY_LEVEL[effLv - 1];
+  const rounds = practice ? 1 : 2;
+  // Each level has three validated puzzles; choose two in a fresh order per visit.
+  const puzzles = shufflePuzzles(puzzlePool).slice(0, rounds);
 
   let round = 0;
   let score = 0;
