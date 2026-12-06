@@ -193,6 +193,7 @@ export interface GameResult {
   newBadges: string[];
   bossId?: string | null;
   bossCleared?: boolean;
+  newlyEvolvedNavianIds?: string[];
 }
 
 export interface GameHandle {
