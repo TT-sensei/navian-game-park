@@ -57,7 +57,7 @@ export function startNavianRescue(
     { rows: 5, cols: 5, rocks: 6, targets: 1, planMode: false, rounds: 3 },
     { rows: 5, cols: 5, rocks: 6, targets: 2, planMode: false, rounds: 3 },
     { rows: 5, cols: 6, rocks: 8, targets: 2, planMode: false, rounds: 3 },
-    { rows: 5, cols: 5, rocks: 5, targets: 1, planMode: true, rounds: 3 },
+    { rows: 6, cols: 6, rocks: 8, targets: 2, planMode: true, rounds: 3 },
   ];
   const cfg = practice
     ? { rows: 4, cols: 4, rocks: 2, targets: 1, planMode: false, rounds: 2 }
@@ -244,10 +244,12 @@ export function startNavianRescue(
       if (nr < 0 || nr >= cfg.rows || nc < 0 || nc >= cfg.cols || walls.has(key(nr, nc))) {
         return 'blocked';
       }
+      const previous = player;
       player = { r: nr, c: nc };
       const hitIdx = targetsPos.findIndex((p, idx) => !rescued.has(idx) && p.r === nr && p.c === nc);
       if (hitIdx >= 0) {
         if (cfg.targets > 1 && hitIdx !== nextTargetIdx) {
+          player = previous;
           return 'wrong-order';
         }
         rescued.add(hitIdx);
@@ -261,7 +263,10 @@ export function startNavianRescue(
     const handleDirInput = (dir: Dir) => {
       if (destroyed || locked) return;
       if (cfg.planMode) {
-        if (plannedQueue.length >= 16) return;
+        if (plannedQueue.length >= cfg.rows * cfg.cols) {
+          renderView('ルートが長くなりすぎたよ。道を見なおして、もういちど考えてみよう！', '#b8660b');
+          return;
+        }
         audio.playPop();
         plannedQueue.push(dir);
         renderView(`${DIR_ARROW[dir]} を予約したよ！`);
@@ -309,25 +314,36 @@ export function startNavianRescue(
       rescued.clear();
       nextTargetIdx = 0;
       const steps = [...plannedQueue];
+      let routeResolved = false;
+
       steps.forEach((dir, idx) => {
         schedule(() => {
-          if (destroyed) return;
+          if (destroyed || routeResolved) return;
           const res = stepMove(dir);
-          if (res === 'blocked') {
+          if (res === 'blocked' || res === 'wrong-order') {
+            routeResolved = true;
             mistakes++;
             audio.playWrong();
             locked = false;
             player = { ...start };
+            rescued.clear();
+            nextTargetIdx = 0;
             plannedQueue.length = 0;
-            renderView('💡 とちゅうで岩にぶつかっちゃった！もういちどルートを考えてみよう♪', '#c24545');
+            renderView(
+              res === 'blocked'
+                ? '💡 とちゅうで岩やはしにぶつかっちゃった！もういちどルートを考えてみよう♪'
+                : `💡 まずは「${nextTargetIdx + 1}」ばんから助けよう！順番をたしかめてね。`,
+              '#c24545'
+            );
             return;
           }
           if (res === 'all-done') {
+            routeResolved = true;
             score += Math.max(15, 25 - mistakes * 3);
             mistakes = 0;
             audio.playCorrect();
-            audio.playNavianCry(lostNavs[0].traits.soundType);
-            renderView('🎉 計画どおりに レスキュー大成功！！✨', '#2a8551');
+            audio.playNavianCry(lostNavs[lostNavs.length - 1].traits.soundType);
+            renderView('🎉 計画どおりに 2ひきのレスキュー大成功！！✨', '#2a8551');
             spawnRoundBurst(container, '🚀');
             round++;
             schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 1000);
@@ -336,13 +352,16 @@ export function startNavianRescue(
           audio.playPop();
           renderView(`ルートじっこう中…（${idx + 1}/${steps.length}）`);
           if (idx === steps.length - 1) {
-            // Finished steps without reaching target
+            // Finished the reserved route without rescuing every target.
+            routeResolved = true;
             mistakes++;
             audio.playWrong();
             locked = false;
             player = { ...start };
+            rescued.clear();
+            nextTargetIdx = 0;
             plannedQueue.length = 0;
-            renderView('💡 あとすこしで届きそう！歩数と方向をたしかめてもういちど予約しよう♪', '#c24545');
+            renderView('💡 まだゴールできていないよ。歩数と方向をたしかめて、もういちど予約しよう！', '#c24545');
           }
         }, (idx + 1) * 260);
       });
