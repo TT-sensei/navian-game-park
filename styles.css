@@ -5252,3 +5252,30 @@ html, body {
 .mirror-cell .placed-img { width: 84%; height: 84%; object-fit: contain; }
 
 .shf-navian-wrap .hn-tile-img { width: 72px; height: 72px; }
+
+
+/* ゲーム画面を広く使い、案内役もナビアンに統一 */
+.play-topbar{padding:7px clamp(8px,1.2vw,18px);gap:6px 10px}
+.play-stage{padding:clamp(4px,.65vh,9px) clamp(5px,.8vw,14px)}
+.play-stage-select .gs-full-card{width:100%;max-width:min(1480px,98vw);padding:clamp(12px,1.5vw,24px);gap:clamp(10px,1.2vh,16px)}
+.gs-guide-box{gap:clamp(10px,1.4vw,20px);padding:clamp(9px,1.1vw,16px)}
+.gs-guide-avatar{width:clamp(76px,8vw,112px);height:clamp(76px,8vw,112px);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.gs-guide-avatar svg{display:block;width:100%;height:100%}
+.mg-juice-bar{padding:5px clamp(8px,1vw,16px);gap:8px}
+.mg-companion-avatar-wrap{width:clamp(54px,5vw,72px);height:clamp(54px,5vw,72px);display:flex;align-items:center;justify-content:center}
+.mg-companion-avatar-svg{width:100%;height:100%;display:block;overflow:visible}
+.mg-prompt-banner{width:100%;max-width:min(1600px,99vw)}
+.sort-stage{max-width:min(1120px,98vw)}
+.circus-stage{max-width:min(980px,98vw)}
+.shells-row{max-width:min(1180px,98vw)}
+.sd-pair-wrap{max-width:min(1360px,98vw)}
+.pat-row{max-width:min(1180px,98vw)}
+.spin-arena{max-width:min(1160px,98vw)}
+.mirror-wrap{max-width:min(1360px,98vw)}
+.rbs-stage{max-width:min(980px,98vw)}
+.rp-lane-wrap{max-width:min(1180px,98vw)}
+.shl-stage{max-width:min(1040px,98vw)}
+.th-board{width:min(97vw,calc(var(--cols,4)*clamp(150px,16vw,220px)),max(250px,calc((100dvh - 190px)*var(--cols,4)/var(--rows,3))));padding:clamp(8px,1vw,16px);gap:clamp(6px,.9vw,12px)}
+.rune-grid{width:min(97vw,calc(var(--cols,3)*clamp(150px,16vw,220px)),max(250px,calc((100dvh - 190px)*var(--cols,3)/var(--rows,3))));padding:clamp(8px,1vw,16px);gap:clamp(6px,.9vw,12px)}
+.result-stage .result-hero-card{max-width:min(1120px,98vw);width:100%}
+@media(max-width:720px){.play-topbar{padding:5px 7px;gap:5px}.play-stage{padding:4px}.play-stage-select .gs-full-card{max-width:100%;padding:10px}.gs-guide-avatar{width:68px;height:68px}.mg-juice-bar{padding:4px 6px}.mg-companion-avatar-wrap{width:48px;height:48px}.th-board,.rune-grid{width:min(98vw,calc(var(--cols,4)*22vw))}}
