@@ -216,20 +216,5 @@ export interface GameHandle {
 declare global {
   interface Window {
     game?: GameHandle;
-    pillowfort?: {
-      storage?: {
-        get<T = unknown>(key: string, defaultValue?: T): Promise<T | null>;
-        set<T>(key: string, value: T): Promise<T>;
-        delete(key: string): Promise<void>;
-        clear(): Promise<void>;
-        keys(): Promise<string[]>;
-        onAutoSave?: (
-          callback: (reason: string) => Record<string, unknown> | unknown | void | Promise<Record<string, unknown> | unknown | void>,
-          options?: { intervalMs?: number; key?: string }
-        ) => () => void;
-      };
-      gamepad?: unknown;
-      multiplayer?: unknown;
-    };
   }
 }

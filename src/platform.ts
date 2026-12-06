@@ -1,8 +1,6 @@
-// Portable storage adapter:
-// 1. Uses window.pillowfort.storage when running inside Pillowfort.
-// 2. Falls back to IndexedDB (for progression/records) + localStorage (for lightweight settings)
-//    when running standalone (e.g. GitHub Pages).
-// 3. Falls back safely to an in-memory Map if browser storage is blocked by sandboxed iframe CSP.
+// Portable storage adapter (standalone, no external services):
+// 1. IndexedDB for progression/records + localStorage for lightweight settings.
+// 2. Falls back safely to an in-memory Map if browser storage is blocked.
 
 const DB_NAME = 'navian_game_park_db';
 const STORE_NAME = 'park_state';
@@ -79,19 +77,6 @@ async function idbSet<T>(key: string, value: T): Promise<boolean> {
 }
 
 export async function storageGet<T>(key: string, defaultValue: T): Promise<T> {
-  try {
-    const pfStorage = window.pillowfort?.storage;
-    if (pfStorage) {
-      const res = await Promise.race([
-        pfStorage.get<T>(key, defaultValue),
-        new Promise<T>((resolve) => setTimeout(() => resolve(defaultValue), 800)),
-      ]);
-      return res !== null && res !== undefined ? res : defaultValue;
-    }
-  } catch {
-    // Fall through to standalone IndexedDB
-  }
-
   const fromIdb = await idbGet<T>(key);
   if (fromIdb !== null && fromIdb !== undefined) {
     return fromIdb;
@@ -106,20 +91,10 @@ export async function storageGet<T>(key: string, defaultValue: T): Promise<T> {
 
 export async function storageSet<T>(key: string, value: T): Promise<void> {
   memoryStore.set(key, value);
-  try {
-    const pfStorage = window.pillowfort?.storage;
-    if (pfStorage) {
-      await pfStorage.set(key, value);
-      return;
-    }
-  } catch {
-    // Fall through to IndexedDB
-  }
   await idbSet(key, value);
 }
 
 export function saveLightSettings(settings: Record<string, unknown>): void {
-  if (window.pillowfort?.storage) return;
   try {
     window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
@@ -128,7 +103,6 @@ export function saveLightSettings(settings: Record<string, unknown>): void {
 }
 
 export function loadLightSettings(): Record<string, unknown> | null {
-  if (window.pillowfort?.storage) return null;
   try {
     const raw = window.localStorage.getItem(SETTINGS_KEY);
     return raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
@@ -138,13 +112,8 @@ export function loadLightSettings(): Record<string, unknown> | null {
 }
 
 export function registerAutoSave(getter: () => Record<string, unknown>): () => void {
-  try {
-    const pfStorage = window.pillowfort?.storage;
-    if (pfStorage?.onAutoSave) {
-      return pfStorage.onAutoSave(getter, { intervalMs: 10000 });
-    }
-  } catch {
-    // Ignore
-  }
+  // Standalone build: saving happens on state changes via SaveManager,
+  // so there is no platform auto-save hook to register.
+  void getter;
   return () => {};
 }
