@@ -193,14 +193,21 @@ export function startNavianChange(
       let locked = false;
       container.innerHTML = `
         <div class="mg-prompt-banner">
-          🪄 <strong>どこが かわったかな？</strong> かわったナビアンをタップしよう！
+          🪄 <strong>どこが かわったかな？</strong>
+          ${change.swapIdx !== undefined ? '入れかわった2ひきを どちらもタップしよう！' : 'かわったナビアンをタップしよう！'}
         </div>
         <div class="nc-grid" style="grid-template-columns: repeat(${cols}, 1fr);" id="nc-after-grid"></div>
-        <div class="mg-feedback" id="nc-fb">さっきとちがうナビアンを1ひきタップしてね！</div>
+        <div class="mg-feedback" id="nc-fb">${change.swapIdx !== undefined ? '入れかわった2ひきをタップしてね！' : 'さっきとちがうナビアンを1ひきタップしてね！'}</div>
       `;
 
       const gridEl = container.querySelector('#nc-after-grid') as HTMLElement;
       const fbEl = container.querySelector('#nc-fb') as HTMLElement;
+
+      const changedIndices = new Set<number>([
+        change.changedIdx,
+        ...(change.swapIdx !== undefined ? [change.swapIdx] : []),
+      ]);
+      const foundIndices = new Set<number>();
 
       afterList.forEach((t, i) => {
         const btn = document.createElement('button');
@@ -211,21 +218,27 @@ export function startNavianChange(
           ${renderNavianSvg(t, { size: svgSize, anim: 'idle' })}
         `;
         btn.addEventListener('click', () => {
-          if (destroyed || locked) return;
-          const isCorrect = i === change.changedIdx || (change.swapIdx !== undefined && i === change.swapIdx);
-          if (isCorrect) {
-            locked = true;
+          if (destroyed || locked || foundIndices.has(i)) return;
+          if (changedIndices.has(i)) {
+            foundIndices.add(i);
             btn.classList.add('found');
-            score += Math.max(12, 25 - mistakes * 4);
-            mistakes = 0;
             audio.playCorrect();
             audio.playNavianCry(t.soundType);
             spawnTapSparkle(btn, '✨ せいかい！', 'ok');
-            spawnRoundBurst(container, '🪄');
-            fbEl.textContent = `すごい観察力！${change.reveal} ✨`;
-            fbEl.style.color = '#2a8551';
-            round++;
-            schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 1100);
+
+            if (foundIndices.size === changedIndices.size) {
+              locked = true;
+              score += Math.max(12, 25 - mistakes * 4);
+              mistakes = 0;
+              spawnRoundBurst(container, '🪄');
+              fbEl.textContent = `すごい観察力！${change.reveal} ✨`;
+              fbEl.style.color = '#2a8551';
+              round++;
+              schedule(() => (round >= cfg.rounds ? cb.onComplete(score, maxScore) : startRound()), 1100);
+            } else {
+              fbEl.textContent = 'そこだよ！もう1ひきも見つけよう！';
+              fbEl.style.color = '#2a8551';
+            }
           } else {
             mistakes++;
             audio.playWrong();
