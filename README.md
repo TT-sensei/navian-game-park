@@ -9,7 +9,8 @@
 必要環境は Node.js 20 以上です。
 
 1. `npm install` でビルド用ツールを準備します。
-2. `npm run build` で `src/main.ts` から `dist/bundle.js` を生成します。
+2. `npm run check:registry` で35本のゲーム定義と起動処理の対応・重複を確認します。
+3. `npm run build` で `src/main.ts` から `dist/bundle.js` を生成します。
 3. `index.html` をブラウザーで開き、動作を確認します。
 
 Phaser は `assets/vendor/phaser.min.js` を読み込む方式です。ビルド時は `build/phaser-global-shim.js` を通して既存のグローバル参照へ接続します。公開時に外部 CDN や実行時 API は必要ありません。
@@ -27,4 +28,5 @@ Phaser は `assets/vendor/phaser.min.js` を読み込む方式です。ビルド
 - `src/ui/`：画面表示と操作
 - `src/systems/`：セーブ・進行管理
 - `assets/`：画像・音声・フォント・Phaser 本体
+- `scripts/verify-game-registry.mjs`：ゲーム定義と起動処理の対応チェック
 - `dist/bundle.js`：公開画面が読み込む生成ファイル
