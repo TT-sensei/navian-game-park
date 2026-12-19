@@ -11,9 +11,9 @@ function countDiscoveredBosses(s: SaveData): number {
 // Individuals are counted per species, not per catalog form: a base Navian
 // and its evolved / last-evolution forms are ONE individual (evolution is
 // tracked as formStage on the base record since schema v3), and each boss is
-// one individual. Max = 95 base species + 51 bosses = 146.
+// one individual. Max = 117 base species + 51 bosses = 168.
 const INDIVIDUAL_IDS = NAVIANS.filter((n) => n.stage === 'base' || n.stage === 'boss').map((n) => n.id);
-export const MAX_INDIVIDUAL_COUNT = INDIVIDUAL_IDS.length; // 146
+export const MAX_INDIVIDUAL_COUNT = INDIVIDUAL_IDS.length; // 168
 
 function countDiscoveredIndividuals(s: SaveData): number {
   return INDIVIDUAL_IDS.filter((id) => s.navians[id]?.discovered).length;
@@ -127,24 +127,24 @@ export const BADGES: BadgeDef[] = [
     id: 'navian-friend-100',
     name: 'ナビアンマスター',
     icon: '🌟',
-    description: 'ナビアンを43種類以上発見した！',
-    hint: 'いろんなランドで遊んで、43種類のなかまをめざそう！',
-    check: (s) => countDiscoveredIndividuals(s) >= 43,
+    description: 'ナビアンを50種類以上発見した！',
+    hint: 'いろんなランドで遊んで、50種類のなかまをめざそう！',
+    check: (s) => countDiscoveredIndividuals(s) >= 50,
   },
   {
     id: 'navian-friend-200',
     name: 'ナビアン大博士',
     icon: '🎓',
-    description: 'ナビアンを87種類以上発見した！',
-    hint: 'ボスもふくめて、87種類のなかまをめざそう！',
-    check: (s) => countDiscoveredIndividuals(s) >= 87,
+    description: 'ナビアンを100種類以上発見した！',
+    hint: 'ボスもふくめて、100種類のなかまをめざそう！',
+    check: (s) => countDiscoveredIndividuals(s) >= 100,
   },
   {
     id: 'navian-friend-all',
     name: 'ナビアン全員集合',
     icon: '🏆',
-    description: '全146種類のナビアンと出会った！',
-    hint: 'ボスもふくめて、全146種類（95種のなかま＋51体のボス）と出会おう！',
+    description: '全168種類のナビアンと出会った！',
+    hint: 'ボスもふくめて、全168種類（117種のなかま＋51体のボス）と出会おう！',
     check: (s) => countDiscoveredIndividuals(s) >= MAX_INDIVIDUAL_COUNT,
   },
   {
